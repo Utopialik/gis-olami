@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GIS OLAMI — Sohibjonov Bunyod</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   :root {
     --bg-body: #e9e9e9;
@@ -72,10 +73,8 @@
     transition: background 0.25s ease, color 0.25s ease;
   }
 
-  /* Admin rejimi faqat admin kirganda elementlarni ko'rsatadi */
   .admin-only { display: none !important; }
   body.is-admin .admin-only { display: inline-flex !important; }
-  body.is-admin .admin-block { display: block !important; }
 
   /* 0. Eng yuqori harakatlanuvchi lenta */
   .top-marquee {
@@ -277,6 +276,7 @@
   }
   body.dark-theme .submit-btn { background: var(--accent); color: #222; }
   .submit-btn:hover { opacity: 0.92; }
+  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
   .danger-btn {
     width: 100%; background: #3a2626; color: #ff8a8a; border: 1px solid #593333; padding: 12px;
@@ -411,7 +411,7 @@
 
     <div class="empty-box" id="emptyStateBox" style="display: none;">
       <strong id="emptyTitle">Hozirça ma'lumot qōşilmagan</strong>
-      <p id="emptyDesc">Admin rejimida "+ Qo‘şiş" tugmasi orqali yangi ma'lumot va fayl yuklaşingiz mumkin.</p>
+      <p id="emptyDesc">Tez orada ushbu bōlimda yangi ma'lumotlar e'lon qilinadi.</p>
     </div>
   </div>
 </section>
@@ -421,25 +421,25 @@
   <div class="modal-card">
     <button class="close-btn" id="closeItemEditor">&times;</button>
     <h2 id="editorModalTitle">Yangi iş qōşiş</h2>
-    <p class="modal-role" data-i18n="modalAddSub">Matn eski alifboda yozilsa ham avtomatik yangi ōzbek alifbosiga ōgiriladi</p>
+    <p class="modal-role">Barcha ma'lumot va fayllar bulutli bazaga saqlanadi va hamma uçun kōrinadi</p>
 
     <form id="itemEditorForm">
       <input type="hidden" id="editItemId">
       <input type="hidden" id="editItemCategory">
 
       <div class="form-group">
-        <label for="inpCategoryTag" id="lblCategoryTag">Kategoriya / Fan nomi</label>
-        <input type="text" id="inpCategoryTag" list="tagSuggestions" placeholder="Masalan: Kartaşunoslik yoki ArcGIS Dashboard" required>
+        <label for="inpCategoryTag">Kategoriya / Fan nomi</label>
+        <input type="text" id="inpCategoryTag" list="tagSuggestions" placeholder="Masalan: Kartaşunoslik yoki Ilmiy maqola" required>
         <datalist id="tagSuggestions"></datalist>
       </div>
 
       <div class="form-group">
-        <label for="inpItemTitle" id="lblItemTitle">Sarlavha / Mavzu nomi</label>
+        <label for="inpItemTitle">Sarlavha / Mavzu nomi</label>
         <input type="text" id="inpItemTitle" placeholder="Nomi..." required>
       </div>
 
       <div class="form-group">
-        <label for="inpItemSub" id="lblItemSub">Qisqaça tavsif / Jurnal / Muallif</label>
+        <label for="inpItemSub">Qisqaça tavsif / Jurnal / Muallif</label>
         <input type="text" id="inpItemSub" placeholder="Qo‘şimça ma'lumot (ixtiyoriy)">
       </div>
 
@@ -455,20 +455,20 @@
       </div>
 
       <div class="form-group">
-        <label>Faylni kompyuterdan yuklaş (ixtiyoriy)</label>
+        <label>Faylni bulutga yuklaş (PDF, DOCX, JPG, PNG, ZIP)</label>
         <label class="file-upload-box" for="inpItemFile">
           <input type="file" id="inpItemFile" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.zip,.rar">
           <div class="file-upload-text" id="fileLabelText">📁 Kompyuterdan fayl tanlaş uçun bosing</div>
-          <div class="file-upload-hint">PDF, DOCX, JPG, PNG yoki ZIP</div>
+          <div class="file-upload-hint">Yuklangan fayl hamma foydalanuvçilar uçun oçiq bōladi</div>
         </label>
       </div>
 
       <div class="form-group">
-        <label for="inpItemLink">Yoki havola (URL — xarita.html, ArcGIS, Google Drive)</label>
+        <label for="inpItemLink">Yoki tashqi havola (URL — xarita.html, ArcGIS, Google Drive)</label>
         <input type="text" id="inpItemLink" placeholder="xarita.html?id=... yoki https://...">
       </div>
 
-      <button type="submit" class="submit-btn">Saqlaş ✓</button>
+      <button type="submit" class="submit-btn" id="saveItemSubmitBtn">Bulutga saqlaş ✓</button>
     </form>
   </div>
 </div>
@@ -494,7 +494,7 @@
   <div class="modal-card">
     <button class="close-btn" id="closeProfileEdit">&times;</button>
     <h2>Şaxsiy ma'lumotlarni tahrirlaş</h2>
-    <p class="modal-role">Ōzgarishlar saytda darhol saqlanadi</p>
+    <p class="modal-role">Ōzgarishlar bulutli bazaga saqlanadi</p>
     <form id="profileEditForm">
       <div class="form-group">
         <label for="editProfName">Ism-familiya</label>
@@ -512,7 +512,7 @@
         <label for="editProfSkills">Kōnikmalar (vergul bilan ajrating)</label>
         <input type="text" id="editProfSkills" placeholder="ArcGIS, CorelDRAW, Masofadan zondlaş">
       </div>
-      <button type="submit" class="submit-btn">Saqlaş ✓</button>
+      <button type="submit" class="submit-btn" id="saveProfSubmitBtn">Saqlaş ✓</button>
     </form>
   </div>
 </div>
@@ -535,7 +535,7 @@
 
     <div id="adminPanelView" style="display: none;">
       <h2>Admin boshqaruvi faol</h2>
-      <p class="modal-role">Endi barcha bōlimlarda ma'lumot qōşiş, tahrirlaş va ōçiriş tugmalari oçiq</p>
+      <p class="modal-role">Bulutli baza ulangan — kiritilgan ma'lumotlar barcha foydalanuvçilarga kōrinadi</p>
       <form id="changePassForm">
         <div class="form-group">
           <label for="newAdminPass">Yangi parol ōrnatiş (ixtiyoriy)</label>
@@ -611,6 +611,11 @@
 </div>
 
 <script>
+  // --- SUPABASE BULUTLI BAZA SOZLAMALARI ---
+  const SUPABASE_URL = 'https://zwagvqqqjonvijylmzgj.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_QdtoJRPxLjAwnjRaf_CprA_-NMEcEQq';
+  const sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
   // --- YANGI O'ZBEK ALIFBOSI KONVERTORI ---
   function toNewUzbekLatin(text) {
     if (!text) return '';
@@ -621,50 +626,22 @@
       .replace(/CH/g, 'Ç').replace(/Ch/g, 'Ç').replace(/ch/g, 'ç');
   }
 
-  // --- BOSHLANG'ICH MA'LUMOTLAR BAZASI ---
-  const defaultDatabase = {
-    maps: [
-      { id: 101, tag: 'Tematik xarita', title: "Namangan viloyatining siyosiy-ma'muriy xaritasi", sub: "ArcMap · CorelDRAW", format: "Web xarita / URL", link: "xarita.html?id=siyosiy" },
-      { id: 102, tag: 'Tabiiy xarita', title: "Namangan viloyatining tabiiy-geografik xaritasi", sub: "Gipsometrik va relyef tahlili", format: "Web xarita / URL", link: "xarita.html?id=tabiiy" },
-      { id: 103, tag: 'Demografik xarita', title: "Namangan viloyati aholisining hududiy joylaşuvi va demografik kōrsatkiçlari xaritasi", sub: "Tumanlar kesimida aholi tahlili", format: "Web xarita / URL", link: "xarita.html?id=demo" },
-      { id: 104, tag: 'Masofadan zondlaş', title: "Toşkent şahri yer sirti harorati (LST) taqsimoti xaritasi", sub: "Landsat 8/9 issiqlik kanali tahlili", format: "Web xarita / URL", link: "xarita.html?id=lst" },
-      { id: 105, tag: 'Masofadan zondlaş', title: "Toşkent şahri ōsimlik qoplami indeksi (NDVI) fazoviy tahlil xaritasi", sub: "Sentinel-2 multispektral tahlili", format: "Web xarita / URL", link: "xarita.html?id=ndvi" }
-    ],
-    projects: [
-      { id: 201, tag: 'ArcGIS Dashboard', title: "NAMANGAN VILOYATI AHOLISI VA INFRATUZILMASI DAŞBORDI", sub: "Tumanlar kesimida aholi soni va ijtimoiy-infratuzilma kōrsatkiçlarini real vaqt rejimida tahlil qiluvçi interaktiv boshqaruv paneli", format: "Web xarita / URL", link: "https://cacgeoportal-hub.maps.arcgis.com/apps/dashboards/4346a0f70dca46e3b6acf753e9f075f2#" },
-      { id: 202, tag: 'ArcGIS Instant Apps · Sidebar', title: "Namangan viloyati aholi statistikasi", sub: "Demografik qatlamlarni boshqariş, hududlar bōyiça qidiriş va atributiv ma'lumotlarni kōriş imkonini beruvçi interaktiv veb-xarita", format: "Web xarita / URL", link: "https://cacgeoportal-hub.maps.arcgis.com/apps/instant/sidebar/index.html?appid=0a0d396ea2b3486a82756bd11d45cf8f" },
-      { id: 203, tag: 'ArcGIS StoryMaps', title: "Namangan viloyatining aholi statistikasi va infratuzilmasi", sub: "Dinamik xaritalar, statistik tahlillar va geografik sharhlar uygʻunlaştirilgan raqamli kartografik hikoya", format: "Web xarita / URL", link: "https://storymaps.arcgis.com/stories/65120aab18684508bee88fdf98996034" },
-      { id: 204, tag: 'ArcGIS Survey123', title: "Aholi ōrtasida ijtimoiy sōrovnoma", sub: "Geolokatsiyaga boḡlangan holda aholi fikrini tezkor tōplaş va geofazoviy ma'lumotlar bazasiga uzatiş sōrovnoma tizimi", format: "Web xarita / URL", link: "https://survey123.arcgis.com/share/b598c6453ad5427ab5bbfe71df980261" }
-    ],
-    practicals: [],
-    articles: [],
-    certs: []
-  };
+  // --- BOSHLANG'ICH STANDART MA'LUMOTLAR (Baza bo'sh bo'lganda avtomatik yuklanadi) ---
+  const initialSeedItems = [
+    { id: 101, category: 'maps', tag: 'Tematik xarita', title: "Namangan viloyatining siyosiy-ma'muriy xaritasi", sub: "ArcMap · CorelDRAW", format: "Web xarita / URL", link: "xarita.html?id=siyosiy", file_name: "" },
+    { id: 102, category: 'maps', tag: 'Tabiiy xarita', title: "Namangan viloyatining tabiiy-geografik xaritasi", sub: "Gipsometrik va relyef tahlili", format: "Web xarita / URL", link: "xarita.html?id=tabiiy", file_name: "" },
+    { id: 103, category: 'maps', tag: 'Demografik xarita', title: "Namangan viloyati aholisining hududiy joylaşuvi va demografik kōrsatkiçlari xaritasi", sub: "Tumanlar kesimida aholi tahlili", format: "Web xarita / URL", link: "xarita.html?id=demo", file_name: "" },
+    { id: 104, category: 'maps', tag: 'Masofadan zondlaş', title: "Toşkent şahri yer sirti harorati (LST) taqsimoti xaritasi", sub: "Landsat 8/9 issiqlik kanali tahlili", format: "Web xarita / URL", link: "xarita.html?id=lst", file_name: "" },
+    { id: 105, category: 'maps', tag: 'Masofadan zondlaş', title: "Toşkent şahri ōsimlik qoplami indeksi (NDVI) fazoviy tahlil xaritasi", sub: "Sentinel-2 multispektral tahlili", format: "Web xarita / URL", link: "xarita.html?id=ndvi", file_name: "" },
+    { id: 201, category: 'projects', tag: 'ArcGIS Dashboard', title: "NAMANGAN VILOYATI AHOLISI VA INFRATUZILMASI DAŞBORDI", sub: "Tumanlar kesimida aholi soni va ijtimoiy-infratuzilma kōrsatkiçlarini real vaqt rejimida tahlil qiluvçi interaktiv boshqaruv paneli", format: "Web xarita / URL", link: "https://cacgeoportal-hub.maps.arcgis.com/apps/dashboards/4346a0f70dca46e3b6acf753e9f075f2#", file_name: "" },
+    { id: 202, category: 'projects', tag: 'ArcGIS Instant Apps · Sidebar', title: "Namangan viloyati aholi statistikasi", sub: "Demografik qatlamlarni boshqariş, hududlar bōyiça qidiriş va atributiv ma'lumotlarni kōriş imkonini beruvçi interaktiv veb-xarita", format: "Web xarita / URL", link: "https://cacgeoportal-hub.maps.arcgis.com/apps/instant/sidebar/index.html?appid=0a0d396ea2b3486a82756bd11d45cf8f", file_name: "" },
+    { id: 203, category: 'projects', tag: 'ArcGIS StoryMaps', title: "Namangan viloyatining aholi statistikasi va infratuzilmasi", sub: "Dinamik xaritalar, statistik tahlillar va geografik sharhlar uygʻunlaştirilgan raqamli kartografik hikoya", format: "Web xarita / URL", link: "https://storymaps.arcgis.com/stories/65120aab18684508bee88fdf98996034", file_name: "" },
+    { id: 204, category: 'projects', tag: 'ArcGIS Survey123', title: "Aholi ōrtasida ijtimoiy sōrovnoma", sub: "Geolokatsiyaga boḡlangan holda aholi fikrini tezkor tōplaş va geofazoviy ma'lumotlar bazasiga uzatiş sōrovnoma tizimi", format: "Web xarita / URL", link: "https://survey123.arcgis.com/share/b598c6453ad5427ab5bbfe71df980261", file_name: "" }
+  ];
 
-  let siteData = JSON.parse(localStorage.getItem('gisOlamiFullDB'));
-  if (!siteData) {
-    // Oldingi saqlangan amaliy ishlar bo'lsa o'tkazib olamiz
-    const oldPracticals = JSON.parse(localStorage.getItem('gisOlamiPracticals') || '[]').map(p => ({
-      id: p.id,
-      tag: toNewUzbekLatin(p.subject),
-      title: toNewUzbekLatin(p.title),
-      sub: `Muallif: ${toNewUzbekLatin(p.author)}`,
-      format: p.format,
-      link: p.link || '',
-      fileName: p.fileName || '',
-      hasLocalFile: p.hasLocalFile || false
-    }));
-    defaultDatabase.practicals = oldPracticals;
-    siteData = defaultDatabase;
-    localStorage.setItem('gisOlamiFullDB', JSON.stringify(siteData));
-  }
+  let siteData = { maps: [], projects: [], practicals: [], articles: [], certs: [] };
 
-  function saveSiteData() {
-    localStorage.setItem('gisOlamiFullDB', JSON.stringify(siteData));
-  }
-
-  // Shaxsiy ma'lumotlar bazasi
-  let profileData = JSON.parse(localStorage.getItem('gisOlamiProfile')) || {
+  let profileData = {
     name: "Sohibjonov Bunyod",
     role: "Kartograf · GIS mutaxassisi (3-bosqiç talabasi)",
     bio: "Assalomu alaykum! Men Ōzbekiston Milliy universiteti Geografiya va geoinformatsion tizimlar fakultetida tahsil olaman. Geografik xaritalarni loyihalash, kartografik generalizatsiya jarayonlari hamda kosmik suratlarni tahlili bilan şuḡullanaman.",
@@ -676,9 +653,73 @@
     document.getElementById('profRoleView').textContent = profileData.role;
     document.getElementById('profBioView').textContent = profileData.bio;
     const skillsBox = document.getElementById('profSkillsView');
-    skillsBox.innerHTML = profileData.skills.map(s => `<span>${s.trim()}</span>`).join('');
+    skillsBox.innerHTML = (profileData.skills || []).map(s => `<span>${s.trim()}</span>`).join('');
   }
   renderProfile();
+
+  // --- SUPABASE BILAN MA'LUMOT ALMASHISH ---
+  async function loadCloudData() {
+    try {
+      // 1. Shaxsiy ma'lumotlarni yuklash
+      const { data: profRows } = await sbClient.from('site_profile').select('*').eq('id', 1);
+      if (profRows && profRows.length > 0) {
+        profileData = {
+          name: profRows[0].name,
+          role: profRows[0].role,
+          bio: profRows[0].bio,
+          skills: profRows[0].skills || []
+        };
+        renderProfile();
+      } else {
+        await sbClient.from('site_profile').upsert({ id: 1, ...profileData });
+      }
+
+      // 2. Barcha bo'lim elementlarini yuklash
+      const { data: rows, error } = await sbClient.from('portfolio_items').select('*').order('id', { ascending: true });
+      if (error) throw error;
+
+      if (!rows || rows.length === 0) {
+        await sbClient.from('portfolio_items').insert(initialSeedItems);
+        distributeRows(initialSeedItems);
+      } else {
+        distributeRows(rows);
+      }
+      renderCurrentTab();
+    } catch (err) {
+      console.error('Supabase yuklash xatosi:', err);
+      distributeRows(initialSeedItems);
+      renderCurrentTab();
+    }
+  }
+
+  function distributeRows(rows) {
+    siteData = { maps: [], projects: [], practicals: [], articles: [], certs: [] };
+    rows.forEach(r => {
+      if (siteData[r.category]) {
+        siteData[r.category].push({
+          id: r.id,
+          tag: r.tag || '',
+          title: r.title || '',
+          sub: r.sub || '',
+          format: r.format || '',
+          link: r.link || '',
+          fileName: r.file_name || ''
+        });
+      }
+    });
+  }
+
+  async function uploadFileToCloud(id, file) {
+    const ext = file.name.split('.').pop();
+    const safePath = `uploads/${id}_${Date.now()}.${ext}`;
+    const { error } = await sbClient.storage.from('gis-files').upload(safePath, file, { upsert: true });
+    if (error) {
+      alert("Fayl yuklashda xatolik: " + error.message);
+      return null;
+    }
+    const { data } = sbClient.storage.from('gis-files').getPublicUrl(safePath);
+    return data.publicUrl;
+  }
 
   // --- KO'P TILLILIK ---
   const translations = {
@@ -741,7 +782,7 @@
   applyTheme(localStorage.getItem('gisOlamiTheme') || 'light');
   themeToggle.addEventListener('click', () => applyTheme(document.body.classList.contains('dark-theme') ? 'light' : 'dark'));
 
-  // --- ADMIN REJIMI (PAROL BILAN KIRISH VA CHIQISH) ---
+  // --- ADMIN REJIMI ---
   let adminPassword = localStorage.getItem('gisOlamiAdminPass') || 'bunyod2026';
   let isAdmin = sessionStorage.getItem('gisOlamiIsAdmin') === 'true';
 
@@ -769,7 +810,7 @@
       adminAuthModal.classList.remove('active');
       updateAdminUI();
     } else {
-      alert("Parol noto‘g‘ri! (Boshlang‘ich parol: bunyod2026)");
+      alert("Parol noto‘g‘ri!");
     }
   });
 
@@ -780,7 +821,7 @@
       adminPassword = np;
       localStorage.setItem('gisOlamiAdminPass', np);
       this.reset();
-      alert("Admin paroli muvaffaqiyatli yangilandi!");
+      alert("Admin paroli yangilandi!");
     }
   });
 
@@ -791,38 +832,7 @@
     updateAdminUI();
   });
 
-  // --- INDEXEDDB FAYL SAQLASH ---
-  let db;
-  const dbReq = indexedDB.open('GisOlamiFilesDB', 1);
-  dbReq.onupgradeneeded = e => {
-    db = e.target.result;
-    if (!db.objectStoreNames.contains('files')) db.createObjectStore('files', { keyPath: 'id' });
-  };
-  dbReq.onsuccess = e => { db = e.target.result; };
-
-  function saveFileToDB(id, file) {
-    return new Promise(resolve => {
-      if (!db || !file) return resolve(false);
-      const tx = db.transaction('files', 'readwrite');
-      tx.objectStore('files').put({ id, blob: file, name: file.name, type: file.type });
-      tx.oncomplete = () => resolve(true);
-      tx.onerror = () => resolve(false);
-    });
-  }
-  function openFileFromDB(id) {
-    if (!db) return;
-    const tx = db.transaction('files', 'readonly');
-    const req = tx.objectStore('files').get(id);
-    req.onsuccess = () => {
-      if (req.result && req.result.blob) window.open(URL.createObjectURL(req.result.blob), '_blank');
-    };
-  }
-  function deleteFileFromDB(id) {
-    if (!db) return;
-    db.transaction('files', 'readwrite').objectStore('files').delete(id);
-  }
-
-  // --- BO'LIMLAR VA KARTOCHKALARNI CHIZISH ---
+  // --- BO'LIMLAR VA KARTOCHKALAR ---
   let activeTab = 'all';
   let activeFilterTag = 'all';
 
@@ -867,10 +877,8 @@
     const listEl = document.getElementById('mainItemsList');
     const emptyEl = document.getElementById('emptyStateBox');
 
-    // "Hamma ishlar" tabida + Qo'shish tugmasi yashiriladi (alohida bo'limlarda qo'shiladi)
     addBtn.style.visibility = activeTab === 'all' ? 'hidden' : 'visible';
 
-    // Filtr tugmalari (faqat mavjud teglar/fanlar bo'yicha)
     const uniqueTags = [];
     const seen = new Set();
     items.forEach(item => {
@@ -931,12 +939,9 @@
       const formatBadge = item.format ? `<span class="item-tag format-tag">${item.format}</span>` : '';
       const fileBadge = item.fileName ? `<span class="item-tag file-badge">📎 ${item.fileName}</span>` : '';
 
-      let openBtn = '';
-      if (item.hasLocalFile) {
-        openBtn = `<button class="open-file-btn" data-open-id="${item.id}">${t.btnOpen}</button>`;
-      } else if (item.link) {
-        openBtn = `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="open-file-btn">${t.btnOpen}</a>`;
-      }
+      const openBtn = item.link
+        ? `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="open-file-btn">${t.btnOpen}</a>`
+        : '';
 
       card.innerHTML = `
         <span class="map-num">${numStr}</span>
@@ -954,18 +959,16 @@
       listEl.appendChild(card);
     });
 
-    listEl.querySelectorAll('[data-open-id]').forEach(b => b.addEventListener('click', () => openFileFromDB(Number(b.getAttribute('data-open-id')))));
-
     listEl.querySelectorAll('[data-edit-id]').forEach(b => b.addEventListener('click', () => {
       openEditorModal(b.getAttribute('data-edit-cat'), Number(b.getAttribute('data-edit-id')));
     }));
 
-    listEl.querySelectorAll('[data-del-id]').forEach(b => b.addEventListener('click', () => {
+    listEl.querySelectorAll('[data-del-id]').forEach(b => b.addEventListener('click', async () => {
       const cat = b.getAttribute('data-del-cat');
       const id = Number(b.getAttribute('data-del-id'));
+      b.disabled = true;
+      await sbClient.from('portfolio_items').delete().eq('id', id);
       siteData[cat] = siteData[cat].filter(x => x.id !== id);
-      saveSiteData();
-      deleteFileFromDB(id);
       renderCurrentTab();
     }));
   }
@@ -991,7 +994,6 @@
     document.getElementById('editItemCategory').value = cat;
     document.getElementById('editItemId').value = editId || '';
 
-    // Mavjud teglar tavsiyasi
     const dl = document.getElementById('tagSuggestions');
     dl.innerHTML = '';
     const tags = new Set((siteData[cat] || []).map(i => i.tag).filter(Boolean));
@@ -1027,49 +1029,72 @@
 
   document.getElementById('itemEditorForm').addEventListener('submit', async function(e) {
     e.preventDefault();
-    const cat = document.getElementById('editItemCategory').value;
-    const editIdVal = document.getElementById('editItemId').value;
-    const isEdit = Boolean(editIdVal);
-    const id = isEdit ? Number(editIdVal) : Date.now();
+    const submitBtn = document.getElementById('saveItemSubmitBtn');
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Bulutga yuklanmoqda... ⏳";
 
-    const selectedFile = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
-    let savedLocally = false;
-    let fileName = '';
+    try {
+      const cat = document.getElementById('editItemCategory').value;
+      const editIdVal = document.getElementById('editItemId').value;
+      const isEdit = Boolean(editIdVal);
+      const id = isEdit ? Number(editIdVal) : Date.now();
 
-    if (isEdit) {
-      const prev = siteData[cat].find(x => x.id === id);
-      if (prev) {
-        savedLocally = prev.hasLocalFile || false;
-        fileName = prev.fileName || '';
+      const selectedFile = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+      let linkVal = document.getElementById('inpItemLink').value.trim();
+      let fileName = '';
+
+      if (isEdit) {
+        const prev = siteData[cat].find(x => x.id === id);
+        if (prev) fileName = prev.fileName || '';
       }
+
+      if (selectedFile) {
+        const uploadedUrl = await uploadFileToCloud(id, selectedFile);
+        if (uploadedUrl) {
+          linkVal = uploadedUrl;
+          fileName = selectedFile.name;
+        }
+      }
+
+      const dbRecord = {
+        id,
+        category: cat,
+        tag: toNewUzbekLatin(document.getElementById('inpCategoryTag').value.trim()),
+        title: toNewUzbekLatin(document.getElementById('inpItemTitle').value.trim()),
+        sub: toNewUzbekLatin(document.getElementById('inpItemSub').value.trim()),
+        format: document.getElementById('inpItemFormat').value,
+        link: linkVal,
+        file_name: fileName
+      };
+
+      const { error } = await sbClient.from('portfolio_items').upsert(dbRecord);
+      if (error) throw error;
+
+      const localObj = {
+        id: dbRecord.id,
+        tag: dbRecord.tag,
+        title: dbRecord.title,
+        sub: dbRecord.sub,
+        format: dbRecord.format,
+        link: dbRecord.link,
+        fileName: dbRecord.file_name
+      };
+
+      if (isEdit) {
+        const idx = siteData[cat].findIndex(x => x.id === id);
+        if (idx !== -1) siteData[cat][idx] = localObj;
+      } else {
+        siteData[cat].push(localObj);
+      }
+
+      itemEditorModal.classList.remove('active');
+      renderCurrentTab();
+    } catch (err) {
+      alert("Saqlashda xatolik yuz berdi: " + err.message);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Bulutga saqlaş ✓";
     }
-
-    if (selectedFile) {
-      savedLocally = await saveFileToDB(id, selectedFile);
-      fileName = selectedFile.name;
-    }
-
-    const record = {
-      id,
-      tag: toNewUzbekLatin(document.getElementById('inpCategoryTag').value.trim()),
-      title: toNewUzbekLatin(document.getElementById('inpItemTitle').value.trim()),
-      sub: toNewUzbekLatin(document.getElementById('inpItemSub').value.trim()),
-      format: document.getElementById('inpItemFormat').value,
-      link: document.getElementById('inpItemLink').value.trim(),
-      fileName,
-      hasLocalFile: savedLocally
-    };
-
-    if (isEdit) {
-      const idx = siteData[cat].findIndex(x => x.id === id);
-      if (idx !== -1) siteData[cat][idx] = record;
-    } else {
-      siteData[cat].push(record);
-    }
-
-    saveSiteData();
-    itemEditorModal.classList.remove('active');
-    renderCurrentTab();
   });
 
   // --- SHAXSIY MA'LUMOTLARNI TAHRIRLASH ---
@@ -1085,25 +1110,34 @@
     document.getElementById('editProfName').value = profileData.name;
     document.getElementById('editProfRole').value = profileData.role;
     document.getElementById('editProfBio').value = profileData.bio;
-    document.getElementById('editProfSkills').value = profileData.skills.join(', ');
+    document.getElementById('editProfSkills').value = (profileData.skills || []).join(', ');
     profileModal.classList.remove('active');
     profileEditModal.classList.add('active');
   });
   document.getElementById('closeProfileEdit').addEventListener('click', () => profileEditModal.classList.remove('active'));
   profileEditModal.addEventListener('click', e => { if (e.target === profileEditModal) profileEditModal.classList.remove('active'); });
 
-  document.getElementById('profileEditForm').addEventListener('submit', function(e) {
+  document.getElementById('profileEditForm').addEventListener('submit', async function(e) {
     e.preventDefault();
-    profileData = {
-      name: toNewUzbekLatin(document.getElementById('editProfName').value.trim()),
-      role: toNewUzbekLatin(document.getElementById('editProfRole').value.trim()),
-      bio: toNewUzbekLatin(document.getElementById('editProfBio').value.trim()),
-      skills: document.getElementById('editProfSkills').value.split(',').map(s => toNewUzbekLatin(s.trim())).filter(Boolean)
-    };
-    localStorage.setItem('gisOlamiProfile', JSON.stringify(profileData));
-    renderProfile();
-    profileEditModal.classList.remove('active');
-    profileModal.classList.add('active');
+    const btn = document.getElementById('saveProfSubmitBtn');
+    btn.disabled = true;
+    try {
+      profileData = {
+        name: toNewUzbekLatin(document.getElementById('editProfName').value.trim()),
+        role: toNewUzbekLatin(document.getElementById('editProfRole').value.trim()),
+        bio: toNewUzbekLatin(document.getElementById('editProfBio').value.trim()),
+        skills: document.getElementById('editProfSkills').value.split(',').map(s => toNewUzbekLatin(s.trim())).filter(Boolean)
+      };
+      const { error } = await sbClient.from('site_profile').upsert({ id: 1, ...profileData });
+      if (error) throw error;
+      renderProfile();
+      profileEditModal.classList.remove('active');
+      profileModal.classList.add('active');
+    } catch (err) {
+      alert("Saqlashda xatolik: " + err.message);
+    } finally {
+      btn.disabled = false;
+    }
   });
 
   // Ijtimoiy tarmoqlar va Bog'lanish oynalari
@@ -1117,9 +1151,10 @@
   document.getElementById('closeContact').addEventListener('click', () => contactModal.classList.remove('active'));
   contactModal.addEventListener('click', e => { if (e.target === contactModal) contactModal.classList.remove('active'); });
 
-  // Boshlang'ich ishga tushirish
+  // Ishga tushirish
   applyLanguage(currentLang);
   updateAdminUI();
+  loadCloudData();
 </script>
 
 </body>
