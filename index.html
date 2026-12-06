@@ -105,7 +105,7 @@
     overflow: hidden; border: 3px solid var(--accent); padding: 0;
   }
   .logo img {
-    width: 100%; height: 100%; object-fit: cover; display: block;
+    width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block;
   }
   .logo:hover { transform: scale(1.06); }
   nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -247,14 +247,46 @@
   .close-btn { position: absolute; top: 16px; right: 20px; font-size: 28px; background: none; border: none; cursor: pointer; color: #888; }
   .close-btn:hover { color: var(--modal-text); }
   .profile-img {
-    width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid var(--accent);
-    margin: 0 auto 16px; display: block; background: #ddd;
+    width: 120px; height: 120px; border-radius: 50%; object-fit: cover; object-position: center 22%;
+    border: 4px solid var(--accent); margin: 0 auto 16px; display: block; background: #ddd;
   }
   .modal-card h2 { font-size: 24px; margin-bottom: 6px; }
   .modal-role { font-size: 14px; color: var(--modal-sub); font-weight: 600; margin-bottom: 16px; }
   .modal-bio { font-size: 15px; line-height: 1.6; color: var(--modal-text); text-align: left; background: var(--modal-box-bg); padding: 16px; border-radius: 12px; }
   .skills-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; }
   .skills-tags span { background: #222; color: var(--accent); font-size: 13px; padding: 6px 12px; border-radius: 8px; font-weight: 600; border: 1px solid #3a3a3a; }
+
+  .avatar-edit-row {
+    display: flex; align-items: center; gap: 14px; background: var(--modal-box-bg);
+    padding: 12px 14px; border-radius: 14px; margin-bottom: 14px; text-align: left;
+  }
+  .avatar-preview-mini {
+    width: 60px; height: 60px; border-radius: 50%; object-fit: cover; object-position: center 22%;
+    border: 2.5px solid var(--accent); flex-shrink: 0; background: #333;
+  }
+  .avatar-pick-btn {
+    background: var(--pill-bg); color: var(--accent); border: 1px solid #3a3a3a; padding: 10px 14px;
+    border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.2s;
+  }
+  .avatar-pick-btn:hover { opacity: 0.9; }
+
+  /* Rasmni dumaloq kesish / joylashuv oynasi */
+  .crop-stage-wrap {
+    position: relative; width: 260px; height: 260px; margin: 12px auto 14px;
+    border-radius: 50%; overflow: hidden; background: #141414;
+    border: 3px solid var(--accent); cursor: grab; touch-action: none; user-select: none;
+  }
+  .crop-stage-wrap:active { cursor: grabbing; }
+  .crop-stage-wrap img {
+    position: absolute; top: 0; left: 0; transform-origin: top left;
+    max-width: none; pointer-events: none;
+  }
+  .zoom-row {
+    display: flex; align-items: center; gap: 10px; margin: 10px 0 16px;
+    background: var(--modal-box-bg); padding: 10px 14px; border-radius: 12px;
+  }
+  .zoom-row label { font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .zoom-row input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
 
   .form-group { display: flex; flex-direction: column; gap: 6px; text-align: left; margin-bottom: 14px; }
   .form-group label { font-size: 13px; font-weight: 600; color: var(--modal-text); }
@@ -358,8 +390,8 @@
 </div>
 
 <header>
-  <a class="logo" id="openProfile" href="javascript:void(0)" title="Sohibjonov Bunyod">
-    <img src="ozim.png" alt="Sohibjonov Bunyod">
+  <a class="logo" id="headerAvatarBtn" href="javascript:void(0)" title="Sohibjonov Bunyod">
+    <img id="headerAvatarImg" src="ozim.png" alt="Sohibjonov Bunyod">
   </a>
   <nav>
     <a class="nav-pill" href="javascript:void(0)" id="navAbout" data-i18n="navAbout">Men haqimda</a>
@@ -483,7 +515,7 @@
 <div class="modal-overlay" id="profileModal">
   <div class="modal-card">
     <button class="close-btn" id="closeProfile">&times;</button>
-    <img src="ozim.png" alt="Sohibjonov Bunyod" class="profile-img">
+    <img id="profImgView" src="ozim.png" alt="Sohibjonov Bunyod" class="profile-img">
     <h2 id="profNameView">Sohibjonov Bunyod</h2>
     <p class="modal-role" id="profRoleView">Kartograf · GIS mutaxassisi (3-bosqiç talabasi)</p>
     <div class="modal-bio" id="profBioView">
@@ -502,6 +534,14 @@
     <h2>Şaxsiy ma'lumotlarni tahrirlaş</h2>
     <p class="modal-role">Ōzgarishlar bulutli bazaga saqlanadi</p>
     <form id="profileEditForm">
+      <div class="avatar-edit-row">
+        <img id="editAvatarPreview" src="ozim.png" alt="Profil rasmi" class="avatar-preview-mini">
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:700;margin-bottom:6px;">Profil va dumaloq rasm</div>
+          <button type="button" class="avatar-pick-btn" id="openCropFromProfileBtn">🖼️ Rasmni tanlash va kesish</button>
+        </div>
+      </div>
+
       <div class="form-group">
         <label for="editProfName">Ism-familiya</label>
         <input type="text" id="editProfName" required>
@@ -520,6 +560,29 @@
       </div>
       <button type="submit" class="submit-btn" id="saveProfSubmitBtn">Saqlaş ✓</button>
     </form>
+  </div>
+</div>
+
+<!-- RASMNI TANLASH VA DUMALOQ KESISH OYNASI -->
+<div class="modal-overlay" id="avatarCropModal">
+  <div class="modal-card">
+    <button class="close-btn" id="closeCropModal">&times;</button>
+    <h2>Rasmni sozlash</h2>
+    <p class="modal-role">Rasmni suring va kattalashtirib dumaloq oynaga moslang</p>
+
+    <input type="file" id="cropFileInput" accept="image/*" style="display:none;">
+    <button type="button" class="avatar-pick-btn" id="chooseNewImageBtn" style="width:100%;padding:11px;">📁 Qurilmadan rasm tanlash</button>
+
+    <div class="crop-stage-wrap" id="cropStage" title="Sichqoncha yoki barmoq bilan suring">
+      <img id="cropTargetImg" src="ozim.png" alt="Kesish rasmi">
+    </div>
+
+    <div class="zoom-row">
+      <label for="cropZoomSlider">Masshtab:</label>
+      <input type="range" id="cropZoomSlider" min="0.5" max="3" step="0.02" value="1">
+    </div>
+
+    <button type="button" class="submit-btn" id="applyCropBtn">Kesish va bulutga saqlash ✓</button>
   </div>
 </div>
 
@@ -632,7 +695,7 @@
       .replace(/CH/g, 'Ç').replace(/Ch/g, 'Ç').replace(/ch/g, 'ç');
   }
 
-  // --- BOSHLANG'ICH STANDART MA'LUMOTLAR (Baza bo'sh bo'lganda avtomatik yuklanadi) ---
+  // --- BOSHLANG'ICH STANDART MA'LUMOTLAR ---
   const initialSeedItems = [
     { id: 101, category: 'maps', tag: 'Tematik xarita', title: "Namangan viloyatining siyosiy-ma'muriy xaritasi", sub: "ArcMap · CorelDRAW", format: "Web xarita / URL", link: "xarita.html?id=siyosiy", file_name: "" },
     { id: 102, category: 'maps', tag: 'Tabiiy xarita', title: "Namangan viloyatining tabiiy-geografik xaritasi", sub: "Gipsometrik va relyef tahlili", format: "Web xarita / URL", link: "xarita.html?id=tabiiy", file_name: "" },
@@ -651,8 +714,16 @@
     name: "Sohibjonov Bunyod",
     role: "Kartograf · GIS mutaxassisi (3-bosqiç talabasi)",
     bio: "Assalomu alaykum! Men Ōzbekiston Milliy universiteti Geografiya va geoinformatsion tizimlar fakultetida tahsil olaman. Geografik xaritalarni loyihalash, kartografik generalizatsiya jarayonlari hamda kosmik suratlarni tahlili bilan şuḡullanaman.",
-    skills: ["ArcMap / ArcGIS", "CorelDRAW", "Masofadan zondlaş", "Web Kartografiya"]
+    skills: ["ArcMap / ArcGIS", "CorelDRAW", "Masofadan zondlaş", "Web Kartografiya"],
+    avatarUrl: "ozim.png"
   };
+
+  function applyAvatarToUI(url) {
+    const src = url || "ozim.png";
+    document.getElementById('headerAvatarImg').src = src;
+    document.getElementById('profImgView').src = src;
+    document.getElementById('editAvatarPreview').src = src;
+  }
 
   function renderProfile() {
     document.getElementById('profNameView').textContent = profileData.name;
@@ -660,6 +731,7 @@
     document.getElementById('profBioView').textContent = profileData.bio;
     const skillsBox = document.getElementById('profSkillsView');
     skillsBox.innerHTML = (profileData.skills || []).map(s => `<span>${s.trim()}</span>`).join('');
+    applyAvatarToUI(profileData.avatarUrl);
   }
   renderProfile();
 
@@ -668,15 +740,33 @@
     try {
       const { data: profRows } = await sbClient.from('site_profile').select('*').eq('id', 1);
       if (profRows && profRows.length > 0) {
+        const rowSkills = profRows[0].skills;
+        let parsedSkills = ["ArcMap / ArcGIS", "CorelDRAW", "Masofadan zondlaş", "Web Kartografiya"];
+        let savedAvatar = "ozim.png";
+
+        if (Array.isArray(rowSkills)) {
+          parsedSkills = rowSkills;
+        } else if (rowSkills && typeof rowSkills === 'object') {
+          if (Array.isArray(rowSkills.list)) parsedSkills = rowSkills.list;
+          if (rowSkills.avatar) savedAvatar = rowSkills.avatar;
+        }
+
         profileData = {
-          name: profRows[0].name,
-          role: profRows[0].role,
-          bio: profRows[0].bio,
-          skills: profRows[0].skills || []
+          name: profRows[0].name || profileData.name,
+          role: profRows[0].role || profileData.role,
+          bio: profRows[0].bio || profileData.bio,
+          skills: parsedSkills,
+          avatarUrl: savedAvatar
         };
         renderProfile();
       } else {
-        await sbClient.from('site_profile').upsert({ id: 1, ...profileData });
+        await sbClient.from('site_profile').upsert({
+          id: 1,
+          name: profileData.name,
+          role: profileData.role,
+          bio: profileData.bio,
+          skills: { list: profileData.skills, avatar: profileData.avatarUrl }
+        });
       }
 
       const { data: rows, error } = await sbClient.from('portfolio_items').select('*').order('id', { ascending: true });
@@ -713,10 +803,9 @@
     });
   }
 
-  async function uploadFileToCloud(id, file) {
-    const ext = file.name.split('.').pop();
-    const safePath = `uploads/${id}_${Date.now()}.${ext}`;
-    const { error } = await sbClient.storage.from('gis-files').upload(safePath, file, { upsert: true });
+  async function uploadBlobToCloud(pathPrefix, blob, ext) {
+    const safePath = `uploads/${pathPrefix}_${Date.now()}.${ext}`;
+    const { error } = await sbClient.storage.from('gis-files').upload(safePath, blob, { upsert: true });
     if (error) {
       alert("Fayl yuklashda xatolik: " + error.message);
       return null;
@@ -1053,7 +1142,8 @@
       }
 
       if (selectedFile) {
-        const uploadedUrl = await uploadFileToCloud(id, selectedFile);
+        const ext = selectedFile.name.split('.').pop();
+        const uploadedUrl = await uploadBlobToCloud(`item_${id}`, selectedFile, ext);
         if (uploadedUrl) {
           linkVal = uploadedUrl;
           fileName = selectedFile.name;
@@ -1101,11 +1191,18 @@
     }
   });
 
-  // --- SHAXSIY MA'LUMOTLARNI TAHRIRLASH ---
+  // --- SHAXSIY MA'LUMOTLAR VA DUMALOQ RASMNI SOZLASH ---
   const profileModal = document.getElementById('profileModal');
   const profileEditModal = document.getElementById('profileEditModal');
+  const avatarCropModal = document.getElementById('avatarCropModal');
 
-  document.getElementById('openProfile').addEventListener('click', () => profileModal.classList.add('active'));
+  document.getElementById('headerAvatarBtn').addEventListener('click', () => {
+    if (isAdmin) {
+      openCropModalWithSrc(profileData.avatarUrl || 'ozim.png');
+    } else {
+      profileModal.classList.add('active');
+    }
+  });
   document.getElementById('navAbout').addEventListener('click', () => profileModal.classList.add('active'));
   document.getElementById('closeProfile').addEventListener('click', () => profileModal.classList.remove('active'));
   profileModal.addEventListener('click', e => { if (e.target === profileModal) profileModal.classList.remove('active'); });
@@ -1115,25 +1212,186 @@
     document.getElementById('editProfRole').value = profileData.role;
     document.getElementById('editProfBio').value = profileData.bio;
     document.getElementById('editProfSkills').value = (profileData.skills || []).join(', ');
+    applyAvatarToUI(profileData.avatarUrl);
     profileModal.classList.remove('active');
     profileEditModal.classList.add('active');
   });
   document.getElementById('closeProfileEdit').addEventListener('click', () => profileEditModal.classList.remove('active'));
   profileEditModal.addEventListener('click', e => { if (e.target === profileEditModal) profileEditModal.classList.remove('active'); });
 
+  // Crop / Pan holati
+  const cropStage = document.getElementById('cropStage');
+  const cropTargetImg = document.getElementById('cropTargetImg');
+  const cropZoomSlider = document.getElementById('cropZoomSlider');
+  const cropFileInput = document.getElementById('cropFileInput');
+
+  let cropScale = 1;
+  let cropBaseScale = 1;
+  let cropOffsetX = 0;
+  let cropOffsetY = 0;
+  let isDraggingCrop = false;
+  let dragStartX = 0;
+  let dragStartY = 0;
+
+  function renderCropTransform() {
+    cropTargetImg.style.transform = `translate(${cropOffsetX}px, ${cropOffsetY}px) scale(${cropScale})`;
+  }
+
+  function resetCropImagePlacement() {
+    const stageSize = 260;
+    const nw = cropTargetImg.naturalWidth || 260;
+    const nh = cropTargetImg.naturalHeight || 260;
+    cropBaseScale = Math.max(stageSize / nw, stageSize / nh);
+    cropScale = cropBaseScale;
+    cropZoomSlider.value = "1";
+    const scaledW = nw * cropScale;
+    const scaledH = nh * cropScale;
+    cropOffsetX = (stageSize - scaledW) / 2;
+    cropOffsetY = (stageSize - scaledH) * 0.25;
+    renderCropTransform();
+  }
+
+  cropTargetImg.addEventListener('load', resetCropImagePlacement);
+
+  function openCropModalWithSrc(src) {
+    cropTargetImg.crossOrigin = "anonymous";
+    cropTargetImg.src = src;
+    if (cropTargetImg.complete && cropTargetImg.naturalWidth) {
+      resetCropImagePlacement();
+    }
+    avatarCropModal.classList.add('active');
+  }
+
+  document.getElementById('openCropFromProfileBtn').addEventListener('click', () => {
+    openCropModalWithSrc(profileData.avatarUrl || 'ozim.png');
+  });
+  document.getElementById('closeCropModal').addEventListener('click', () => avatarCropModal.classList.remove('active'));
+  avatarCropModal.addEventListener('click', e => { if (e.target === avatarCropModal) avatarCropModal.classList.remove('active'); });
+
+  document.getElementById('chooseNewImageBtn').addEventListener('click', () => cropFileInput.click());
+  cropFileInput.addEventListener('change', function() {
+    if (this.files && this.files[0]) {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        cropTargetImg.crossOrigin = null;
+        cropTargetImg.src = ev.target.result;
+      };
+      reader.readAsDataURL(this.files[0]);
+    }
+  });
+
+  cropZoomSlider.addEventListener('input', function() {
+    const stageSize = 260;
+    const prevScale = cropScale;
+    cropScale = cropBaseScale * parseFloat(this.value);
+    const centerX = stageSize / 2;
+    const centerY = stageSize / 2;
+    cropOffsetX = centerX - ((centerX - cropOffsetX) * (cropScale / prevScale));
+    cropOffsetY = centerY - ((centerY - cropOffsetY) * (cropScale / prevScale));
+    renderCropTransform();
+  });
+
+  function startCropDrag(clientX, clientY) {
+    isDraggingCrop = true;
+    dragStartX = clientX - cropOffsetX;
+    dragStartY = clientY - cropOffsetY;
+  }
+  function moveCropDrag(clientX, clientY) {
+    if (!isDraggingCrop) return;
+    cropOffsetX = clientX - dragStartX;
+    cropOffsetY = clientY - dragStartY;
+    renderCropTransform();
+  }
+  function endCropDrag() {
+    isDraggingCrop = false;
+  }
+
+  cropStage.addEventListener('mousedown', e => startCropDrag(e.clientX, e.clientY));
+  window.addEventListener('mousemove', e => moveCropDrag(e.clientX, e.clientY));
+  window.addEventListener('mouseup', endCropDrag);
+
+  cropStage.addEventListener('touchstart', e => {
+    if (e.touches.length === 1) startCropDrag(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+  window.addEventListener('touchmove', e => {
+    if (isDraggingCrop && e.touches.length === 1) moveCropDrag(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+  window.addEventListener('touchend', endCropDrag);
+
+  document.getElementById('applyCropBtn').addEventListener('click', async function() {
+    const btn = this;
+    btn.disabled = true;
+    btn.textContent = "Saqlanmoqda... ⏳";
+    try {
+      const outSize = 400;
+      const stageSize = 260;
+      const ratio = outSize / stageSize;
+      const canvas = document.createElement('canvas');
+      canvas.width = outSize;
+      canvas.height = outSize;
+      const ctx = canvas.getContext('2d');
+
+      ctx.beginPath();
+      ctx.arc(outSize / 2, outSize / 2, outSize / 2, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+
+      const drawX = cropOffsetX * ratio;
+      const drawY = cropOffsetY * ratio;
+      const drawW = (cropTargetImg.naturalWidth || stageSize) * cropScale * ratio;
+      const drawH = (cropTargetImg.naturalHeight || stageSize) * cropScale * ratio;
+      ctx.drawImage(cropTargetImg, drawX, drawY, drawW, drawH);
+
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png', 0.92));
+      const uploadedUrl = await uploadBlobToCloud('avatar', blob, 'png');
+      if (!uploadedUrl) throw new Error("Rasmni bulutga yuklab bo‘lmadi");
+
+      profileData.avatarUrl = uploadedUrl;
+      await sbClient.from('site_profile').upsert({
+        id: 1,
+        name: profileData.name,
+        role: profileData.role,
+        bio: profileData.bio,
+        skills: { list: profileData.skills, avatar: profileData.avatarUrl }
+      });
+
+      renderProfile();
+      avatarCropModal.classList.remove('active');
+    } catch (err) {
+      alert("Rasmni saqlashda xatolik: " + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Kesish va bulutga saqlash ✓";
+    }
+  });
+
   document.getElementById('profileEditForm').addEventListener('submit', async function(e) {
     e.preventDefault();
     const btn = document.getElementById('saveProfSubmitBtn');
     btn.disabled = true;
     try {
+      const parsedList = document.getElementById('editProfSkills').value
+        .split(',')
+        .map(s => toNewUzbekLatin(s.trim()))
+        .filter(Boolean);
+
       profileData = {
         name: toNewUzbekLatin(document.getElementById('editProfName').value.trim()),
         role: toNewUzbekLatin(document.getElementById('editProfRole').value.trim()),
         bio: toNewUzbekLatin(document.getElementById('editProfBio').value.trim()),
-        skills: document.getElementById('editProfSkills').value.split(',').map(s => toNewUzbekLatin(s.trim())).filter(Boolean)
+        skills: parsedList,
+        avatarUrl: profileData.avatarUrl || 'ozim.png'
       };
-      const { error } = await sbClient.from('site_profile').upsert({ id: 1, ...profileData });
+
+      const { error } = await sbClient.from('site_profile').upsert({
+        id: 1,
+        name: profileData.name,
+        role: profileData.role,
+        bio: profileData.bio,
+        skills: { list: profileData.skills, avatar: profileData.avatarUrl }
+      });
       if (error) throw error;
+
       renderProfile();
       profileEditModal.classList.remove('active');
       profileModal.classList.add('active');
