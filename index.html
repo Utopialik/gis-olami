@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIS OLAMI — Sohibjonov Bunyod</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-body: #e9e9e9;
+    --text-main: #222;
+    --text-muted: #555;
+    --marquee-bg: #dedede;
+    --marquee-sub: #333;
+    --marquee-border: rgba(0, 0, 0, 0.06);
+    --pill-bg: #222;
+    --pill-text: #fff;
+    --pill-hover-bg: #333;
+    --accent: #fff083;
+    --accent-hover: #ffe84d;
+    --accent-text: #222;
+    --showcase-bg: #222;
+    --tabs-bg: #333;
+    --tab-btn-bg: #3d3d3d;
+    --tab-btn-text: #ddd;
+    --card-bg: #2c2c2c;
+    --card-hover: #353535;
+    --card-border: #3d3d3d;
+    --modal-bg: #fff;
+    --modal-text: #222;
+    --modal-sub: #666;
+    --modal-box-bg: #f5f5f5;
+    --input-border: #ddd;
+    --input-bg: #f9f9f9;
+    --switcher-bg: #dcdcdc;
+    --switcher-border: rgba(0, 0, 0, 0.08);
+  }
+
+  body.dark-theme {
+    --bg-body: #121212;
+    --text-main: #f3f3f3;
+    --text-muted: #a6a6a6;
+    --marquee-bg: #1a1a1a;
+    --marquee-sub: #b5b5b5;
+    --marquee-border: rgba(255, 255, 255, 0.08);
+    --pill-bg: #262626;
+    --pill-text: #f3f3f3;
+    --pill-hover-bg: #343434;
+    --showcase-bg: #1b1b1b;
+    --tabs-bg: #262626;
+    --tab-btn-bg: #303030;
+    --tab-btn-text: #ccc;
+    --card-bg: #242424;
+    --card-hover: #2e2e2e;
+    --card-border: #383838;
+    --modal-bg: #222;
+    --modal-text: #f3f3f3;
+    --modal-sub: #aaa;
+    --modal-box-bg: #2c2c2c;
+    --input-border: #444;
+    --input-bg: #2b2b2b;
+    --switcher-bg: #242424;
+    --switcher-border: rgba(255, 255, 255, 0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg-body);
+    color: var(--text-main);
+    font-family: Inter, Arial, sans-serif;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  /* Admin rejimi faqat admin kirganda elementlarni ko'rsatadi */
+  .admin-only { display: none !important; }
+  body.is-admin .admin-only { display: inline-flex !important; }
+  body.is-admin .admin-block { display: block !important; }
+
+  /* 0. Eng yuqori harakatlanuvchi lenta */
+  .top-marquee {
+    background: var(--marquee-bg);
+    color: var(--text-main);
+    height: 46px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    font-size: 14px;
+    border-bottom: 1px solid var(--marquee-border);
+  }
+  .marquee-track { display: flex; width: max-content; animation: scrollMarquee 26s linear infinite; }
+  .top-marquee:hover .marquee-track { animation-play-state: paused; }
+  .marquee-group { display: flex; align-items: center; }
+  .marquee-item { display: inline-flex; align-items: center; gap: 14px; padding-right: 48px; white-space: nowrap; }
+  .marquee-item strong { font-weight: 600; }
+  .marquee-item span { font-weight: 400; color: var(--marquee-sub); }
+  .marquee-icon { width: 17px; height: 17px; stroke: var(--text-main); stroke-width: 1.5; fill: none; flex-shrink: 0; }
+  @keyframes scrollMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* 1. Yuqori menyu */
+  header { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; padding: 24px 5%; }
+  .logo {
+    width: 52px; height: 52px; border-radius: 50%; background: var(--pill-bg); color: var(--pill-text);
+    font-size: 20px; font-weight: 800; letter-spacing: -0.02em; display: inline-flex; align-items: center;
+    justify-content: center; cursor: pointer; transition: 0.2s ease; flex-shrink: 0;
+  }
+  .logo:hover { background: var(--pill-hover-bg); color: var(--accent); transform: scale(1.06); }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  nav a.nav-pill {
+    background: var(--pill-bg); color: var(--pill-text); padding: 9px 18px; border-radius: 20px;
+    font-size: 14px; font-weight: 600; transition: 0.2s;
+  }
+  nav a.nav-pill:hover { background: var(--pill-hover-bg); color: var(--accent); transform: translateY(-1px); }
+  a { color: inherit; text-decoration: none; }
+
+  .header-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .lang-switcher {
+    display: inline-flex; background: var(--switcher-bg); border: 1px solid var(--switcher-border);
+    padding: 4px; border-radius: 12px; gap: 3px;
+  }
+  .lang-btn {
+    border: none; background: transparent; color: var(--text-main); font-family: Inter, Arial, sans-serif;
+    font-size: 12.5px; font-weight: 700; padding: 7px 10px; border-radius: 8px; cursor: pointer; transition: 0.2s;
+  }
+  .lang-btn:hover { background: rgba(128, 128, 128, 0.15); }
+  .lang-btn.active { background: #222; color: #fff083; }
+  body.dark-theme .lang-btn.active { background: #fff083; color: #222; }
+
+  .theme-toggle, .admin-pill-btn {
+    height: 44px; border-radius: 12px; border: 1px solid var(--switcher-border); background: var(--switcher-bg);
+    color: var(--text-main); display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: 0.2s; font-family: Inter, Arial, sans-serif; font-weight: 700; font-size: 13px;
+  }
+  .theme-toggle { width: 44px; }
+  .admin-pill-btn { padding: 0 14px; gap: 6px; }
+  .theme-toggle:hover, .admin-pill-btn:hover { transform: translateY(-1px); border-color: var(--text-main); }
+  body.is-admin .admin-pill-btn { background: #223828; color: #7ee296; border-color: #345c3e; }
+  .theme-toggle svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; fill: none; }
+
+  .btn {
+    background: var(--pill-bg); color: var(--pill-text); padding: 13px 22px; border-radius: 12px;
+    font-weight: 600; font-size: 14.5px; cursor: pointer; transition: 0.2s;
+  }
+  .btn:hover { background: var(--pill-hover-bg); color: var(--accent); }
+
+  /* 2. Katta sarlavha */
+  .hero { text-align: center; padding: 7vh 4% 7vh; }
+  .hero small { font-size: 16px; color: var(--text-muted); font-weight: 500; }
+  h1 { font-size: 10.5vw; font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin: 24px 0; }
+  .tagline { display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 600; color: var(--text-main); }
+  .tagline svg { width: 24px; height: 24px; stroke: var(--text-main); stroke-width: 2; fill: none; flex-shrink: 0; }
+  .info { max-width: 680px; margin: 18px auto 0; line-height: 1.6; color: var(--text-muted); font-size: 16px; }
+
+  /* 3. Qora blok */
+  .showcase {
+    margin: 0 3.5%; min-height: 70vh; background: var(--showcase-bg); border-radius: 20px 20px 0 0;
+    padding: 36px 24px 50px; display: flex; flex-direction: column; align-items: center; gap: 26px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; background: var(--tabs-bg); padding: 8px; border-radius: 14px; }
+  .tabs a { color: var(--tab-btn-text); background: var(--tab-btn-bg); padding: 15px 20px; border-radius: 10px; transition: 0.2s; font-weight: 500; font-size: 15px; }
+  .tabs a:hover { background: #4a4a4a; color: #fff; }
+  .tabs a.main { background: var(--accent); color: var(--accent-text); font-weight: 600; }
+
+  .showcase-content { width: 100%; max-width: 960px; flex: 1; display: flex; flex-direction: column; gap: 18px; }
+
+  .section-toolbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; width: 100%;
+  }
+  .sem-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sem-pill {
+    background: #2e2e2e; color: #ccc; border: 1px solid #444; padding: 9px 16px; border-radius: 20px;
+    font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s;
+  }
+  .sem-pill:hover, .sem-pill.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+
+  .add-item-btn {
+    background: var(--accent); color: var(--accent-text); border: none; padding: 11px 20px; border-radius: 12px;
+    font-size: 14px; font-weight: 700; cursor: pointer; align-items: center; gap: 8px; transition: 0.2s; margin-left: auto;
+  }
+  .add-item-btn:hover { background: var(--accent-hover); transform: translateY(-2px); }
+
+  /* Kartochkalar ro'yxati */
+  .items-list { display: flex; flex-direction: column; gap: 14px; width: 100%; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .map-item {
+    display: flex; align-items: center; gap: 18px; background: var(--card-bg); border: 1px solid var(--card-border);
+    padding: 20px 24px; border-radius: 16px; color: #f2f2f2; transition: 0.22s ease;
+  }
+  .map-item:hover { background: var(--card-hover); border-color: var(--accent); transform: translateX(4px); }
+  .map-num {
+    width: 42px; height: 42px; border-radius: 12px; background: #3a3a3a; color: var(--accent); font-weight: 800;
+    font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: 0.22s;
+  }
+  .map-item:hover .map-num { background: var(--accent); color: var(--accent-text); }
+  .item-body { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .item-tags-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .item-tag {
+    display: inline-block; width: fit-content; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+    text-transform: uppercase; background: #3a3a3a; color: var(--accent); padding: 4px 10px; border-radius: 6px;
+  }
+  .item-tag.format-tag { background: #222; color: #ddd; border: 1px solid #4a4a4a; }
+  .item-tag.file-badge { background: #223828; color: #7ee296; border: 1px solid #345c3e; text-transform: none; }
+  .map-title { font-size: 17px; font-weight: 600; line-height: 1.4; transition: 0.22s; }
+  .item-sub { font-size: 13.5px; color: #aaa; line-height: 1.45; }
+  .map-item:hover .map-title { color: var(--accent); }
+
+  .item-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
+  .open-file-btn {
+    background: #3a3a3a; color: var(--accent); padding: 8px 14px; border-radius: 10px; font-size: 13px;
+    font-weight: 600; transition: 0.2s; display: inline-flex; align-items: center; gap: 5px; border: none; cursor: pointer;
+  }
+  .open-file-btn:hover { background: var(--accent); color: var(--accent-text); }
+  .edit-btn {
+    background: #283645; color: #8ec5ff; border: 1px solid #394e66; padding: 8px 12px; border-radius: 10px;
+    font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s;
+  }
+  .edit-btn:hover { background: #3b71ca; color: #fff; }
+  .del-btn {
+    background: #3a2626; color: #ff8a8a; border: 1px solid #593333; padding: 8px 12px; border-radius: 10px;
+    font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s;
+  }
+  .del-btn:hover { background: #c93b3b; color: #fff; }
+
+  .empty-box {
+    border: 2px dashed #555; border-radius: 16px; padding: 48px 24px; text-align: center; color: #bbb;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .empty-box strong { color: var(--accent); font-size: 18px; }
+  .empty-box p { max-width: 520px; font-size: 14px; line-height: 1.6; color: #999; }
+
+  /* 4. Modal oynalar */
+  .modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; padding: 20px; z-index: 1000;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal-card {
+    background: var(--modal-bg); color: var(--modal-text); max-width: 520px; width: 100%; border-radius: 20px;
+    padding: 32px; position: relative; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    animation: popIn 0.25s ease; max-height: 92vh; overflow-y: auto; border: 1px solid rgba(255,255,255,0.08);
+  }
+  @keyframes popIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .close-btn { position: absolute; top: 16px; right: 20px; font-size: 28px; background: none; border: none; cursor: pointer; color: #888; }
+  .close-btn:hover { color: var(--modal-text); }
+  .profile-img {
+    width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid var(--accent);
+    margin: 0 auto 16px; display: block; background: #ddd;
+  }
+  .modal-card h2 { font-size: 24px; margin-bottom: 6px; }
+  .modal-role { font-size: 14px; color: var(--modal-sub); font-weight: 600; margin-bottom: 16px; }
+  .modal-bio { font-size: 15px; line-height: 1.6; color: var(--modal-text); text-align: left; background: var(--modal-box-bg); padding: 16px; border-radius: 12px; }
+  .skills-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; }
+  .skills-tags span { background: #222; color: var(--accent); font-size: 13px; padding: 6px 12px; border-radius: 8px; font-weight: 600; border: 1px solid #3a3a3a; }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; text-align: left; margin-bottom: 14px; }
+  .form-group label { font-size: 13px; font-weight: 600; color: var(--modal-text); }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--input-border);
+    font-family: Inter, Arial, sans-serif; font-size: 14px; color: var(--modal-text); background: var(--input-bg);
+  }
+  .form-group textarea { min-height: 90px; resize: vertical; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); }
+
+  .file-upload-box {
+    border: 2px dashed var(--input-border); border-radius: 12px; padding: 14px; text-align: center;
+    background: var(--input-bg); cursor: pointer; transition: 0.2s;
+  }
+  .file-upload-box:hover { border-color: var(--accent); }
+  .file-upload-box input[type="file"] { display: none; }
+  .file-upload-text { font-size: 14px; font-weight: 600; color: var(--modal-text); }
+  .file-upload-hint { font-size: 12px; color: var(--modal-sub); margin-top: 4px; }
+
+  .submit-btn {
+    width: 100%; background: #222; color: var(--accent); border: 1px solid #3a3a3a; padding: 14px;
+    border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 6px; transition: 0.2s;
+  }
+  body.dark-theme .submit-btn { background: var(--accent); color: #222; }
+  .submit-btn:hover { opacity: 0.92; }
+
+  .danger-btn {
+    width: 100%; background: #3a2626; color: #ff8a8a; border: 1px solid #593333; padding: 12px;
+    border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 10px;
+  }
+
+  .contact-list { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; text-align: left; }
+  .contact-item {
+    display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: var(--modal-box-bg);
+    border-radius: 14px; border: 1.5px solid transparent; transition: 0.2s;
+  }
+  .contact-item:hover { background: #141414; color: #fff; border-color: var(--accent); transform: translateY(-2px); }
+  .contact-item:hover .contact-sub { color: var(--accent); }
+  .contact-item:hover svg.stroke-icon { stroke: var(--accent); }
+  .contact-item:hover svg.fill-icon { fill: var(--accent); }
+  .contact-item svg { width: 24px; height: 24px; flex-shrink: 0; }
+  .stroke-icon { stroke: var(--modal-text); stroke-width: 1.8; fill: none; }
+  .fill-icon { fill: var(--modal-text); }
+  .contact-info { display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+  .contact-title { font-size: 13px; font-weight: 600; opacity: 0.7; }
+  .contact-sub { font-size: 15px; font-weight: 600; word-break: break-all; }
+  .arrow-icon { margin-left: auto; font-size: 18px; opacity: 0.6; }
+</style>
+</head>
+<body>
+
+<!-- Eng yuqori harakatlanuvchi lenta -->
+<div class="top-marquee">
+  <div class="marquee-track">
+    <div class="marquee-group">
+      <div class="marquee-item">
+        <strong data-i18n="mqLeft">GIS tahlili</strong>
+        <svg class="marquee-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span data-i18n="mqRight">Masofadan zondlaş</span>
+      </div>
+      <div class="marquee-item">
+        <strong data-i18n="mqLeft">GIS tahlili</strong>
+        <svg class="marquee-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span data-i18n="mqRight">Masofadan zondlaş</span>
+      </div>
+      <div class="marquee-item">
+        <strong data-i18n="mqLeft">GIS tahlili</strong>
+        <svg class="marquee-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span data-i18n="mqRight">Masofadan zondlaş</span>
+      </div>
+      <div class="marquee-item">
+        <strong data-i18n="mqLeft">GIS tahlili</strong>
+        <svg class="marquee-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span data-i18n="mqRight">Masofadan zondlaş</span>
+      </div>
+    </div>
+    <div class="marquee-group" aria-hidden="true">
+      <div class="marquee-item">
+        <strong data-i18n="mqLeft">GIS tahlili</strong>
+        <svg class="marquee-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span data-i18n="mqRight">Masofadan zondlaş</span>
+      </div>
+      <div class="marquee-item">
+        <strong data-i18n="mqLeft">GIS tahlili</strong>
+        <svg class="marquee-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span data-i18n="mqRight">Masofadan zondlaş</span>
+      </div>
+      <div class="marquee-item">
+        <strong data-i18n="mqLeft">GIS tahlili</strong>
+        <svg class="marquee-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span data-i18n="mqRight">Masofadan zondlaş</span>
+      </div>
+      <div class="marquee-item">
+        <strong data-i18n="mqLeft">GIS tahlili</strong>
+        <svg class="marquee-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span data-i18n="mqRight">Masofadan zondlaş</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header>
+  <a class="logo" id="openProfile" href="javascript:void(0)">SB.</a>
+  <nav>
+    <a class="nav-pill" href="javascript:void(0)" id="navAbout" data-i18n="navAbout">Men haqimda</a>
+    <a class="nav-pill" href="#showcaseSection" id="navMaps" data-i18n="navMaps">Xaritalar</a>
+    <a class="nav-pill" href="#showcaseSection" id="navProjects" data-i18n="navProjects">Loyihalar</a>
+    <a class="nav-pill" href="#showcaseSection" id="navPracticals" data-i18n="navPracticals">Amaliy işlar</a>
+    <a class="nav-pill" href="javascript:void(0)" id="navSocials" data-i18n="navSocials">Ijtimoiy tarmoqlar</a>
+  </nav>
+
+  <div class="header-controls">
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="uz">UZ</button>
+      <button class="lang-btn" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+
+    <button class="theme-toggle" id="themeToggle" title="Tungi / Kunduzgi rejim">
+      <svg id="moonIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg id="sunIcon" viewBox="0 0 24 24" style="display:none;"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+
+    <button class="admin-pill-btn" id="adminToggleBtn">🔒 Admin</button>
+
+    <a class="btn" id="openContact" href="javascript:void(0)" data-i18n="btnContact">Boḡlaniş</a>
+  </div>
+</header>
+
+<section class="hero">
+  <small data-i18n="heroSub">GIS · Kartografiya · Masofadan zondlaş</small>
+  <h1 data-i18n="heroTitle">GIS OLAMI</h1>
+  <div class="tagline">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+    <span data-i18n="heroTagline">Yer yuzasidan raqamli xaritalargaça</span>
+  </div>
+  <p class="info" data-i18n="heroInfo">Geofazoviy ma'lumotlarni vizualizatsiya qiliş, kosmik monitoring va interaktiv kartografiya loyihalari</p>
+</section>
+
+<section class="showcase" id="showcaseSection">
+  <div class="tabs">
+    <a href="javascript:void(0)" data-tab="maps" data-i18n="tabMaps">Xaritalar</a>
+    <a href="javascript:void(0)" data-tab="projects" data-i18n="tabProjects">Loyihalar</a>
+    <a href="javascript:void(0)" data-tab="practicals" data-i18n="tabPracticals">Amaliy işlar</a>
+    <a href="javascript:void(0)" data-tab="articles" data-i18n="tabArticles">Maqolalar</a>
+    <a href="javascript:void(0)" data-tab="certs" data-i18n="tabCerts">Sertifikatlar</a>
+    <a class="main" href="javascript:void(0)" data-tab="all" data-i18n="tabAll">Hamma işlar</a>
+  </div>
+
+  <div class="showcase-content">
+    <div class="section-toolbar">
+      <div class="sem-bar" id="dynamicFilterBar"></div>
+      <button class="add-item-btn admin-only" id="openAddItemBtn">+ Qo‘şiş</button>
+    </div>
+
+    <div class="items-list" id="mainItemsList"></div>
+
+    <div class="empty-box" id="emptyStateBox" style="display: none;">
+      <strong id="emptyTitle">Hozirça ma'lumot qōşilmagan</strong>
+      <p id="emptyDesc">Admin rejimida "+ Qo‘şiş" tugmasi orqali yangi ma'lumot va fayl yuklaşingiz mumkin.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ELEMENT QO'SHISH / TAHRIRLASH MODAL OYNASI -->
+<div class="modal-overlay" id="itemEditorModal">
+  <div class="modal-card">
+    <button class="close-btn" id="closeItemEditor">&times;</button>
+    <h2 id="editorModalTitle">Yangi iş qōşiş</h2>
+    <p class="modal-role" data-i18n="modalAddSub">Matn eski alifboda yozilsa ham avtomatik yangi ōzbek alifbosiga ōgiriladi</p>
+
+    <form id="itemEditorForm">
+      <input type="hidden" id="editItemId">
+      <input type="hidden" id="editItemCategory">
+
+      <div class="form-group">
+        <label for="inpCategoryTag" id="lblCategoryTag">Kategoriya / Fan nomi</label>
+        <input type="text" id="inpCategoryTag" list="tagSuggestions" placeholder="Masalan: Kartaşunoslik yoki ArcGIS Dashboard" required>
+        <datalist id="tagSuggestions"></datalist>
+      </div>
+
+      <div class="form-group">
+        <label for="inpItemTitle" id="lblItemTitle">Sarlavha / Mavzu nomi</label>
+        <input type="text" id="inpItemTitle" placeholder="Nomi..." required>
+      </div>
+
+      <div class="form-group">
+        <label for="inpItemSub" id="lblItemSub">Qisqaça tavsif / Jurnal / Muallif</label>
+        <input type="text" id="inpItemSub" placeholder="Qo‘şimça ma'lumot (ixtiyoriy)">
+      </div>
+
+      <div class="form-group">
+        <label for="inpItemFormat">Formati</label>
+        <select id="inpItemFormat">
+          <option value="Web xarita / URL">Web xarita / Havola (URL)</option>
+          <option value="PDF hujjat">PDF hujjat (.pdf)</option>
+          <option value="DOCX hujjat">Word hujjat (.docx)</option>
+          <option value="JPG / PNG tasvir">Xarita / Sertifikat rasmi (.jpg / .png)</option>
+          <option value="ZIP / Shapefile">GIS loyiha / Shapefile (.zip)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Faylni kompyuterdan yuklaş (ixtiyoriy)</label>
+        <label class="file-upload-box" for="inpItemFile">
+          <input type="file" id="inpItemFile" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.zip,.rar">
+          <div class="file-upload-text" id="fileLabelText">📁 Kompyuterdan fayl tanlaş uçun bosing</div>
+          <div class="file-upload-hint">PDF, DOCX, JPG, PNG yoki ZIP</div>
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label for="inpItemLink">Yoki havola (URL — xarita.html, ArcGIS, Google Drive)</label>
+        <input type="text" id="inpItemLink" placeholder="xarita.html?id=... yoki https://...">
+      </div>
+
+      <button type="submit" class="submit-btn">Saqlaş ✓</button>
+    </form>
+  </div>
+</div>
+
+<!-- MEN HAQIMDA OYNASI -->
+<div class="modal-overlay" id="profileModal">
+  <div class="modal-card">
+    <button class="close-btn" id="closeProfile">&times;</button>
+    <img src="ozim.png" alt="Sohibjonov Bunyod" class="profile-img">
+    <h2 id="profNameView">Sohibjonov Bunyod</h2>
+    <p class="modal-role" id="profRoleView">Kartograf · GIS mutaxassisi (3-bosqiç talabasi)</p>
+    <div class="modal-bio" id="profBioView">
+      Assalomu alaykum! Men Ōzbekiston Milliy universiteti Geografiya va geoinformatsion tizimlar fakultetida tahsil olaman. Geografik xaritalarni loyihalash, kartografik generalizatsiya jarayonlari hamda kosmik suratlarni tahlili bilan şuḡullanaman.
+    </div>
+    <div class="skills-tags" id="profSkillsView"></div>
+
+    <button class="submit-btn admin-only" id="openProfileEditBtn" style="margin-top: 18px; justify-content: center;">✏️ Şaxsiy ma'lumotlarni tahrirlaş</button>
+  </div>
+</div>
+
+<!-- SHAXSIY MA'LUMOTLARNI TAHRIRLASH MODAL OYNASI -->
+<div class="modal-overlay" id="profileEditModal">
+  <div class="modal-card">
+    <button class="close-btn" id="closeProfileEdit">&times;</button>
+    <h2>Şaxsiy ma'lumotlarni tahrirlaş</h2>
+    <p class="modal-role">Ōzgarishlar saytda darhol saqlanadi</p>
+    <form id="profileEditForm">
+      <div class="form-group">
+        <label for="editProfName">Ism-familiya</label>
+        <input type="text" id="editProfName" required>
+      </div>
+      <div class="form-group">
+        <label for="editProfRole">Lavozim / Mutaxassislik</label>
+        <input type="text" id="editProfRole" required>
+      </div>
+      <div class="form-group">
+        <label for="editProfBio">Men haqimda (Biografiya)</label>
+        <textarea id="editProfBio" required></textarea>
+      </div>
+      <div class="form-group">
+        <label for="editProfSkills">Kōnikmalar (vergul bilan ajrating)</label>
+        <input type="text" id="editProfSkills" placeholder="ArcGIS, CorelDRAW, Masofadan zondlaş">
+      </div>
+      <button type="submit" class="submit-btn">Saqlaş ✓</button>
+    </form>
+  </div>
+</div>
+
+<!-- ADMIN KIRISH / SOZLAMALAR OYNASI -->
+<div class="modal-overlay" id="adminAuthModal">
+  <div class="modal-card">
+    <button class="close-btn" id="closeAdminAuth">&times;</button>
+    <div id="adminLoginView">
+      <h2>Admin kirish</h2>
+      <p class="modal-role">Saytdagi barcha bōlimlar va ma'lumotlarni boshqariş uçun parolni kiriting</p>
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label for="adminPassInput">Admin paroli</label>
+          <input type="password" id="adminPassInput" placeholder="Parolni kiriting..." required>
+        </div>
+        <button type="submit" class="submit-btn">Kiriş 🔓</button>
+      </form>
+    </div>
+
+    <div id="adminPanelView" style="display: none;">
+      <h2>Admin boshqaruvi faol</h2>
+      <p class="modal-role">Endi barcha bōlimlarda ma'lumot qōşiş, tahrirlaş va ōçiriş tugmalari oçiq</p>
+      <form id="changePassForm">
+        <div class="form-group">
+          <label for="newAdminPass">Yangi parol ōrnatiş (ixtiyoriy)</label>
+          <input type="password" id="newAdminPass" placeholder="Yangi parol kiriting...">
+        </div>
+        <button type="submit" class="submit-btn">Parolni yangilaş</button>
+      </form>
+      <button type="button" class="danger-btn" id="adminLogoutBtn">Admin rejimidan çiqiş 🔒</button>
+    </div>
+  </div>
+</div>
+
+<!-- IJTIMOIY TARMOQLAR OYNASI -->
+<div class="modal-overlay" id="socialsModal">
+  <div class="modal-card">
+    <button class="close-btn" id="closeSocials">&times;</button>
+    <h2 data-i18n="socTitle">Ijtimoiy tarmoqlar</h2>
+    <p class="modal-role" data-i18n="socSub">Mening rasmiy sahifalarim va kanallarimni kuzatib boring</p>
+    <div class="contact-list">
+      <a class="contact-item" href="https://t.me/kartograf_uz" target="_blank" rel="noopener noreferrer">
+        <svg class="stroke-icon" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+        <div class="contact-info"><span class="contact-title" data-i18n="socTg">Telegram kanal</span><span class="contact-sub">@kartograf_uz</span></div>
+        <span class="arrow-icon">↗</span>
+      </a>
+      <a class="contact-item" href="https://www.youtube.com/@sohibjonov_team" target="_blank" rel="noopener noreferrer">
+        <svg class="fill-icon" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        <div class="contact-info"><span class="contact-title" data-i18n="socYt">YouTube kanal</span><span class="contact-sub">@sohibjonov_team</span></div>
+        <span class="arrow-icon">↗</span>
+      </a>
+      <a class="contact-item" href="https://www.linkedin.com/in/bunyodbek-sohibjonov-bb973343a?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer">
+        <svg class="fill-icon" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        <div class="contact-info"><span class="contact-title">LinkedIn</span><span class="contact-sub">Bunyodbek Sohibjonov</span></div>
+        <span class="arrow-icon">↗</span>
+      </a>
+      <a class="contact-item" href="https://www.facebook.com/share/1Jto4h8HgA/" target="_blank" rel="noopener noreferrer">
+        <svg class="fill-icon" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+        <div class="contact-info"><span class="contact-title">Facebook</span><span class="contact-sub">Sohibjonov Bunyod</span></div>
+        <span class="arrow-icon">↗</span>
+      </a>
+      <a class="contact-item" href="https://x.com/Sohibjonov_b" target="_blank" rel="noopener noreferrer">
+        <svg class="fill-icon" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <div class="contact-info"><span class="contact-title">X (Twitter)</span><span class="contact-sub">@Sohibjonov_b</span></div>
+        <span class="arrow-icon">↗</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- BOG'LANISH OYNASI -->
+<div class="modal-overlay" id="contactModal">
+  <div class="modal-card">
+    <button class="close-btn" id="closeContact">&times;</button>
+    <h2 data-i18n="contTitle">Boḡlaniş</h2>
+    <p class="modal-role" data-i18n="contSub">Hamkorlik va savollar uçun quyidagi manzillar orqali murojaat qilişingiz mumkin</p>
+    <div class="contact-list">
+      <a class="contact-item" href="https://t.me/Sohibjonov_b" target="_blank" rel="noopener noreferrer">
+        <svg class="stroke-icon" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+        <div class="contact-info"><span class="contact-title">Telegram</span><span class="contact-sub">@Sohibjonov_b</span></div>
+        <span class="arrow-icon">↗</span>
+      </a>
+      <a class="contact-item" href="mailto:bunyodsohibjonov212@gmail.com" target="_blank" rel="noopener noreferrer">
+        <svg class="stroke-icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <div class="contact-info"><span class="contact-title" data-i18n="contEmail">Elektron poçta</span><span class="contact-sub">bunyodsohibjonov212@gmail.com</span></div>
+        <span class="arrow-icon">↗</span>
+      </a>
+      <a class="contact-item" href="tel:+998943412112" target="_blank" rel="noopener noreferrer">
+        <svg class="stroke-icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <div class="contact-info"><span class="contact-title" data-i18n="contPhone">Telefon raqam</span><span class="contact-sub">+998 94 341 21 12</span></div>
+        <span class="arrow-icon">↗</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // --- YANGI O'ZBEK ALIFBOSI KONVERTORI ---
+  function toNewUzbekLatin(text) {
+    if (!text) return '';
+    return text
+      .replace(/O['‘’`ʻ]/g, 'Ō').replace(/o['‘’`ʻ]/g, 'ō')
+      .replace(/G['‘’`ʻ]/g, 'Ḡ').replace(/g['‘’`ʻ]/g, 'ḡ')
+      .replace(/SH/g, 'Ş').replace(/Sh/g, 'Ş').replace(/sh/g, 'ş')
+      .replace(/CH/g, 'Ç').replace(/Ch/g, 'Ç').replace(/ch/g, 'ç');
+  }
+
+  // --- BOSHLANG'ICH MA'LUMOTLAR BAZASI ---
+  const defaultDatabase = {
+    maps: [
+      { id: 101, tag: 'Tematik xarita', title: "Namangan viloyatining siyosiy-ma'muriy xaritasi", sub: "ArcMap · CorelDRAW", format: "Web xarita / URL", link: "xarita.html?id=siyosiy" },
+      { id: 102, tag: 'Tabiiy xarita', title: "Namangan viloyatining tabiiy-geografik xaritasi", sub: "Gipsometrik va relyef tahlili", format: "Web xarita / URL", link: "xarita.html?id=tabiiy" },
+      { id: 103, tag: 'Demografik xarita', title: "Namangan viloyati aholisining hududiy joylaşuvi va demografik kōrsatkiçlari xaritasi", sub: "Tumanlar kesimida aholi tahlili", format: "Web xarita / URL", link: "xarita.html?id=demo" },
+      { id: 104, tag: 'Masofadan zondlaş', title: "Toşkent şahri yer sirti harorati (LST) taqsimoti xaritasi", sub: "Landsat 8/9 issiqlik kanali tahlili", format: "Web xarita / URL", link: "xarita.html?id=lst" },
+      { id: 105, tag: 'Masofadan zondlaş', title: "Toşkent şahri ōsimlik qoplami indeksi (NDVI) fazoviy tahlil xaritasi", sub: "Sentinel-2 multispektral tahlili", format: "Web xarita / URL", link: "xarita.html?id=ndvi" }
+    ],
+    projects: [
+      { id: 201, tag: 'ArcGIS Dashboard', title: "NAMANGAN VILOYATI AHOLISI VA INFRATUZILMASI DAŞBORDI", sub: "Tumanlar kesimida aholi soni va ijtimoiy-infratuzilma kōrsatkiçlarini real vaqt rejimida tahlil qiluvçi interaktiv boshqaruv paneli", format: "Web xarita / URL", link: "https://cacgeoportal-hub.maps.arcgis.com/apps/dashboards/4346a0f70dca46e3b6acf753e9f075f2#" },
+      { id: 202, tag: 'ArcGIS Instant Apps · Sidebar', title: "Namangan viloyati aholi statistikasi", sub: "Demografik qatlamlarni boshqariş, hududlar bōyiça qidiriş va atributiv ma'lumotlarni kōriş imkonini beruvçi interaktiv veb-xarita", format: "Web xarita / URL", link: "https://cacgeoportal-hub.maps.arcgis.com/apps/instant/sidebar/index.html?appid=0a0d396ea2b3486a82756bd11d45cf8f" },
+      { id: 203, tag: 'ArcGIS StoryMaps', title: "Namangan viloyatining aholi statistikasi va infratuzilmasi", sub: "Dinamik xaritalar, statistik tahlillar va geografik sharhlar uygʻunlaştirilgan raqamli kartografik hikoya", format: "Web xarita / URL", link: "https://storymaps.arcgis.com/stories/65120aab18684508bee88fdf98996034" },
+      { id: 204, tag: 'ArcGIS Survey123', title: "Aholi ōrtasida ijtimoiy sōrovnoma", sub: "Geolokatsiyaga boḡlangan holda aholi fikrini tezkor tōplaş va geofazoviy ma'lumotlar bazasiga uzatiş sōrovnoma tizimi", format: "Web xarita / URL", link: "https://survey123.arcgis.com/share/b598c6453ad5427ab5bbfe71df980261" }
+    ],
+    practicals: [],
+    articles: [],
+    certs: []
+  };
+
+  let siteData = JSON.parse(localStorage.getItem('gisOlamiFullDB'));
+  if (!siteData) {
+    // Oldingi saqlangan amaliy ishlar bo'lsa o'tkazib olamiz
+    const oldPracticals = JSON.parse(localStorage.getItem('gisOlamiPracticals') || '[]').map(p => ({
+      id: p.id,
+      tag: toNewUzbekLatin(p.subject),
+      title: toNewUzbekLatin(p.title),
+      sub: `Muallif: ${toNewUzbekLatin(p.author)}`,
+      format: p.format,
+      link: p.link || '',
+      fileName: p.fileName || '',
+      hasLocalFile: p.hasLocalFile || false
+    }));
+    defaultDatabase.practicals = oldPracticals;
+    siteData = defaultDatabase;
+    localStorage.setItem('gisOlamiFullDB', JSON.stringify(siteData));
+  }
+
+  function saveSiteData() {
+    localStorage.setItem('gisOlamiFullDB', JSON.stringify(siteData));
+  }
+
+  // Shaxsiy ma'lumotlar bazasi
+  let profileData = JSON.parse(localStorage.getItem('gisOlamiProfile')) || {
+    name: "Sohibjonov Bunyod",
+    role: "Kartograf · GIS mutaxassisi (3-bosqiç talabasi)",
+    bio: "Assalomu alaykum! Men Ōzbekiston Milliy universiteti Geografiya va geoinformatsion tizimlar fakultetida tahsil olaman. Geografik xaritalarni loyihalash, kartografik generalizatsiya jarayonlari hamda kosmik suratlarni tahlili bilan şuḡullanaman.",
+    skills: ["ArcMap / ArcGIS", "CorelDRAW", "Masofadan zondlaş", "Web Kartografiya"]
+  };
+
+  function renderProfile() {
+    document.getElementById('profNameView').textContent = profileData.name;
+    document.getElementById('profRoleView').textContent = profileData.role;
+    document.getElementById('profBioView').textContent = profileData.bio;
+    const skillsBox = document.getElementById('profSkillsView');
+    skillsBox.innerHTML = profileData.skills.map(s => `<span>${s.trim()}</span>`).join('');
+  }
+  renderProfile();
+
+  // --- KO'P TILLILIK ---
+  const translations = {
+    uz: {
+      mqLeft: "GIS tahlili", mqRight: "Masofadan zondlaş",
+      navAbout: "Men haqimda", navMaps: "Xaritalar", navProjects: "Loyihalar", navPracticals: "Amaliy işlar", navSocials: "Ijtimoiy tarmoqlar",
+      btnContact: "Boḡlaniş", heroSub: "GIS · Kartografiya · Masofadan zondlaş", heroTitle: "GIS OLAMI",
+      heroTagline: "Yer yuzasidan raqamli xaritalargaça", heroInfo: "Geofazoviy ma'lumotlarni vizualizatsiya qiliş, kosmik monitoring va interaktiv kartografiya loyihalari",
+      tabMaps: "Xaritalar", tabProjects: "Loyihalar", tabPracticals: "Amaliy işlar", tabArticles: "Maqolalar", tabCerts: "Sertifikatlar", tabAll: "Hamma işlar",
+      allFilter: "Barchasi", btnOpen: "Oçiş ↗", btnEdit: "✏️ Tahrirlaş", btnDelete: "Ōçiriş",
+      socTitle: "Ijtimoiy tarmoqlar", socSub: "Mening rasmiy sahifalarim va kanallarimni kuzatib boring", socTg: "Telegram kanal", socYt: "YouTube kanal",
+      contTitle: "Boḡlaniş", contSub: "Hamkorlik va savollar uçun quyidagi manzillar orqali murojaat qilişingiz mumkin", contEmail: "Elektron poçta", contPhone: "Telefon raqam"
+    },
+    ru: {
+      mqLeft: "ГИС-анализ", mqRight: "Дистанционное зондирование",
+      navAbout: "Обо мне", navMaps: "Карты", navProjects: "Проекты", navPracticals: "Практические работы", navSocials: "Социальные сети",
+      btnContact: "Связаться", heroSub: "ГИС · Картография · Дистанционное зондирование", heroTitle: "МИР ГИС",
+      heroTagline: "От земной поверхности к цифровым картам", heroInfo: "Визуализация геопространственных данных, космический мониторинг и проекты интерактивной картографии",
+      tabMaps: "Карты", tabProjects: "Проекты", tabPracticals: "Практические", tabArticles: "Статьи", tabCerts: "Сертификаты", tabAll: "Все работы",
+      allFilter: "Все", btnOpen: "Открыть ↗", btnEdit: "✏️ Изменить", btnDelete: "Удалить",
+      socTitle: "Социальные сети", socSub: "Подписывайтесь на мои официальные страницы и каналы", socTg: "Telegram-канал", socYt: "YouTube-канал",
+      contTitle: "Связаться", contSub: "По вопросам сотрудничества вы можете связаться со мной по следующим контактам", contEmail: "Электронная почта", contPhone: "Номер телефона"
+    },
+    en: {
+      mqLeft: "GIS Analysis", mqRight: "Remote Sensing",
+      navAbout: "About Me", navMaps: "Maps", navProjects: "Projects", navPracticals: "Practical Works", navSocials: "Social Media",
+      btnContact: "Contact", heroSub: "GIS · Cartography · Remote Sensing", heroTitle: "GIS WORLD",
+      heroTagline: "From the Earth's surface to digital maps", heroInfo: "Geospatial data visualization, satellite monitoring, and interactive cartography projects",
+      tabMaps: "Maps", tabProjects: "Projects", tabPracticals: "Practicals", tabArticles: "Articles", tabCerts: "Certificates", tabAll: "All Works",
+      allFilter: "All", btnOpen: "Open ↗", btnEdit: "✏️ Edit", btnDelete: "Delete",
+      socTitle: "Social Media", socSub: "Follow my official pages and channels", socTg: "Telegram Channel", socYt: "YouTube Channel",
+      contTitle: "Contact", contSub: "Feel free to reach out for collaboration or inquiries via the contacts below", contEmail: "Email Address", contPhone: "Phone Number"
+    }
+  };
+
+  let currentLang = localStorage.getItem('gisOlamiLang') || 'uz';
+  function applyLanguage(lang) {
+    currentLang = lang;
+    localStorage.setItem('gisOlamiLang', lang);
+    const t = translations[lang];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (t[k]) el.textContent = t[k];
+    });
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+    renderCurrentTab();
+  }
+  document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => applyLanguage(b.getAttribute('data-lang'))));
+
+  // --- TUNGI VA KUNDUZGI REJIM ---
+  const themeToggle = document.getElementById('themeToggle');
+  const moonIcon = document.getElementById('moonIcon');
+  const sunIcon = document.getElementById('sunIcon');
+  function applyTheme(theme) {
+    document.body.classList.toggle('dark-theme', theme === 'dark');
+    moonIcon.style.display = theme === 'dark' ? 'none' : 'block';
+    sunIcon.style.display = theme === 'dark' ? 'block' : 'none';
+    localStorage.setItem('gisOlamiTheme', theme);
+  }
+  applyTheme(localStorage.getItem('gisOlamiTheme') || 'light');
+  themeToggle.addEventListener('click', () => applyTheme(document.body.classList.contains('dark-theme') ? 'light' : 'dark'));
+
+  // --- ADMIN REJIMI (PAROL BILAN KIRISH VA CHIQISH) ---
+  let adminPassword = localStorage.getItem('gisOlamiAdminPass') || 'bunyod2026';
+  let isAdmin = sessionStorage.getItem('gisOlamiIsAdmin') === 'true';
+
+  function updateAdminUI() {
+    document.body.classList.toggle('is-admin', isAdmin);
+    const btn = document.getElementById('adminToggleBtn');
+    btn.textContent = isAdmin ? '🔓 Admin (Faol)' : '🔒 Admin';
+    document.getElementById('adminLoginView').style.display = isAdmin ? 'none' : 'block';
+    document.getElementById('adminPanelView').style.display = isAdmin ? 'block' : 'none';
+    renderCurrentTab();
+  }
+
+  const adminAuthModal = document.getElementById('adminAuthModal');
+  document.getElementById('adminToggleBtn').addEventListener('click', () => adminAuthModal.classList.add('active'));
+  document.getElementById('closeAdminAuth').addEventListener('click', () => adminAuthModal.classList.remove('active'));
+  adminAuthModal.addEventListener('click', e => { if (e.target === adminAuthModal) adminAuthModal.classList.remove('active'); });
+
+  document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const entered = document.getElementById('adminPassInput').value;
+    if (entered === adminPassword) {
+      isAdmin = true;
+      sessionStorage.setItem('gisOlamiIsAdmin', 'true');
+      this.reset();
+      adminAuthModal.classList.remove('active');
+      updateAdminUI();
+    } else {
+      alert("Parol noto‘g‘ri! (Boshlang‘ich parol: bunyod2026)");
+    }
+  });
+
+  document.getElementById('changePassForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const np = document.getElementById('newAdminPass').value.trim();
+    if (np.length >= 4) {
+      adminPassword = np;
+      localStorage.setItem('gisOlamiAdminPass', np);
+      this.reset();
+      alert("Admin paroli muvaffaqiyatli yangilandi!");
+    }
+  });
+
+  document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+    isAdmin = false;
+    sessionStorage.removeItem('gisOlamiIsAdmin');
+    adminAuthModal.classList.remove('active');
+    updateAdminUI();
+  });
+
+  // --- INDEXEDDB FAYL SAQLASH ---
+  let db;
+  const dbReq = indexedDB.open('GisOlamiFilesDB', 1);
+  dbReq.onupgradeneeded = e => {
+    db = e.target.result;
+    if (!db.objectStoreNames.contains('files')) db.createObjectStore('files', { keyPath: 'id' });
+  };
+  dbReq.onsuccess = e => { db = e.target.result; };
+
+  function saveFileToDB(id, file) {
+    return new Promise(resolve => {
+      if (!db || !file) return resolve(false);
+      const tx = db.transaction('files', 'readwrite');
+      tx.objectStore('files').put({ id, blob: file, name: file.name, type: file.type });
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => resolve(false);
+    });
+  }
+  function openFileFromDB(id) {
+    if (!db) return;
+    const tx = db.transaction('files', 'readonly');
+    const req = tx.objectStore('files').get(id);
+    req.onsuccess = () => {
+      if (req.result && req.result.blob) window.open(URL.createObjectURL(req.result.blob), '_blank');
+    };
+  }
+  function deleteFileFromDB(id) {
+    if (!db) return;
+    db.transaction('files', 'readwrite').objectStore('files').delete(id);
+  }
+
+  // --- BO'LIMLAR VA KARTOCHKALARNI CHIZISH ---
+  let activeTab = 'all';
+  let activeFilterTag = 'all';
+
+  const tabLabels = {
+    maps: "Xaritalar",
+    projects: "Web GIS Loyihalar",
+    practicals: "Amaliy işlar",
+    articles: "Maqolalar",
+    certs: "Sertifikatlar"
+  };
+
+  function switchTab(tabName) {
+    activeTab = tabName;
+    activeFilterTag = 'all';
+    document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('main', a.getAttribute('data-tab') === tabName));
+    renderCurrentTab();
+  }
+
+  document.querySelectorAll('.tabs a').forEach(a => a.addEventListener('click', () => switchTab(a.getAttribute('data-tab'))));
+  document.getElementById('navMaps').addEventListener('click', () => switchTab('maps'));
+  document.getElementById('navProjects').addEventListener('click', () => switchTab('projects'));
+  document.getElementById('navPracticals').addEventListener('click', () => switchTab('practicals'));
+
+  function getItemsForTab(tabName) {
+    if (tabName === 'all') {
+      return [
+        ...siteData.maps.map(i => ({ ...i, _cat: 'maps' })),
+        ...siteData.projects.map(i => ({ ...i, _cat: 'projects' })),
+        ...siteData.practicals.map(i => ({ ...i, _cat: 'practicals' })),
+        ...siteData.articles.map(i => ({ ...i, _cat: 'articles' })),
+        ...siteData.certs.map(i => ({ ...i, _cat: 'certs' }))
+      ];
+    }
+    return (siteData[tabName] || []).map(i => ({ ...i, _cat: tabName }));
+  }
+
+  function renderCurrentTab() {
+    const t = translations[currentLang];
+    const items = getItemsForTab(activeTab);
+    const filterBar = document.getElementById('dynamicFilterBar');
+    const addBtn = document.getElementById('openAddItemBtn');
+    const listEl = document.getElementById('mainItemsList');
+    const emptyEl = document.getElementById('emptyStateBox');
+
+    // "Hamma ishlar" tabida + Qo'shish tugmasi yashiriladi (alohida bo'limlarda qo'shiladi)
+    addBtn.style.visibility = activeTab === 'all' ? 'hidden' : 'visible';
+
+    // Filtr tugmalari (faqat mavjud teglar/fanlar bo'yicha)
+    const uniqueTags = [];
+    const seen = new Set();
+    items.forEach(item => {
+      const label = activeTab === 'all' ? tabLabels[item._cat] : item.tag;
+      if (label && !seen.has(label.toLowerCase())) {
+        seen.add(label.toLowerCase());
+        uniqueTags.push(label);
+      }
+    });
+
+    if (activeFilterTag !== 'all' && !seen.has(activeFilterTag.toLowerCase())) {
+      activeFilterTag = 'all';
+    }
+
+    filterBar.innerHTML = '';
+    if (uniqueTags.length > 0) {
+      filterBar.innerHTML = `<button class="sem-pill ${activeFilterTag === 'all' ? 'active' : ''}" data-f="all">${t.allFilter}</button>`;
+      uniqueTags.forEach(tag => {
+        const btn = document.createElement('button');
+        btn.className = `sem-pill ${activeFilterTag.toLowerCase() === tag.toLowerCase() ? 'active' : ''}`;
+        btn.textContent = tag;
+        btn.setAttribute('data-f', tag);
+        filterBar.appendChild(btn);
+      });
+      filterBar.querySelectorAll('.sem-pill').forEach(p => {
+        p.addEventListener('click', () => {
+          activeFilterTag = p.getAttribute('data-f');
+          renderCurrentTab();
+        });
+      });
+    }
+
+    const filtered = activeFilterTag === 'all'
+      ? items
+      : items.filter(item => {
+          const label = activeTab === 'all' ? tabLabels[item._cat] : item.tag;
+          return label && label.toLowerCase() === activeFilterTag.toLowerCase();
+        });
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = '';
+      listEl.style.display = 'none';
+      emptyEl.style.display = 'flex';
+      return;
+    }
+
+    emptyEl.style.display = 'none';
+    listEl.style.display = 'flex';
+    listEl.innerHTML = '';
+
+    filtered.forEach((item, idx) => {
+      const numStr = String(idx + 1).padStart(2, '0');
+      const card = document.createElement('div');
+      card.className = 'map-item';
+
+      const sectionBadge = activeTab === 'all' ? `<span class="item-tag" style="background:#fff083;color:#222;">${tabLabels[item._cat]}</span>` : '';
+      const tagBadge = item.tag ? `<span class="item-tag">${item.tag}</span>` : '';
+      const formatBadge = item.format ? `<span class="item-tag format-tag">${item.format}</span>` : '';
+      const fileBadge = item.fileName ? `<span class="item-tag file-badge">📎 ${item.fileName}</span>` : '';
+
+      let openBtn = '';
+      if (item.hasLocalFile) {
+        openBtn = `<button class="open-file-btn" data-open-id="${item.id}">${t.btnOpen}</button>`;
+      } else if (item.link) {
+        openBtn = `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="open-file-btn">${t.btnOpen}</a>`;
+      }
+
+      card.innerHTML = `
+        <span class="map-num">${numStr}</span>
+        <div class="item-body">
+          <div class="item-tags-row">${sectionBadge}${tagBadge}${formatBadge}${fileBadge}</div>
+          <span class="map-title">${item.title}</span>
+          ${item.sub ? `<span class="item-sub">${item.sub}</span>` : ''}
+        </div>
+        <div class="item-actions">
+          ${openBtn}
+          <button class="edit-btn admin-only" data-edit-cat="${item._cat}" data-edit-id="${item.id}">${t.btnEdit}</button>
+          <button class="del-btn admin-only" data-del-cat="${item._cat}" data-del-id="${item.id}">${t.btnDelete}</button>
+        </div>
+      `;
+      listEl.appendChild(card);
+    });
+
+    listEl.querySelectorAll('[data-open-id]').forEach(b => b.addEventListener('click', () => openFileFromDB(Number(b.getAttribute('data-open-id')))));
+
+    listEl.querySelectorAll('[data-edit-id]').forEach(b => b.addEventListener('click', () => {
+      openEditorModal(b.getAttribute('data-edit-cat'), Number(b.getAttribute('data-edit-id')));
+    }));
+
+    listEl.querySelectorAll('[data-del-id]').forEach(b => b.addEventListener('click', () => {
+      const cat = b.getAttribute('data-del-cat');
+      const id = Number(b.getAttribute('data-del-id'));
+      siteData[cat] = siteData[cat].filter(x => x.id !== id);
+      saveSiteData();
+      deleteFileFromDB(id);
+      renderCurrentTab();
+    }));
+  }
+
+  // --- QO'SHISH VA TAHRIRLASH MODAL OYNASI ---
+  const itemEditorModal = document.getElementById('itemEditorModal');
+  const fileInput = document.getElementById('inpItemFile');
+  const fileLabelText = document.getElementById('fileLabelText');
+
+  fileInput.addEventListener('change', function() {
+    if (this.files && this.files[0]) {
+      const kb = Math.round(this.files[0].size / 1024);
+      fileLabelText.textContent = `✓ ${this.files[0].name} (${kb} KB)`;
+    } else {
+      fileLabelText.textContent = '📁 Kompyuterdan fayl tanlaş uçun bosing';
+    }
+  });
+
+  function openEditorModal(cat, editId = null) {
+    const form = document.getElementById('itemEditorForm');
+    form.reset();
+    fileLabelText.textContent = '📁 Kompyuterdan fayl tanlaş uçun bosing';
+    document.getElementById('editItemCategory').value = cat;
+    document.getElementById('editItemId').value = editId || '';
+
+    // Mavjud teglar tavsiyasi
+    const dl = document.getElementById('tagSuggestions');
+    dl.innerHTML = '';
+    const tags = new Set((siteData[cat] || []).map(i => i.tag).filter(Boolean));
+    tags.forEach(tg => {
+      const opt = document.createElement('option');
+      opt.value = tg;
+      dl.appendChild(opt);
+    });
+
+    if (editId) {
+      const existing = siteData[cat].find(x => x.id === editId);
+      if (existing) {
+        document.getElementById('editorModalTitle').textContent = "Ma'lumotni tahrirlaş";
+        document.getElementById('inpCategoryTag').value = existing.tag || '';
+        document.getElementById('inpItemTitle').value = existing.title || '';
+        document.getElementById('inpItemSub').value = existing.sub || '';
+        document.getElementById('inpItemFormat').value = existing.format || 'Web xarita / URL';
+        document.getElementById('inpItemLink').value = existing.link || '';
+        if (existing.fileName) fileLabelText.textContent = `📎 Saqlangan fayl: ${existing.fileName}`;
+      }
+    } else {
+      document.getElementById('editorModalTitle').textContent = `Yangi qo‘şiş (${tabLabels[cat]})`;
+    }
+
+    itemEditorModal.classList.add('active');
+  }
+
+  document.getElementById('openAddItemBtn').addEventListener('click', () => {
+    if (activeTab !== 'all') openEditorModal(activeTab);
+  });
+  document.getElementById('closeItemEditor').addEventListener('click', () => itemEditorModal.classList.remove('active'));
+  itemEditorModal.addEventListener('click', e => { if (e.target === itemEditorModal) itemEditorModal.classList.remove('active'); });
+
+  document.getElementById('itemEditorForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const cat = document.getElementById('editItemCategory').value;
+    const editIdVal = document.getElementById('editItemId').value;
+    const isEdit = Boolean(editIdVal);
+    const id = isEdit ? Number(editIdVal) : Date.now();
+
+    const selectedFile = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+    let savedLocally = false;
+    let fileName = '';
+
+    if (isEdit) {
+      const prev = siteData[cat].find(x => x.id === id);
+      if (prev) {
+        savedLocally = prev.hasLocalFile || false;
+        fileName = prev.fileName || '';
+      }
+    }
+
+    if (selectedFile) {
+      savedLocally = await saveFileToDB(id, selectedFile);
+      fileName = selectedFile.name;
+    }
+
+    const record = {
+      id,
+      tag: toNewUzbekLatin(document.getElementById('inpCategoryTag').value.trim()),
+      title: toNewUzbekLatin(document.getElementById('inpItemTitle').value.trim()),
+      sub: toNewUzbekLatin(document.getElementById('inpItemSub').value.trim()),
+      format: document.getElementById('inpItemFormat').value,
+      link: document.getElementById('inpItemLink').value.trim(),
+      fileName,
+      hasLocalFile: savedLocally
+    };
+
+    if (isEdit) {
+      const idx = siteData[cat].findIndex(x => x.id === id);
+      if (idx !== -1) siteData[cat][idx] = record;
+    } else {
+      siteData[cat].push(record);
+    }
+
+    saveSiteData();
+    itemEditorModal.classList.remove('active');
+    renderCurrentTab();
+  });
+
+  // --- SHAXSIY MA'LUMOTLARNI TAHRIRLASH ---
+  const profileModal = document.getElementById('profileModal');
+  const profileEditModal = document.getElementById('profileEditModal');
+
+  document.getElementById('openProfile').addEventListener('click', () => profileModal.classList.add('active'));
+  document.getElementById('navAbout').addEventListener('click', () => profileModal.classList.add('active'));
+  document.getElementById('closeProfile').addEventListener('click', () => profileModal.classList.remove('active'));
+  profileModal.addEventListener('click', e => { if (e.target === profileModal) profileModal.classList.remove('active'); });
+
+  document.getElementById('openProfileEditBtn').addEventListener('click', () => {
+    document.getElementById('editProfName').value = profileData.name;
+    document.getElementById('editProfRole').value = profileData.role;
+    document.getElementById('editProfBio').value = profileData.bio;
+    document.getElementById('editProfSkills').value = profileData.skills.join(', ');
+    profileModal.classList.remove('active');
+    profileEditModal.classList.add('active');
+  });
+  document.getElementById('closeProfileEdit').addEventListener('click', () => profileEditModal.classList.remove('active'));
+  profileEditModal.addEventListener('click', e => { if (e.target === profileEditModal) profileEditModal.classList.remove('active'); });
+
+  document.getElementById('profileEditForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    profileData = {
+      name: toNewUzbekLatin(document.getElementById('editProfName').value.trim()),
+      role: toNewUzbekLatin(document.getElementById('editProfRole').value.trim()),
+      bio: toNewUzbekLatin(document.getElementById('editProfBio').value.trim()),
+      skills: document.getElementById('editProfSkills').value.split(',').map(s => toNewUzbekLatin(s.trim())).filter(Boolean)
+    };
+    localStorage.setItem('gisOlamiProfile', JSON.stringify(profileData));
+    renderProfile();
+    profileEditModal.classList.remove('active');
+    profileModal.classList.add('active');
+  });
+
+  // Ijtimoiy tarmoqlar va Bog'lanish oynalari
+  const socialsModal = document.getElementById('socialsModal');
+  document.getElementById('navSocials').addEventListener('click', () => socialsModal.classList.add('active'));
+  document.getElementById('closeSocials').addEventListener('click', () => socialsModal.classList.remove('active'));
+  socialsModal.addEventListener('click', e => { if (e.target === socialsModal) socialsModal.classList.remove('active'); });
+
+  const contactModal = document.getElementById('contactModal');
+  document.getElementById('openContact').addEventListener('click', () => contactModal.classList.add('active'));
+  document.getElementById('closeContact').addEventListener('click', () => contactModal.classList.remove('active'));
+  contactModal.addEventListener('click', e => { if (e.target === contactModal) contactModal.classList.remove('active'); });
+
+  // Boshlang'ich ishga tushirish
+  applyLanguage(currentLang);
+  updateAdminUI();
+</script>
+
+</body>
+</html>
