@@ -331,10 +331,22 @@
   .contact-item svg { width: 24px; height: 24px; flex-shrink: 0; }
   .stroke-icon { stroke: var(--modal-text); stroke-width: 1.8; fill: none; }
   .fill-icon { fill: var(--modal-text); }
-  .contact-info { display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+  .contact-info { display: flex; flex-direction: column; gap: 2px; overflow: hidden; flex: 1; }
   .contact-title { font-size: 13px; font-weight: 600; opacity: 0.7; }
   .contact-sub { font-size: 15px; font-weight: 600; word-break: break-all; }
   .arrow-icon { margin-left: auto; font-size: 18px; opacity: 0.6; }
+
+  .social-del-mini {
+    background: #3a2626; color: #ff8a8a; border: 1px solid #593333; border-radius: 8px;
+    padding: 5px 9px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+  }
+  .social-del-mini:hover { background: #c93b3b; color: #fff; }
+
+  .social-add-box {
+    margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--input-border);
+    text-align: left;
+  }
+  .social-add-box h3 { font-size: 15px; margin-bottom: 10px; }
 </style>
 </head>
 <body>
@@ -623,32 +635,25 @@
     <button class="close-btn" id="closeSocials">&times;</button>
     <h2 data-i18n="socTitle">Ijtimoiy tarmoqlar</h2>
     <p class="modal-role" data-i18n="socSub">Mening rasmiy sahifalarim va kanallarimni kuzatib boring</p>
-    <div class="contact-list">
-      <a class="contact-item" href="https://t.me/kartograf_uz" target="_blank" rel="noopener noreferrer">
-        <svg class="stroke-icon" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
-        <div class="contact-info"><span class="contact-title" data-i18n="socTg">Telegram kanal</span><span class="contact-sub">@kartograf_uz</span></div>
-        <span class="arrow-icon">↗</span>
-      </a>
-      <a class="contact-item" href="https://www.youtube.com/@sohibjonov_team" target="_blank" rel="noopener noreferrer">
-        <svg class="fill-icon" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-        <div class="contact-info"><span class="contact-title" data-i18n="socYt">YouTube kanal</span><span class="contact-sub">@sohibjonov_team</span></div>
-        <span class="arrow-icon">↗</span>
-      </a>
-      <a class="contact-item" href="https://www.linkedin.com/in/bunyodbek-sohibjonov-bb973343a?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer">
-        <svg class="fill-icon" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-        <div class="contact-info"><span class="contact-title">LinkedIn</span><span class="contact-sub">Bunyodbek Sohibjonov</span></div>
-        <span class="arrow-icon">↗</span>
-      </a>
-      <a class="contact-item" href="https://www.facebook.com/share/1Jto4h8HgA/" target="_blank" rel="noopener noreferrer">
-        <svg class="fill-icon" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
-        <div class="contact-info"><span class="contact-title">Facebook</span><span class="contact-sub">Sohibjonov Bunyod</span></div>
-        <span class="arrow-icon">↗</span>
-      </a>
-      <a class="contact-item" href="https://x.com/Sohibjonov_b" target="_blank" rel="noopener noreferrer">
-        <svg class="fill-icon" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        <div class="contact-info"><span class="contact-title">X (Twitter)</span><span class="contact-sub">@Sohibjonov_b</span></div>
-        <span class="arrow-icon">↗</span>
-      </a>
+    <div class="contact-list" id="socialsDynamicList"></div>
+
+    <div class="social-add-box admin-only" style="display:none;">
+      <h3>+ Yangi ijtimoiy tarmoq yoki manba qōşiş</h3>
+      <form id="addSocialForm">
+        <div class="form-group">
+          <label for="inpSocialTitle">Nomi</label>
+          <input type="text" id="inpSocialTitle" placeholder="Masalan: Liderlar ensiklopediyasi" required>
+        </div>
+        <div class="form-group">
+          <label for="inpSocialSub">Qisqa nomi / Username / Izoh</label>
+          <input type="text" id="inpSocialSub" placeholder="Masalan: Sohibjonov Bunyod sahifasi" required>
+        </div>
+        <div class="form-group">
+          <label for="inpSocialUrl">Havola (URL)</label>
+          <input type="url" id="inpSocialUrl" placeholder="https://..." required>
+        </div>
+        <button type="submit" class="submit-btn" id="saveSocialBtn">Tarmoqni saqlaş ✓</button>
+      </form>
     </div>
   </div>
 </div>
@@ -660,17 +665,17 @@
     <h2 data-i18n="contTitle">Boḡlaniş</h2>
     <p class="modal-role" data-i18n="contSub">Hamkorlik va savollar uçun quyidagi manzillar orqali murojaat qilişingiz mumkin</p>
     <div class="contact-list">
-      <a class="contact-item" href="https://t.me/Sohibjonov_b" target="_blank" rel="noopener noreferrer">
+      <a class="contact-item" href="https://t.me/Sohibjonov_b">
         <svg class="stroke-icon" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
         <div class="contact-info"><span class="contact-title">Telegram</span><span class="contact-sub">@Sohibjonov_b</span></div>
         <span class="arrow-icon">↗</span>
       </a>
-      <a class="contact-item" href="mailto:bunyodsohibjonov212@gmail.com" target="_blank" rel="noopener noreferrer">
+      <a class="contact-item" href="mailto:bunyodsohibjonov212@gmail.com">
         <svg class="stroke-icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
         <div class="contact-info"><span class="contact-title" data-i18n="contEmail">Elektron poçta</span><span class="contact-sub">bunyodsohibjonov212@gmail.com</span></div>
         <span class="arrow-icon">↗</span>
       </a>
-      <a class="contact-item" href="tel:+998943412112" target="_blank" rel="noopener noreferrer">
+      <a class="contact-item" href="tel:+998943412112">
         <svg class="stroke-icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         <div class="contact-info"><span class="contact-title" data-i18n="contPhone">Telefon raqam</span><span class="contact-sub">+998 94 341 21 12</span></div>
         <span class="arrow-icon">↗</span>
@@ -708,6 +713,14 @@
     { id: 204, category: 'projects', tag: 'ArcGIS Survey123', title: "Aholi ōrtasida ijtimoiy sōrovnoma", sub: "Geolokatsiyaga boḡlangan holda aholi fikrini tezkor tōplaş va geofazoviy ma'lumotlar bazasiga uzatiş sōrovnoma tizimi", format: "Web xarita / URL", link: "https://survey123.arcgis.com/share/b598c6453ad5427ab5bbfe71df980261", file_name: "" }
   ];
 
+  const defaultSocialLinks = [
+    { id: 'tg', title: 'Telegram kanal', sub: '@kartograf_uz', url: 'https://t.me/kartograf_uz' },
+    { id: 'yt', title: 'YouTube kanal', sub: '@sohibjonov_team', url: 'https://www.youtube.com/@sohibjonov_team' },
+    { id: 'li', title: 'LinkedIn', sub: 'Bunyodbek Sohibjonov', url: 'https://www.linkedin.com/in/bunyodbek-sohibjonov-bb973343a?utm_source=share_via&utm_content=profile&utm_medium=member_android' },
+    { id: 'fb', title: 'Facebook', sub: 'Sohibjonov Bunyod', url: 'https://www.facebook.com/share/1Jto4h8HgA/' },
+    { id: 'x', title: 'X (Twitter)', sub: '@Sohibjonov_b', url: 'https://x.com/Sohibjonov_b' }
+  ];
+
   let siteData = { maps: [], projects: [], practicals: [], articles: [], certs: [] };
 
   let profileData = {
@@ -715,7 +728,8 @@
     role: "Kartograf · GIS mutaxassisi (3-bosqiç talabasi)",
     bio: "Assalomu alaykum! Men Ōzbekiston Milliy universiteti Geografiya va geoinformatsion tizimlar fakultetida tahsil olaman. Geografik xaritalarni loyihalash, kartografik generalizatsiya jarayonlari hamda kosmik suratlarni tahlili bilan şuḡullanaman.",
     skills: ["ArcMap / ArcGIS", "CorelDRAW", "Masofadan zondlaş", "Web Kartografiya"],
-    avatarUrl: "ozim.png"
+    avatarUrl: "ozim.png",
+    socials: [...defaultSocialLinks]
   };
 
   function applyAvatarToUI(url) {
@@ -725,6 +739,53 @@
     document.getElementById('editAvatarPreview').src = src;
   }
 
+  function renderSocialsList() {
+    const listEl = document.getElementById('socialsDynamicList');
+    const socials = profileData.socials && profileData.socials.length ? profileData.socials : defaultSocialLinks;
+    listEl.innerHTML = '';
+
+    socials.forEach((s, idx) => {
+      const row = document.createElement('div');
+      row.className = 'contact-item';
+
+      const link = document.createElement('a');
+      link.href = s.url;
+      link.style.display = 'flex';
+      link.style.alignItems = 'center';
+      link.style.gap = '14px';
+      link.style.flex = '1';
+      link.style.minWidth = '0';
+
+      link.innerHTML = `
+        <svg class="stroke-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <div class="contact-info">
+          <span class="contact-title">${s.title}</span>
+          <span class="contact-sub">${s.sub || s.url}</span>
+        </div>
+        <span class="arrow-icon">↗</span>
+      `;
+
+      row.appendChild(link);
+
+      if (isAdmin) {
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'social-del-mini';
+        delBtn.textContent = '✕';
+        delBtn.title = "O‘chirish";
+        delBtn.addEventListener('click', async (ev) => {
+          ev.stopPropagation();
+          profileData.socials = socials.filter((_, i) => i !== idx);
+          await saveProfileToCloud();
+          renderSocialsList();
+        });
+        row.appendChild(delBtn);
+      }
+
+      listEl.appendChild(row);
+    });
+  }
+
   function renderProfile() {
     document.getElementById('profNameView').textContent = profileData.name;
     document.getElementById('profRoleView').textContent = profileData.role;
@@ -732,8 +793,25 @@
     const skillsBox = document.getElementById('profSkillsView');
     skillsBox.innerHTML = (profileData.skills || []).map(s => `<span>${s.trim()}</span>`).join('');
     applyAvatarToUI(profileData.avatarUrl);
+    renderSocialsList();
   }
   renderProfile();
+
+  async function saveProfileToCloud() {
+    const payload = {
+      id: 1,
+      name: profileData.name,
+      role: profileData.role,
+      bio: profileData.bio,
+      skills: {
+        list: profileData.skills,
+        avatar: profileData.avatarUrl,
+        socials: profileData.socials
+      }
+    };
+    const { error } = await sbClient.from('site_profile').upsert(payload);
+    if (error) throw error;
+  }
 
   // --- SUPABASE BILAN MA'LUMOT ALMASHISH ---
   async function loadCloudData() {
@@ -743,12 +821,14 @@
         const rowSkills = profRows[0].skills;
         let parsedSkills = ["ArcMap / ArcGIS", "CorelDRAW", "Masofadan zondlaş", "Web Kartografiya"];
         let savedAvatar = "ozim.png";
+        let savedSocials = [...defaultSocialLinks];
 
         if (Array.isArray(rowSkills)) {
           parsedSkills = rowSkills;
         } else if (rowSkills && typeof rowSkills === 'object') {
           if (Array.isArray(rowSkills.list)) parsedSkills = rowSkills.list;
           if (rowSkills.avatar) savedAvatar = rowSkills.avatar;
+          if (Array.isArray(rowSkills.socials) && rowSkills.socials.length > 0) savedSocials = rowSkills.socials;
         }
 
         profileData = {
@@ -756,17 +836,12 @@
           role: profRows[0].role || profileData.role,
           bio: profRows[0].bio || profileData.bio,
           skills: parsedSkills,
-          avatarUrl: savedAvatar
+          avatarUrl: savedAvatar,
+          socials: savedSocials
         };
         renderProfile();
       } else {
-        await sbClient.from('site_profile').upsert({
-          id: 1,
-          name: profileData.name,
-          role: profileData.role,
-          bio: profileData.bio,
-          skills: { list: profileData.skills, avatar: profileData.avatarUrl }
-        });
+        await saveProfileToCloud();
       }
 
       const { data: rows, error } = await sbClient.from('portfolio_items').select('*').order('id', { ascending: true });
@@ -822,8 +897,8 @@
       btnContact: "Boḡlaniş", heroSub: "GIS · Kartografiya · Masofadan zondlaş", heroTitle: "GIS OLAMI",
       heroTagline: "Yer yuzasidan raqamli xaritalargaça", heroInfo: "Geofazoviy ma'lumotlarni vizualizatsiya qiliş, kosmik monitoring va interaktiv kartografiya loyihalari",
       tabMaps: "Xaritalar", tabProjects: "Loyihalar", tabPracticals: "Amaliy işlar", tabArticles: "Maqolalar", tabCerts: "Sertifikatlar", tabAll: "Hamma işlar",
-      allFilter: "Barchasi", btnOpen: "Oçiş ↗", btnEdit: "✏️ Tahrirlaş", btnDelete: "Ōçiriş",
-      socTitle: "Ijtimoiy tarmoqlar", socSub: "Mening rasmiy sahifalarim va kanallarimni kuzatib boring", socTg: "Telegram kanal", socYt: "YouTube kanal",
+      allFilter: "Barchasi", btnOpen: "Oçiş →", btnEdit: "✏️ Tahrirlaş", btnDelete: "Ōçiriş",
+      socTitle: "Ijtimoiy tarmoqlar", socSub: "Mening rasmiy sahifalarim va kanallarimni kuzatib boring",
       contTitle: "Boḡlaniş", contSub: "Hamkorlik va savollar uçun quyidagi manzillar orqali murojaat qilişingiz mumkin", contEmail: "Elektron poçta", contPhone: "Telefon raqam"
     },
     ru: {
@@ -832,8 +907,8 @@
       btnContact: "Связаться", heroSub: "ГИС · Картография · Дистанционное зондирование", heroTitle: "МИР ГИС",
       heroTagline: "От земной поверхности к цифровым картам", heroInfo: "Визуализация геопространственных данных, космический мониторинг и проекты интерактивной картографии",
       tabMaps: "Карты", tabProjects: "Проекты", tabPracticals: "Практические", tabArticles: "Статьи", tabCerts: "Сертификаты", tabAll: "Все работы",
-      allFilter: "Все", btnOpen: "Открыть ↗", btnEdit: "✏️ Изменить", btnDelete: "Удалить",
-      socTitle: "Социальные сети", socSub: "Подписывайтесь на мои официальные страницы и каналы", socTg: "Telegram-канал", socYt: "YouTube-канал",
+      allFilter: "Все", btnOpen: "Открыть →", btnEdit: "✏️ Изменить", btnDelete: "Удалить",
+      socTitle: "Социальные сети", socSub: "Подписывайтесь на мои официальные страницы и каналы",
       contTitle: "Связаться", contSub: "По вопросам сотрудничества вы можете связаться со мной по следующим контактам", contEmail: "Электронная почта", contPhone: "Номер телефона"
     },
     en: {
@@ -842,8 +917,8 @@
       btnContact: "Contact", heroSub: "GIS · Cartography · Remote Sensing", heroTitle: "GIS WORLD",
       heroTagline: "From the Earth's surface to digital maps", heroInfo: "Geospatial data visualization, satellite monitoring, and interactive cartography projects",
       tabMaps: "Maps", tabProjects: "Projects", tabPracticals: "Practicals", tabArticles: "Articles", tabCerts: "Certificates", tabAll: "All Works",
-      allFilter: "All", btnOpen: "Open ↗", btnEdit: "✏️ Edit", btnDelete: "Delete",
-      socTitle: "Social Media", socSub: "Follow my official pages and channels", socTg: "Telegram Channel", socYt: "YouTube Channel",
+      allFilter: "All", btnOpen: "Open →", btnEdit: "✏️ Edit", btnDelete: "Delete",
+      socTitle: "Social Media", socSub: "Follow my official pages and channels",
       contTitle: "Contact", contSub: "Feel free to reach out for collaboration or inquiries via the contacts below", contEmail: "Email Address", contPhone: "Phone Number"
     }
   };
@@ -885,6 +960,9 @@
     btn.textContent = isAdmin ? '🔓 Admin (Faol)' : '🔒 Admin';
     document.getElementById('adminLoginView').style.display = isAdmin ? 'none' : 'block';
     document.getElementById('adminPanelView').style.display = isAdmin ? 'block' : 'none';
+    const socialAddBox = document.querySelector('.social-add-box');
+    if (socialAddBox) socialAddBox.style.display = isAdmin ? 'block' : 'none';
+    renderSocialsList();
     renderCurrentTab();
   }
 
@@ -1033,7 +1111,7 @@
       const fileBadge = item.fileName ? `<span class="item-tag file-badge">📎 ${item.fileName}</span>` : '';
 
       const openBtn = item.link
-        ? `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="open-file-btn">${t.btnOpen}</a>`
+        ? `<a href="${item.link}" class="open-file-btn">${t.btnOpen}</a>`
         : '';
 
       card.innerHTML = `
@@ -1219,7 +1297,6 @@
   document.getElementById('closeProfileEdit').addEventListener('click', () => profileEditModal.classList.remove('active'));
   profileEditModal.addEventListener('click', e => { if (e.target === profileEditModal) profileEditModal.classList.remove('active'); });
 
-  // Crop / Pan holati
   const cropStage = document.getElementById('cropStage');
   const cropTargetImg = document.getElementById('cropTargetImg');
   const cropZoomSlider = document.getElementById('cropZoomSlider');
@@ -1347,13 +1424,7 @@
       if (!uploadedUrl) throw new Error("Rasmni bulutga yuklab bo‘lmadi");
 
       profileData.avatarUrl = uploadedUrl;
-      await sbClient.from('site_profile').upsert({
-        id: 1,
-        name: profileData.name,
-        role: profileData.role,
-        bio: profileData.bio,
-        skills: { list: profileData.skills, avatar: profileData.avatarUrl }
-      });
+      await saveProfileToCloud();
 
       renderProfile();
       avatarCropModal.classList.remove('active');
@@ -1376,6 +1447,7 @@
         .filter(Boolean);
 
       profileData = {
+        ...profileData,
         name: toNewUzbekLatin(document.getElementById('editProfName').value.trim()),
         role: toNewUzbekLatin(document.getElementById('editProfRole').value.trim()),
         bio: toNewUzbekLatin(document.getElementById('editProfBio').value.trim()),
@@ -1383,14 +1455,7 @@
         avatarUrl: profileData.avatarUrl || 'ozim.png'
       };
 
-      const { error } = await sbClient.from('site_profile').upsert({
-        id: 1,
-        name: profileData.name,
-        role: profileData.role,
-        bio: profileData.bio,
-        skills: { list: profileData.skills, avatar: profileData.avatarUrl }
-      });
-      if (error) throw error;
+      await saveProfileToCloud();
 
       renderProfile();
       profileEditModal.classList.remove('active');
@@ -1402,9 +1467,38 @@
     }
   });
 
+  // Ijtimoiy tarmoqlarni qo'shish
+  document.getElementById('addSocialForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('saveSocialBtn');
+    btn.disabled = true;
+    try {
+      const newEntry = {
+        id: 'soc_' + Date.now(),
+        title: toNewUzbekLatin(document.getElementById('inpSocialTitle').value.trim()),
+        sub: toNewUzbekLatin(document.getElementById('inpSocialSub').value.trim()),
+        url: document.getElementById('inpSocialUrl').value.trim()
+      };
+      const currentList = profileData.socials && profileData.socials.length ? [...profileData.socials] : [...defaultSocialLinks];
+      currentList.push(newEntry);
+      profileData.socials = currentList;
+
+      await saveProfileToCloud();
+      this.reset();
+      renderSocialsList();
+    } catch (err) {
+      alert("Saqlashda xatolik: " + err.message);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
   // Ijtimoiy tarmoqlar va Bog'lanish oynalari
   const socialsModal = document.getElementById('socialsModal');
-  document.getElementById('navSocials').addEventListener('click', () => socialsModal.classList.add('active'));
+  document.getElementById('navSocials').addEventListener('click', () => {
+    renderSocialsList();
+    socialsModal.classList.add('active');
+  });
   document.getElementById('closeSocials').addEventListener('click', () => socialsModal.classList.remove('active'));
   socialsModal.addEventListener('click', e => { if (e.target === socialsModal) socialsModal.classList.remove('active'); });
 
