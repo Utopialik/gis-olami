@@ -238,7 +238,6 @@
     animation: popIn 0.25s ease; max-height: 92vh; overflow-y: auto; border: 1px solid rgba(255,255,255,0.08);
   }
 
-  /* Sayt ichida ko'rish oynasi (HEMIS uslubida) */
   .viewer-modal-card {
     max-width: 1060px;
     width: 96%;
@@ -300,16 +299,6 @@
     max-height: 100%;
     object-fit: contain;
     display: block;
-  }
-  .viewer-fallback {
-    padding: 28px;
-    text-align: center;
-    color: #eee;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    max-width: 520px;
   }
   .viewer-back-btn {
     background: var(--accent);
@@ -414,6 +403,16 @@
   .contact-title { font-size: 13px; font-weight: 600; opacity: 0.7; }
   .contact-sub { font-size: 15px; font-weight: 600; word-break: break-all; }
   .arrow-icon { margin-left: auto; font-size: 18px; opacity: 0.6; }
+
+  .social-icon-img {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    object-fit: contain;
+    flex-shrink: 0;
+    background: #fff;
+    padding: 2px;
+  }
 
   .social-del-mini {
     background: #3a2626; color: #ff8a8a; border: 1px solid #593333; border-radius: 8px;
@@ -544,7 +543,6 @@
   </div>
 </section>
 
-<!-- SAYT ICHIDA KO'RISH OYNASI (HEMIS USLUBIDA) -->
 <div class="modal-overlay" id="inPageViewerModal">
   <div class="modal-card viewer-modal-card">
     <button class="close-btn" id="closeViewerBtn" title="Yopish">&times;</button>
@@ -559,7 +557,6 @@
   </div>
 </div>
 
-<!-- ELEMENT QO'SHISH / TAHRIRLASH MODAL OYNASI -->
 <div class="modal-overlay" id="itemEditorModal">
   <div class="modal-card">
     <button class="close-btn" id="closeItemEditor">&times;</button>
@@ -616,7 +613,6 @@
   </div>
 </div>
 
-<!-- MEN HAQIMDA OYNASI -->
 <div class="modal-overlay" id="profileModal">
   <div class="modal-card">
     <button class="close-btn" id="closeProfile">&times;</button>
@@ -632,7 +628,6 @@
   </div>
 </div>
 
-<!-- SHAXSIY MA'LUMOTLARNI TAHRIRLASH MODAL OYNASI -->
 <div class="modal-overlay" id="profileEditModal">
   <div class="modal-card">
     <button class="close-btn" id="closeProfileEdit">&times;</button>
@@ -668,7 +663,6 @@
   </div>
 </div>
 
-<!-- RASMNI TANLASH VA DUMALOQ KESISH OYNASI -->
 <div class="modal-overlay" id="avatarCropModal">
   <div class="modal-card">
     <button class="close-btn" id="closeCropModal">&times;</button>
@@ -691,7 +685,6 @@
   </div>
 </div>
 
-<!-- ADMIN KIRISH / SOZLAMALAR OYNASI -->
 <div class="modal-overlay" id="adminAuthModal">
   <div class="modal-card">
     <button class="close-btn" id="closeAdminAuth">&times;</button>
@@ -722,7 +715,6 @@
   </div>
 </div>
 
-<!-- IJTIMOIY TARMOQLAR OYNASI -->
 <div class="modal-overlay" id="socialsModal">
   <div class="modal-card">
     <button class="close-btn" id="closeSocials">&times;</button>
@@ -751,7 +743,6 @@
   </div>
 </div>
 
-<!-- BOG'LANISH OYNASI -->
 <div class="modal-overlay" id="contactModal">
   <div class="modal-card">
     <button class="close-btn" id="closeContact">&times;</button>
@@ -825,7 +816,6 @@
     socials: [...defaultSocialLinks]
   };
 
-  // --- SAYT ICHIDA KO'RISH OYNASI (HEMIS USLUBIDA) ---
   const inPageViewerModal = document.getElementById('inPageViewerModal');
   const viewerBody = document.getElementById('viewerBody');
 
@@ -875,6 +865,56 @@
     document.getElementById('editAvatarPreview').src = src;
   }
 
+  function getSocialIconElement(social) {
+    const urlStr = (social.url || '').toLowerCase();
+    const titleStr = (social.title || '').toLowerCase();
+
+    const createSvg = (paths) => {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('class', 'stroke-icon');
+      svg.style.width = '24px';
+      svg.style.height = '24px';
+      svg.style.flexShrink = '0';
+      svg.innerHTML = paths;
+      return svg;
+    };
+
+    if (urlStr.includes('t.me') || urlStr.includes('telegram') || titleStr.includes('telegram')) {
+      return createSvg('<path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/>');
+    }
+    if (urlStr.includes('youtube.com') || urlStr.includes('youtu.be') || titleStr.includes('youtube')) {
+      return createSvg('<rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 15 12 10 15 10 9"/>');
+    }
+    if (urlStr.includes('linkedin.com') || titleStr.includes('linkedin')) {
+      return createSvg('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5a2 2 0 0 1 4 0v5"/>');
+    }
+    if (urlStr.includes('facebook.com') || urlStr.includes('fb.com') || titleStr.includes('facebook')) {
+      return createSvg('<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>');
+    }
+    if (urlStr.includes('x.com') || urlStr.includes('twitter.com') || titleStr.includes('twitter') || titleStr.includes(' x ')) {
+      return createSvg('<path d="M4 4l16 16"/><path d="M20 4L4 20"/>');
+    }
+    if (urlStr.includes('instagram.com') || titleStr.includes('instagram')) {
+      return createSvg('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>');
+    }
+
+    try {
+      const parsed = new URL(social.url);
+      const img = document.createElement('img');
+      img.className = 'social-icon-img';
+      img.src = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(parsed.hostname)}&sz=64`;
+      img.alt = social.title || 'Logo';
+      img.onerror = () => {
+        const fallback = createSvg('<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>');
+        img.replaceWith(fallback);
+      };
+      return img;
+    } catch (_) {
+      return createSvg('<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>');
+    }
+  }
+
   function renderSocialsList() {
     const listEl = document.getElementById('socialsDynamicList');
     const socials = profileData.socials && profileData.socials.length ? profileData.socials : defaultSocialLinks;
@@ -892,15 +932,21 @@
       link.style.flex = '1';
       link.style.minWidth = '0';
 
-      link.innerHTML = `
-        <svg class="stroke-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        <div class="contact-info">
-          <span class="contact-title">${s.title}</span>
-          <span class="contact-sub">${s.sub || s.url}</span>
-        </div>
-        <span class="arrow-icon">→</span>
+      const iconEl = getSocialIconElement(s);
+      const infoDiv = document.createElement('div');
+      infoDiv.className = 'contact-info';
+      infoDiv.innerHTML = `
+        <span class="contact-title">${s.title}</span>
+        <span class="contact-sub">${s.sub || s.url}</span>
       `;
 
+      const arrowSpan = document.createElement('span');
+      arrowSpan.className = 'arrow-icon';
+      arrowSpan.textContent = '→';
+
+      link.appendChild(iconEl);
+      link.appendChild(infoDiv);
+      link.appendChild(arrowSpan);
       row.appendChild(link);
 
       if (isAdmin) {
