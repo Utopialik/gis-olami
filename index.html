@@ -237,6 +237,92 @@
     padding: 32px; position: relative; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.35);
     animation: popIn 0.25s ease; max-height: 92vh; overflow-y: auto; border: 1px solid rgba(255,255,255,0.08);
   }
+
+  /* Sayt ichida ko'rish oynasi (HEMIS uslubida) */
+  .viewer-modal-card {
+    max-width: 1060px;
+    width: 96%;
+    height: 88vh;
+    max-height: 88vh;
+    padding: 22px 26px;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    overflow: hidden;
+  }
+  .viewer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--input-border);
+    flex-shrink: 0;
+  }
+  .viewer-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    padding-right: 36px;
+  }
+  .viewer-title-wrap h2 {
+    font-size: 19px;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .viewer-title-wrap span {
+    font-size: 12.5px;
+    color: var(--modal-sub);
+  }
+  .viewer-body {
+    flex: 1;
+    margin-top: 14px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #141414;
+    border: 1px solid var(--input-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .viewer-iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: #fff;
+  }
+  .viewer-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .viewer-fallback {
+    padding: 28px;
+    text-align: center;
+    color: #eee;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    max-width: 520px;
+  }
+  .viewer-back-btn {
+    background: var(--accent);
+    color: #222;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
   @keyframes popIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   .close-btn { position: absolute; top: 16px; right: 20px; font-size: 28px; background: none; border: none; cursor: pointer; color: #888; }
   .close-btn:hover { color: var(--modal-text); }
@@ -458,6 +544,22 @@
   </div>
 </section>
 
+<!-- SAYT ICHIDA KO'RISH OYNASI (HEMIS USLUBIDA) -->
+<div class="modal-overlay" id="inPageViewerModal">
+  <div class="modal-card viewer-modal-card">
+    <button class="close-btn" id="closeViewerBtn" title="Yopish">&times;</button>
+    <div class="viewer-header">
+      <div class="viewer-title-wrap">
+        <h2 id="viewerTitle">Ko‘rish oynasi</h2>
+        <span id="viewerSubtitle">GIS OLAMI · Ichki ko‘ruvchi</span>
+      </div>
+      <button type="button" class="viewer-back-btn" id="viewerBackBtn">← Ro‘yxatga qaytish</button>
+    </div>
+    <div class="viewer-body" id="viewerBody"></div>
+  </div>
+</div>
+
+<!-- ELEMENT QO'SHISH / TAHRIRLASH MODAL OYNASI -->
 <div class="modal-overlay" id="itemEditorModal">
   <div class="modal-card">
     <button class="close-btn" id="closeItemEditor">&times;</button>
@@ -514,6 +616,7 @@
   </div>
 </div>
 
+<!-- MEN HAQIMDA OYNASI -->
 <div class="modal-overlay" id="profileModal">
   <div class="modal-card">
     <button class="close-btn" id="closeProfile">&times;</button>
@@ -529,6 +632,7 @@
   </div>
 </div>
 
+<!-- SHAXSIY MA'LUMOTLARNI TAHRIRLASH MODAL OYNASI -->
 <div class="modal-overlay" id="profileEditModal">
   <div class="modal-card">
     <button class="close-btn" id="closeProfileEdit">&times;</button>
@@ -564,6 +668,7 @@
   </div>
 </div>
 
+<!-- RASMNI TANLASH VA DUMALOQ KESISH OYNASI -->
 <div class="modal-overlay" id="avatarCropModal">
   <div class="modal-card">
     <button class="close-btn" id="closeCropModal">&times;</button>
@@ -586,6 +691,7 @@
   </div>
 </div>
 
+<!-- ADMIN KIRISH / SOZLAMALAR OYNASI -->
 <div class="modal-overlay" id="adminAuthModal">
   <div class="modal-card">
     <button class="close-btn" id="closeAdminAuth">&times;</button>
@@ -616,6 +722,7 @@
   </div>
 </div>
 
+<!-- IJTIMOIY TARMOQLAR OYNASI -->
 <div class="modal-overlay" id="socialsModal">
   <div class="modal-card">
     <button class="close-btn" id="closeSocials">&times;</button>
@@ -644,6 +751,7 @@
   </div>
 </div>
 
+<!-- BOG'LANISH OYNASI -->
 <div class="modal-overlay" id="contactModal">
   <div class="modal-card">
     <button class="close-btn" id="closeContact">&times;</button>
@@ -653,17 +761,17 @@
       <a class="contact-item" href="https://t.me/Sohibjonov_b">
         <svg class="stroke-icon" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
         <div class="contact-info"><span class="contact-title">Telegram</span><span class="contact-sub">@Sohibjonov_b</span></div>
-        <span class="arrow-icon">↗</span>
+        <span class="arrow-icon">→</span>
       </a>
       <a class="contact-item" href="mailto:bunyodsohibjonov212@gmail.com">
         <svg class="stroke-icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
         <div class="contact-info"><span class="contact-title" data-i18n="contEmail">Elektron poçta</span><span class="contact-sub">bunyodsohibjonov212@gmail.com</span></div>
-        <span class="arrow-icon">↗</span>
+        <span class="arrow-icon">→</span>
       </a>
       <a class="contact-item" href="tel:+998943412112">
         <svg class="stroke-icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         <div class="contact-info"><span class="contact-title" data-i18n="contPhone">Telefon raqam</span><span class="contact-sub">+998 94 341 21 12</span></div>
-        <span class="arrow-icon">↗</span>
+        <span class="arrow-icon">→</span>
       </a>
     </div>
   </div>
@@ -716,6 +824,49 @@
     avatarUrl: "ozim.png",
     socials: [...defaultSocialLinks]
   };
+
+  // --- SAYT ICHIDA KO'RISH OYNASI (HEMIS USLUBIDA) ---
+  const inPageViewerModal = document.getElementById('inPageViewerModal');
+  const viewerBody = document.getElementById('viewerBody');
+
+  function openItemInPage(item) {
+    if (!item || !item.link) return;
+    document.getElementById('viewerTitle').textContent = item.title || 'Ko‘rish oynasi';
+    document.getElementById('viewerSubtitle').textContent = [item.tag, item.format, item.sub].filter(Boolean).join(' · ');
+
+    const url = item.link.trim();
+    const lowerUrl = url.toLowerCase();
+    const isImage = /\.(jpg|jpeg|png|gif|webp)(\?|$)/i.test(lowerUrl) || (item.format && item.format.includes('JPG / PNG'));
+
+    viewerBody.innerHTML = '';
+
+    if (isImage) {
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = item.title || 'Tasvir';
+      img.className = 'viewer-img';
+      viewerBody.appendChild(img);
+    } else {
+      const iframe = document.createElement('iframe');
+      iframe.src = url;
+      iframe.className = 'viewer-iframe';
+      iframe.setAttribute('allowfullscreen', 'true');
+      viewerBody.appendChild(iframe);
+    }
+
+    inPageViewerModal.classList.add('active');
+  }
+
+  function closeItemViewer() {
+    inPageViewerModal.classList.remove('active');
+    viewerBody.innerHTML = '';
+  }
+
+  document.getElementById('closeViewerBtn').addEventListener('click', closeItemViewer);
+  document.getElementById('viewerBackBtn').addEventListener('click', closeItemViewer);
+  inPageViewerModal.addEventListener('click', e => {
+    if (e.target === inPageViewerModal) closeItemViewer();
+  });
 
   function applyAvatarToUI(url) {
     const src = url || "ozim.png";
@@ -1087,10 +1238,6 @@
       const formatBadge = item.format ? `<span class="item-tag format-tag">${item.format}</span>` : '';
       const fileBadge = item.fileName ? `<span class="item-tag file-badge">📎 ${item.fileName}</span>` : '';
 
-      const openBtn = item.link
-        ? `<a href="${item.link}" class="open-file-btn">${t.btnOpen}</a>`
-        : '';
-
       card.innerHTML = `
         <span class="map-num">${numStr}</span>
         <div class="item-body">
@@ -1099,11 +1246,17 @@
           ${item.sub ? `<span class="item-sub">${item.sub}</span>` : ''}
         </div>
         <div class="item-actions">
-          ${openBtn}
-          <button class="edit-btn admin-only" data-edit-cat="${item._cat}" data-edit-id="${item.id}">${t.btnEdit}</button>
-          <button class="del-btn admin-only" data-del-cat="${item._cat}" data-del-id="${item.id}">${t.btnDelete}</button>
+          ${item.link ? `<button type="button" class="open-file-btn view-inline-btn">${t.btnOpen}</button>` : ''}
+          <button type="button" class="edit-btn admin-only" data-edit-cat="${item._cat}" data-edit-id="${item.id}">${t.btnEdit}</button>
+          <button type="button" class="del-btn admin-only" data-del-cat="${item._cat}" data-del-id="${item.id}">${t.btnDelete}</button>
         </div>
       `;
+
+      const viewBtn = card.querySelector('.view-inline-btn');
+      if (viewBtn) {
+        viewBtn.addEventListener('click', () => openItemInPage(item));
+      }
+
       listEl.appendChild(card);
     });
 
