@@ -4,37 +4,63 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GIS OLAMI — Sohibjonov Bunyod</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   :root {
-    --bg-body: #e9e9e9;
-    --text-main: #222;
-    --text-muted: #555;
-    --marquee-bg: #dedede;
-    --marquee-sub: #333;
-    --marquee-border: rgba(0, 0, 0, 0.06);
-    --pill-bg: #222;
-    --pill-text: #fff;
-    --pill-hover-bg: #333;
-    --accent: #fff083;
-    --accent-hover: #ffe84d;
-    --accent-text: #222;
-    --showcase-bg: #222;
-    --tabs-bg: #333;
-    --tab-btn-bg: #3d3d3d;
-    --tab-btn-text: #ddd;
-    --card-bg: #2c2c2c;
-    --card-hover: #353535;
-    --card-border: #3d3d3d;
-    --modal-bg: #fff;
-    --modal-text: #222;
-    --modal-sub: #666;
-    --modal-box-bg: #f5f5f5;
-    --input-border: #ddd;
-    --input-bg: #f9f9f9;
-    --switcher-bg: #dcdcdc;
-    --switcher-border: rgba(0, 0, 0, 0.08);
+    --bg-body: #eceef1;
+    --text-main: #1e242b;
+    --text-muted: #525c68;
+    --marquee-bg: #e2e5e9;
+    --marquee-sub: #3b444f;
+    --marquee-border: rgba(30, 36, 43, 0.08);
+    --pill-bg: #232a32;
+    --pill-text: #f7f8fa;
+    --pill-hover-bg: #323b46;
+    --accent: #e6cf6b;
+    --accent-hover: #d8be52;
+    --accent-text: #1e242b;
+    --showcase-bg: #dfe3e8;
+    --showcase-border: rgba(30, 36, 43, 0.09);
+    --tabs-bg: #d3d8de;
+    --tab-btn-bg: #e8ecf0;
+    --tab-btn-text: #2c343d;
+    --tab-btn-hover-bg: #f3f5f7;
+    --tab-btn-hover-text: #181d22;
+    --card-bg: #f4f6f8;
+    --card-hover: #fbfcfd;
+    --card-border: #cfd6de;
+    --card-text: #1e242b;
+    --card-sub: #545e6a;
+    --num-bg: #e2e7ed;
+    --tag-bg: #e6eaef;
+    --tag-text: #343d48;
+    --format-bg: #eef1f4;
+    --format-text: #4a5460;
+    --format-border: #c5cdd6;
+    --file-badge-bg: #0f9d8a;
+    --file-badge-text: #ffffff;
+    --file-badge-border: #0b7a6b;
+    --open-btn-bg: #e3e8ee;
+    --open-btn-text: #1e242b;
+    --filter-bg: #e7ebef;
+    --filter-text: #38414c;
+    --filter-border: #c6ced8;
+    --empty-border: #b8c1cc;
+    --empty-text: #47515d;
+    --empty-sub: #646f7c;
+    --modal-bg: #f8f9fa;
+    --modal-text: #1e242b;
+    --modal-sub: #5c6672;
+    --modal-box-bg: #eef1f4;
+    --input-border: #c9d0d8;
+    --input-bg: #ffffff;
+    --switcher-bg: #e1e5ea;
+    --switcher-border: rgba(30, 36, 43, 0.1);
+    --footer-bg: #e4e8ed;
+    --footer-border: rgba(30, 36, 43, 0.11);
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Space Grotesk', Arial, sans-serif;
   }
 
   body.dark-theme {
@@ -48,12 +74,34 @@
     --pill-text: #f3f3f3;
     --pill-hover-bg: #343434;
     --showcase-bg: #1b1b1b;
+    --showcase-border: rgba(255, 255, 255, 0.06);
     --tabs-bg: #262626;
     --tab-btn-bg: #303030;
     --tab-btn-text: #ccc;
+    --tab-btn-hover-bg: #4a4a4a;
+    --tab-btn-hover-text: #fff;
     --card-bg: #242424;
     --card-hover: #2e2e2e;
     --card-border: #383838;
+    --card-text: #f2f2f2;
+    --card-sub: #aaa;
+    --num-bg: #3a3a3a;
+    --tag-bg: #3a3a3a;
+    --tag-text: #fff083;
+    --format-bg: #222;
+    --format-text: #ddd;
+    --format-border: #4a4a4a;
+    --file-badge-bg: #14b8a6;
+    --file-badge-text: #06221e;
+    --file-badge-border: #2dd4bf;
+    --open-btn-bg: #3a3a3a;
+    --open-btn-text: #fff083;
+    --filter-bg: #2e2e2e;
+    --filter-text: #ccc;
+    --filter-border: #444;
+    --empty-border: #555;
+    --empty-text: #bbb;
+    --empty-sub: #999;
     --modal-bg: #222;
     --modal-text: #f3f3f3;
     --modal-sub: #aaa;
@@ -62,6 +110,8 @@
     --input-bg: #2b2b2b;
     --switcher-bg: #242424;
     --switcher-border: rgba(255, 255, 255, 0.1);
+    --footer-bg: #181818;
+    --footer-border: rgba(255, 255, 255, 0.09);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -69,8 +119,9 @@
   body {
     background: var(--bg-body);
     color: var(--text-main);
-    font-family: Inter, Arial, sans-serif;
+    font-family: var(--font-body);
     transition: background 0.25s ease, color 0.25s ease;
+    -webkit-font-smoothing: antialiased;
   }
 
   .admin-only { display: none !important; }
@@ -83,14 +134,14 @@
     display: flex;
     align-items: center;
     overflow: hidden;
-    font-size: 14px;
+    font-size: 13.5px;
     border-bottom: 1px solid var(--marquee-border);
   }
   .marquee-track { display: flex; width: max-content; animation: scrollMarquee 26s linear infinite; }
   .top-marquee:hover .marquee-track { animation-play-state: paused; }
   .marquee-group { display: flex; align-items: center; }
   .marquee-item { display: inline-flex; align-items: center; gap: 14px; padding-right: 48px; white-space: nowrap; }
-  .marquee-item strong { font-weight: 600; }
+  .marquee-item strong { font-family: var(--font-display); font-size: 16px; font-weight: 700; letter-spacing: 0.02em; }
   .marquee-item span { font-weight: 400; color: var(--marquee-sub); }
   .marquee-icon { width: 17px; height: 17px; stroke: var(--text-main); stroke-width: 1.5; fill: none; flex-shrink: 0; }
   @keyframes scrollMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
@@ -98,7 +149,7 @@
   header { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; padding: 24px 5%; }
   .logo {
     width: 76px; height: 76px; border-radius: 50%; background: var(--pill-bg); color: var(--pill-text);
-    font-size: 20px; font-weight: 800; letter-spacing: -0.02em; display: inline-flex; align-items: center;
+    font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: 0.01em; display: inline-flex; align-items: center;
     justify-content: center; cursor: pointer; transition: 0.2s ease; flex-shrink: 0;
     overflow: hidden; border: 3px solid var(--accent); padding: 0;
   }
@@ -109,7 +160,7 @@
   nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   nav a.nav-pill {
     background: var(--pill-bg); color: var(--pill-text); padding: 9px 18px; border-radius: 20px;
-    font-size: 14px; font-weight: 600; transition: 0.2s;
+    font-family: var(--font-body); font-size: 13.5px; font-weight: 600; letter-spacing: 0.01em; transition: 0.2s;
   }
   nav a.nav-pill:hover { background: var(--pill-hover-bg); color: var(--accent); transform: translateY(-1px); }
   a { color: inherit; text-decoration: none; }
@@ -120,7 +171,7 @@
     padding: 4px; border-radius: 12px; gap: 3px;
   }
   .lang-btn {
-    border: none; background: transparent; color: var(--text-main); font-family: Inter, Arial, sans-serif;
+    border: none; background: transparent; color: var(--text-main); font-family: var(--font-body);
     font-size: 12.5px; font-weight: 700; padding: 7px 10px; border-radius: 8px; cursor: pointer; transition: 0.2s;
   }
   .lang-btn:hover { background: rgba(128, 128, 128, 0.15); }
@@ -130,7 +181,7 @@
   .theme-toggle, .admin-pill-btn {
     height: 44px; border-radius: 12px; border: 1px solid var(--switcher-border); background: var(--switcher-bg);
     color: var(--text-main); display: inline-flex; align-items: center; justify-content: center;
-    cursor: pointer; transition: 0.2s; font-family: Inter, Arial, sans-serif; font-weight: 700; font-size: 13px;
+    cursor: pointer; transition: 0.2s; font-family: var(--font-body); font-weight: 700; font-size: 13px;
   }
   .theme-toggle { width: 44px; }
   .admin-pill-btn { padding: 0 14px; gap: 6px; }
@@ -140,26 +191,36 @@
 
   .btn {
     background: var(--pill-bg); color: var(--pill-text); padding: 13px 22px; border-radius: 12px;
-    font-weight: 600; font-size: 14.5px; cursor: pointer; transition: 0.2s;
+    font-family: var(--font-body); font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.2s;
   }
   .btn:hover { background: var(--pill-hover-bg); color: var(--accent); }
 
   .hero { text-align: center; padding: 7vh 4% 7vh; }
-  .hero small { font-size: 16px; color: var(--text-muted); font-weight: 500; }
-  h1 { font-size: 10.5vw; font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin: 24px 0; }
-  .tagline { display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 600; color: var(--text-main); }
-  .tagline svg { width: 24px; height: 24px; stroke: var(--text-main); stroke-width: 2; fill: none; flex-shrink: 0; }
-  .info { max-width: 680px; margin: 18px auto 0; line-height: 1.6; color: var(--text-muted); font-size: 16px; }
+  .hero small { font-family: var(--font-body); font-size: 14.5px; color: var(--text-muted); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  h1 {
+    font-family: var(--font-display); font-size: 11.2vw; font-weight: 700;
+    letter-spacing: 0.015em; line-height: 0.96; margin: 22px 0;
+  }
+  .tagline {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--font-display); font-size: 26px; font-weight: 700; font-style: italic; color: var(--text-main);
+  }
+  .tagline svg { width: 23px; height: 23px; stroke: var(--text-main); stroke-width: 2; fill: none; flex-shrink: 0; }
+  .info { max-width: 680px; margin: 18px auto 0; line-height: 1.65; color: var(--text-muted); font-size: 15.5px; }
 
   .showcase {
-    margin: 0 3.5%; min-height: 70vh; background: var(--showcase-bg); border-radius: 20px 20px 0 0;
+    margin: 0 3.5%; min-height: 70vh; background: var(--showcase-bg); border-radius: 20px;
     padding: 36px 24px 50px; display: flex; flex-direction: column; align-items: center; gap: 26px;
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--showcase-border);
+    transition: background 0.25s ease, border-color 0.25s ease;
   }
   .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; background: var(--tabs-bg); padding: 8px; border-radius: 14px; }
-  .tabs a { color: var(--tab-btn-text); background: var(--tab-btn-bg); padding: 15px 20px; border-radius: 10px; transition: 0.2s; font-weight: 500; font-size: 15px; }
-  .tabs a:hover { background: #4a4a4a; color: #fff; }
-  .tabs a.main { background: var(--accent); color: var(--accent-text); font-weight: 600; }
+  .tabs a {
+    color: var(--tab-btn-text); background: var(--tab-btn-bg); padding: 14px 20px; border-radius: 10px;
+    transition: 0.2s; font-family: var(--font-body); font-weight: 600; font-size: 14px;
+  }
+  .tabs a:hover { background: var(--tab-btn-hover-bg); color: var(--tab-btn-hover-text); }
+  .tabs a.main { background: var(--accent); color: var(--accent-text); font-weight: 700; }
 
   .showcase-content { width: 100%; max-width: 960px; flex: 1; display: flex; flex-direction: column; gap: 18px; }
 
@@ -168,14 +229,14 @@
   }
   .sem-bar { display: flex; flex-wrap: wrap; gap: 8px; }
   .sem-pill {
-    background: #2e2e2e; color: #ccc; border: 1px solid #444; padding: 9px 16px; border-radius: 20px;
-    font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s;
+    background: var(--filter-bg); color: var(--filter-text); border: 1px solid var(--filter-border); padding: 9px 16px; border-radius: 20px;
+    font-family: var(--font-body); font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s;
   }
   .sem-pill:hover, .sem-pill.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
 
   .add-item-btn {
     background: var(--accent); color: var(--accent-text); border: none; padding: 11px 20px; border-radius: 12px;
-    font-size: 14px; font-weight: 700; cursor: pointer; align-items: center; gap: 8px; transition: 0.2s; margin-left: auto;
+    font-family: var(--font-body); font-size: 14px; font-weight: 700; cursor: pointer; align-items: center; gap: 8px; transition: 0.2s; margin-left: auto;
   }
   .add-item-btn:hover { background: var(--accent-hover); transform: translateY(-2px); }
 
@@ -183,30 +244,39 @@
   @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
   .map-item {
     display: flex; align-items: center; gap: 18px; background: var(--card-bg); border: 1px solid var(--card-border);
-    padding: 20px 24px; border-radius: 16px; color: #f2f2f2; transition: 0.22s ease;
+    padding: 20px 24px; border-radius: 16px; color: var(--card-text); transition: 0.22s ease;
+    box-shadow: 0 2px 8px rgba(30, 36, 43, 0.04);
   }
-  .map-item:hover { background: var(--card-hover); border-color: var(--accent); transform: translateX(4px); }
+  .map-item:hover { background: var(--card-hover); border-color: #9aa5b4; transform: translateX(4px); }
   .map-num {
-    width: 42px; height: 42px; border-radius: 12px; background: #3a3a3a; color: var(--accent); font-weight: 800;
-    font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: 0.22s;
+    width: 42px; height: 42px; border-radius: 12px; background: var(--num-bg); color: var(--text-main);
+    font-family: var(--font-display); font-weight: 700; font-size: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: 0.22s;
   }
   .map-item:hover .map-num { background: var(--accent); color: var(--accent-text); }
   .item-body { display: flex; flex-direction: column; gap: 6px; flex: 1; }
   .item-tags-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .item-tag {
-    display: inline-block; width: fit-content; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
-    text-transform: uppercase; background: #3a3a3a; color: var(--accent); padding: 4px 10px; border-radius: 6px;
+    display: inline-block; width: fit-content; font-family: var(--font-body); font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+    text-transform: uppercase; background: var(--tag-bg); color: var(--tag-text); padding: 4px 10px; border-radius: 6px;
   }
-  .item-tag.format-tag { background: #222; color: #ddd; border: 1px solid #4a4a4a; }
-  .item-tag.file-badge { background: #223828; color: #7ee296; border: 1px solid #345c3e; text-transform: none; }
-  .map-title { font-size: 17px; font-weight: 600; line-height: 1.4; transition: 0.22s; }
-  .item-sub { font-size: 13.5px; color: #aaa; line-height: 1.45; }
-  .map-item:hover .map-title { color: var(--accent); }
+  .item-tag.format-tag { background: var(--format-bg); color: var(--format-text); border: 1px solid var(--format-border); }
+  .item-tag.file-badge {
+    background: var(--file-badge-bg);
+    color: var(--file-badge-text);
+    border: 1px solid var(--file-badge-border);
+    text-transform: none;
+    font-size: 11.5px;
+    box-shadow: 0 2px 6px rgba(15, 157, 138, 0.22);
+  }
+  .map-title { font-family: var(--font-display); font-size: 21px; font-weight: 700; line-height: 1.3; letter-spacing: 0.005em; transition: 0.22s; }
+  .item-sub { font-size: 13.5px; color: var(--card-sub); line-height: 1.45; }
+  .map-item:hover .map-title { color: var(--text-main); }
+  body.dark-theme .map-item:hover .map-title { color: #fff083; }
 
   .item-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
   .open-file-btn {
-    background: #3a3a3a; color: var(--accent); padding: 8px 14px; border-radius: 10px; font-size: 13px;
-    font-weight: 600; transition: 0.2s; display: inline-flex; align-items: center; gap: 5px; border: none; cursor: pointer;
+    background: var(--open-btn-bg); color: var(--open-btn-text); padding: 8px 14px; border-radius: 10px;
+    font-family: var(--font-body); font-size: 13px; font-weight: 600; transition: 0.2s; display: inline-flex; align-items: center; gap: 5px; border: none; cursor: pointer;
   }
   .open-file-btn:hover { background: var(--accent); color: var(--accent-text); }
   .edit-btn {
@@ -221,11 +291,84 @@
   .del-btn:hover { background: #c93b3b; color: #fff; }
 
   .empty-box {
-    border: 2px dashed #555; border-radius: 16px; padding: 48px 24px; text-align: center; color: #bbb;
+    border: 2px dashed var(--empty-border); border-radius: 16px; padding: 48px 24px; text-align: center; color: var(--empty-text);
     display: flex; flex-direction: column; align-items: center; gap: 10px;
   }
-  .empty-box strong { color: var(--accent); font-size: 18px; }
-  .empty-box p { max-width: 520px; font-size: 14px; line-height: 1.6; color: #999; }
+  .empty-box strong { color: var(--text-main); font-family: var(--font-display); font-size: 22px; }
+  body.dark-theme .empty-box strong { color: #fff083; }
+  .empty-box p { max-width: 520px; font-size: 14px; line-height: 1.6; color: var(--empty-sub); }
+
+  .site-footer {
+    margin: 28px 3.5% 36px;
+    background: var(--footer-bg);
+    border: 1px solid var(--footer-border);
+    border-radius: 20px;
+    padding: 28px 28px 22px;
+    transition: background 0.25s ease, border-color 0.25s ease;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--footer-border);
+  }
+  .footer-col h3 {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text-main);
+  }
+  .footer-col p {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+  .sitemap-chain {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .sitemap-node {
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text-main);
+    transition: 0.2s;
+  }
+  .sitemap-node:hover {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+  }
+  .sitemap-arrow {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .copyright-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
 
   .modal-overlay {
     position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.65);
@@ -233,9 +376,9 @@
   }
   .modal-overlay.active { display: flex; }
   .modal-card {
-    background: var(--modal-bg); color: var(--modal-text); max-width: 520px; width: 100%; border-radius: 20px;
-    padding: 32px; position: relative; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.35);
-    animation: popIn 0.25s ease; max-height: 92vh; overflow-y: auto; border: 1px solid rgba(255,255,255,0.08);
+    background: var(--modal-bg); color: var(--modal-text); max-width: 560px; width: 100%; border-radius: 20px;
+    padding: 32px; position: relative; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    animation: popIn 0.25s ease; max-height: 92vh; overflow-y: auto; border: 1px solid var(--input-border);
   }
 
   .viewer-modal-card {
@@ -266,7 +409,9 @@
     padding-right: 36px;
   }
   .viewer-title-wrap h2 {
-    font-size: 19px;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
     margin: 0;
     white-space: nowrap;
     overflow: hidden;
@@ -280,32 +425,76 @@
     flex: 1;
     margin-top: 14px;
     border-radius: 14px;
-    overflow: hidden;
-    background: #141414;
+    overflow-y: auto;
+    background: var(--modal-box-bg);
     border: 1px solid var(--input-border);
     display: flex;
-    align-items: center;
-    justify-content: center;
+    flex-direction: column;
     position: relative;
   }
   .viewer-iframe {
     width: 100%;
-    height: 100%;
+    min-height: 100%;
+    flex: 1;
     border: none;
     background: #fff;
   }
   .viewer-img {
     max-width: 100%;
-    max-height: 100%;
+    max-height: 68vh;
     object-fit: contain;
     display: block;
+    margin: 16px auto;
+  }
+  .viewer-meta-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    padding: 18px;
+    background: var(--modal-bg);
+    border-top: 1px solid var(--input-border);
+    color: var(--modal-text);
+  }
+  .viewer-meta-box {
+    background: var(--modal-box-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .viewer-meta-box h3 {
+    font-family: var(--font-display);
+    font-size: 21px;
+    margin-bottom: 8px;
+  }
+  .viewer-meta-box p {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--modal-sub);
+  }
+  .passport-row {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--input-border);
+  }
+  .passport-row small {
+    display: block;
+    font-size: 11.5px;
+    color: var(--modal-sub);
+    font-weight: 600;
+  }
+  .passport-row strong {
+    display: block;
+    font-size: 13.5px;
+    color: var(--modal-text);
+    margin-top: 2px;
   }
   .viewer-back-btn {
     background: var(--accent);
-    color: #222;
+    color: #1e242b;
     border: none;
     padding: 9px 16px;
     border-radius: 10px;
+    font-family: var(--font-body);
     font-weight: 700;
     font-size: 13px;
     cursor: pointer;
@@ -319,11 +508,11 @@
     width: 120px; height: 120px; border-radius: 50%; object-fit: cover; object-position: center 22%;
     border: 4px solid var(--accent); margin: 0 auto 16px; display: block; background: #ddd;
   }
-  .modal-card h2 { font-size: 24px; margin-bottom: 6px; }
+  .modal-card h2 { font-family: var(--font-display); font-size: 28px; font-weight: 700; margin-bottom: 6px; }
   .modal-role { font-size: 14px; color: var(--modal-sub); font-weight: 600; margin-bottom: 16px; }
-  .modal-bio { font-size: 15px; line-height: 1.6; color: var(--modal-text); text-align: left; background: var(--modal-box-bg); padding: 16px; border-radius: 12px; }
+  .modal-bio { font-size: 15px; line-height: 1.65; color: var(--modal-text); text-align: left; background: var(--modal-box-bg); padding: 16px; border-radius: 12px; }
   .skills-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; }
-  .skills-tags span { background: #222; color: var(--accent); font-size: 13px; padding: 6px 12px; border-radius: 8px; font-weight: 600; border: 1px solid #3a3a3a; }
+  .skills-tags span { background: #232a32; color: var(--accent); font-family: var(--font-body); font-size: 12.5px; padding: 6px 12px; border-radius: 8px; font-weight: 600; border: 1px solid #3a434e; }
 
   .avatar-edit-row {
     display: flex; align-items: center; gap: 14px; background: var(--modal-box-bg);
@@ -360,23 +549,41 @@
   .form-group label { font-size: 13px; font-weight: 600; color: var(--modal-text); }
   .form-group input, .form-group select, .form-group textarea {
     width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--input-border);
-    font-family: Inter, Arial, sans-serif; font-size: 14px; color: var(--modal-text); background: var(--input-bg);
+    font-family: var(--font-body); font-size: 14px; color: var(--modal-text); background: var(--input-bg);
   }
   .form-group textarea { min-height: 90px; resize: vertical; }
-  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #6b7785; }
+
+  .passport-editor-box {
+    background: var(--modal-box-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 14px;
+    text-align: left;
+  }
+  .passport-editor-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--modal-text);
+    margin-bottom: 10px;
+  }
+  .passport-editor-box .form-group:last-child {
+    margin-bottom: 0;
+  }
 
   .file-upload-box {
     border: 2px dashed var(--input-border); border-radius: 12px; padding: 14px; text-align: center;
     background: var(--input-bg); cursor: pointer; transition: 0.2s;
   }
-  .file-upload-box:hover { border-color: var(--accent); }
+  .file-upload-box:hover { border-color: #6b7785; }
   .file-upload-box input[type="file"] { display: none; }
   .file-upload-text { font-size: 14px; font-weight: 600; color: var(--modal-text); }
   .file-upload-hint { font-size: 12px; color: var(--modal-sub); margin-top: 4px; }
 
   .submit-btn {
-    width: 100%; background: #222; color: var(--accent); border: 1px solid #3a3a3a; padding: 14px;
-    border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 6px; transition: 0.2s;
+    width: 100%; background: #232a32; color: var(--accent); border: 1px solid #3a434e; padding: 14px;
+    border-radius: 12px; font-family: var(--font-body); font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 6px; transition: 0.2s;
   }
   body.dark-theme .submit-btn { background: var(--accent); color: #222; }
   .submit-btn:hover { opacity: 0.92; }
@@ -392,7 +599,7 @@
     display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: var(--modal-box-bg);
     border-radius: 14px; border: 1.5px solid transparent; transition: 0.2s;
   }
-  .contact-item:hover { background: #141414; color: #fff; border-color: var(--accent); transform: translateY(-2px); }
+  .contact-item:hover { background: #1e242b; color: #fff; border-color: var(--accent); transform: translateY(-2px); }
   .contact-item:hover .contact-sub { color: var(--accent); }
   .contact-item:hover svg.stroke-icon { stroke: var(--accent); }
   .contact-item:hover svg.fill-icon { fill: var(--accent); }
@@ -543,6 +750,37 @@
   </div>
 </section>
 
+<footer class="site-footer" id="siteFooter">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h3 data-i18n="ftRightTitle">Mualliflik huquqi va yaratilish</h3>
+      <p data-i18n="ftRightDesc">Ushbu veb-portfolio 2026-yilda Sohibjonov Bunyod tomonidan kartografiya, GIS va masofadan zondlash yo‘nalishidagi ishlar uchun tayyorlangan. Materiallardan foydalanganda manba ko‘rsatilishi tavsiya etiladi.</p>
+    </div>
+    <div class="footer-col">
+      <h3 data-i18n="ftMapTitle">Yaratilish va bo‘limlar xaritasi</h3>
+      <p data-i18n="ftMapSub">2026 · Veb-platforma arxitekturasi va bo‘limlar ketma-ketligi:</p>
+      <div class="sitemap-chain">
+        <a class="sitemap-node" href="#showcaseSection" data-ft-tab="maps" data-i18n="tabMaps">Xaritalar</a>
+        <span class="sitemap-arrow">→</span>
+        <a class="sitemap-node" href="#showcaseSection" data-ft-tab="projects" data-i18n="tabProjects">Loyihalar</a>
+        <span class="sitemap-arrow">→</span>
+        <a class="sitemap-node" href="#showcaseSection" data-ft-tab="practicals" data-i18n="tabPracticals">Amaliy işlar</a>
+        <span class="sitemap-arrow">→</span>
+        <a class="sitemap-node" href="#showcaseSection" data-ft-tab="articles" data-i18n="tabArticles">Maqolalar</a>
+        <span class="sitemap-arrow">→</span>
+        <a class="sitemap-node" href="#showcaseSection" data-ft-tab="certs" data-i18n="tabCerts">Sertifikatlar</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="copyright-mark">
+      <span>©</span>
+      <span data-i18n="ftCopy">2026 GIS OLAMI · Sohibjonov Bunyod. Barcha huquqlar himoyalangan.</span>
+    </span>
+    <span data-i18n="ftOrigin">Yaratilgan yil: 2026 · Geoinformatsion tizimlar va kartografiya</span>
+  </div>
+</footer>
+
 <div class="modal-overlay" id="inPageViewerModal">
   <div class="modal-card viewer-modal-card">
     <button class="close-btn" id="closeViewerBtn" title="Yopish">&times;</button>
@@ -581,6 +819,27 @@
       <div class="form-group">
         <label for="inpItemSub">Qisqaça tavsif / Jurnal / Muallif</label>
         <input type="text" id="inpItemSub" placeholder="Qo‘şimça ma'lumot (ixtiyoriy)">
+      </div>
+
+      <div class="form-group">
+        <label for="inpItemScientificDesc">Ilmiy tavsif va kartografik tahlil</label>
+        <textarea id="inpItemScientificDesc" placeholder="Xarita yoki ishning ilmiy tavsifi, tahlil natijalari va uslubi..."></textarea>
+      </div>
+
+      <div class="passport-editor-box">
+        <div class="passport-editor-title">Texnik pasport</div>
+        <div class="form-group">
+          <label for="inpPassportArea">Tadqiqot hududi</label>
+          <input type="text" id="inpPassportArea" placeholder="Masalan: Namangan viloyati, Ōzbekiston">
+        </div>
+        <div class="form-group">
+          <label for="inpPassportSource">Ma'lumot manbasi / Masshtab</label>
+          <input type="text" id="inpPassportSource" placeholder="Masalan: Davlat kadastrlari palatasi · 1:500 000">
+        </div>
+        <div class="form-group">
+          <label for="inpPassportSoftware">Dasturiy ta'minot</label>
+          <input type="text" id="inpPassportSoftware" placeholder="Masalan: ArcMap 10.8 · CorelDRAW Graphics Suite">
+        </div>
       </div>
 
       <div class="form-group">
@@ -785,17 +1044,83 @@
       .replace(/CH/g, 'Ç').replace(/Ch/g, 'Ç').replace(/ch/g, 'ç');
   }
 
-  const initialSeedItems = [
-    { id: 101, category: 'maps', tag: 'Tematik xarita', title: "Namangan viloyatining siyosiy-ma'muriy xaritasi", sub: "ArcMap · CorelDRAW", format: "Web xarita / URL", link: "xarita.html?id=siyosiy", file_name: "" },
-    { id: 102, category: 'maps', tag: 'Tabiiy xarita', title: "Namangan viloyatining tabiiy-geografik xaritasi", sub: "Gipsometrik va relyef tahlili", format: "Web xarita / URL", link: "xarita.html?id=tabiiy", file_name: "" },
-    { id: 103, category: 'maps', tag: 'Demografik xarita', title: "Namangan viloyati aholisining hududiy joylaşuvi va demografik kōrsatkiçlari xaritasi", sub: "Tumanlar kesimida aholi tahlili", format: "Web xarita / URL", link: "xarita.html?id=demo", file_name: "" },
-    { id: 104, category: 'maps', tag: 'Masofadan zondlaş', title: "Toşkent şahri yer sirti harorati (LST) taqsimoti xaritasi", sub: "Landsat 8/9 issiqlik kanali tahlili", format: "Web xarita / URL", link: "xarita.html?id=lst", file_name: "" },
-    { id: 105, category: 'maps', tag: 'Masofadan zondlaş', title: "Toşkent şahri ōsimlik qoplami indeksi (NDVI) fazoviy tahlil xaritasi", sub: "Sentinel-2 multispektral tahlili", format: "Web xarita / URL", link: "xarita.html?id=ndvi", file_name: "" },
-    { id: 201, category: 'projects', tag: 'ArcGIS Dashboard', title: "NAMANGAN VILOYATI AHOLISI VA INFRATUZILMASI DAŞBORDI", sub: "Tumanlar kesimida aholi soni va ijtimoiy-infratuzilma kōrsatkiçlarini real vaqt rejimida tahlil qiluvçi interaktiv boshqaruv paneli", format: "Web xarita / URL", link: "https://cacgeoportal-hub.maps.arcgis.com/apps/dashboards/4346a0f70dca46e3b6acf753e9f075f2#", file_name: "" },
-    { id: 202, category: 'projects', tag: 'ArcGIS Instant Apps · Sidebar', title: "Namangan viloyati aholi statistikasi", sub: "Demografik qatlamlarni boshqariş, hududlar bōyiça qidiriş va atributiv ma'lumotlarni kōriş imkonini beruvçi interaktiv veb-xarita", format: "Web xarita / URL", link: "https://cacgeoportal-hub.maps.arcgis.com/apps/instant/sidebar/index.html?appid=0a0d396ea2b3486a82756bd11d45cf8f", file_name: "" },
-    { id: 203, category: 'projects', tag: 'ArcGIS StoryMaps', title: "Namangan viloyatining aholi statistikasi va infratuzilmasi", sub: "Dinamik xaritalar, statistik tahlillar va geografik sharhlar uygʻunlaştirilgan raqamli kartografik hikoya", format: "Web xarita / URL", link: "https://storymaps.arcgis.com/stories/65120aab18684508bee88fdf98996034", file_name: "" },
-    { id: 204, category: 'projects', tag: 'ArcGIS Survey123', title: "Aholi ōrtasida ijtimoiy sōrovnoma", sub: "Geolokatsiyaga boḡlangan holda aholi fikrini tezkor tōplaş va geofazoviy ma'lumotlar bazasiga uzatiş sōrovnoma tizimi", format: "Web xarita / URL", link: "https://survey123.arcgis.com/share/b598c6453ad5427ab5bbfe71df980261", file_name: "" }
-  ];
+  const META_PREFIX = '__GIS_META_V1__:';
+
+  function encodeSubPayload({ summary = '', scientificDesc = '', passportArea = '', passportSource = '', passportSoftware = '' }) {
+    const cleanSummary = summary.trim();
+    const cleanDesc = scientificDesc.trim();
+    const cleanArea = passportArea.trim();
+    const cleanSource = passportSource.trim();
+    const cleanSoft = passportSoftware.trim();
+
+    if (!cleanDesc && !cleanArea && !cleanSource && !cleanSoft) {
+      return cleanSummary;
+    }
+
+    return META_PREFIX + JSON.stringify({
+      summary: cleanSummary,
+      scientificDesc: cleanDesc,
+      passport: {
+        area: cleanArea,
+        source: cleanSource,
+        software: cleanSoft
+      }
+    });
+  }
+
+  function decodeSubPayload(rawSub = '') {
+    const str = typeof rawSub === 'string' ? rawSub : '';
+    if (str.startsWith(META_PREFIX)) {
+      try {
+        const parsed = JSON.parse(str.slice(META_PREFIX.length));
+        return {
+          summary: parsed.summary || '',
+          scientificDesc: parsed.scientificDesc || '',
+          passportArea: (parsed.passport && parsed.passport.area) || '',
+          passportSource: (parsed.passport && parsed.passport.source) || '',
+          passportSoftware: (parsed.passport && parsed.passport.software) || ''
+        };
+      } catch (_) {}
+    }
+    return {
+      summary: str,
+      scientificDesc: '',
+      passportArea: '',
+      passportSource: '',
+      passportSoftware: ''
+    };
+  }
+
+  function buildInitialSeedItems() {
+    return [
+      {
+        id: 101,
+        category: 'maps',
+        tag: 'Tematik xarita',
+        title: "Namangan viloyatining siyosiy-ma'muriy xaritasi",
+        sub: encodeSubPayload({
+          summary: "ArcMap · CorelDRAW",
+          scientificDesc: "Ushbu xaritada Namangan viloyatining ma'muriy-hududiy bōlinişi, tumanlar va şaharlar chegaralari, ma'muriy markazlar hamda asosiy transport-kommunikatsiya tarmoqlari kartografik generalizatsiya qoidalari asosida tasvirlangan. Aholi punktlari soni va ma'muriy maqomiga kōra tabaqalaştirilgan şarti belgilar tizimi işlab çiqilgan.",
+          passportArea: "Namangan viloyati, Ōzbekiston",
+          passportSource: "Davlat kadastrlari palatasi ma'lumotlari · 1:500 000",
+          passportSoftware: "ArcMap 10.8 · CorelDRAW Graphics Suite"
+        }),
+        format: "Web xarita / URL",
+        link: "xarita.html?id=siyosiy",
+        file_name: ""
+      },
+      { id: 102, category: 'maps', tag: 'Tabiiy xarita', title: "Namangan viloyatining tabiiy-geografik xaritasi", sub: "Gipsometrik va relyef tahlili", format: "Web xarita / URL", link: "xarita.html?id=tabiiy", file_name: "" },
+      { id: 103, category: 'maps', tag: 'Demografik xarita', title: "Namangan viloyati aholisining hududiy joylaşuvi va demografik kōrsatkiçlari xaritasi", sub: "Tumanlar kesimida aholi tahlili", format: "Web xarita / URL", link: "xarita.html?id=demo", file_name: "" },
+      { id: 104, category: 'maps', tag: 'Masofadan zondlaş', title: "Toşkent şahri yer sirti harorati (LST) taqsimoti xaritasi", sub: "Landsat 8/9 issiqlik kanali tahlili", format: "Web xarita / URL", link: "xarita.html?id=lst", file_name: "" },
+      { id: 105, category: 'maps', tag: 'Masofadan zondlaş', title: "Toşkent şahri ōsimlik qoplami indeksi (NDVI) fazoviy tahlil xaritasi", sub: "Sentinel-2 multispektral tahlili", format: "Web xarita / URL", link: "xarita.html?id=ndvi", file_name: "" },
+      { id: 201, category: 'projects', tag: 'ArcGIS Dashboard', title: "NAMANGAN VILOYATI AHOLISI VA INFRATUZILMASI DAŞBORDI", sub: "Tumanlar kesimida aholi soni va ijtimoiy-infratuzilma kōrsatkiçlarini real vaqt rejimida tahlil qiluvçi interaktiv boshqaruv paneli", format: "Web xarita / URL", link: "https://cacgeoportal-hub.maps.arcgis.com/apps/dashboards/4346a0f70dca46e3b6acf753e9f075f2#", file_name: "" },
+      { id: 202, category: 'projects', tag: 'ArcGIS Instant Apps · Sidebar', title: "Namangan viloyati aholi statistikasi", sub: "Demografik qatlamlarni boshqariş, hududlar bōyiça qidiriş va atributiv ma'lumotlarni kōriş imkonini beruvçi interaktiv veb-xarita", format: "Web xarita / URL", link: "https://cacgeoportal-hub.maps.arcgis.com/apps/instant/sidebar/index.html?appid=0a0d396ea2b3486a82756bd11d45cf8f", file_name: "" },
+      { id: 203, category: 'projects', tag: 'ArcGIS StoryMaps', title: "Namangan viloyatining aholi statistikasi va infratuzilmasi", sub: "Dinamik xaritalar, statistik tahlillar va geografik sharhlar uygʻunlaştirilgan raqamli kartografik hikoya", format: "Web xarita / URL", link: "https://storymaps.arcgis.com/stories/65120aab18684508bee88fdf98996034", file_name: "" },
+      { id: 204, category: 'projects', tag: 'ArcGIS Survey123', title: "Aholi ōrtasida ijtimoiy sōrovnoma", sub: "Geolokatsiyaga boḡlangan holda aholi fikrini tezkor tōplaş va geofazoviy ma'lumotlar bazasiga uzatiş sōrovnoma tizimi", format: "Web xarita / URL", link: "https://survey123.arcgis.com/share/b598c6453ad5427ab5bbfe71df980261", file_name: "" }
+    ];
+  }
+
+  const initialSeedItems = buildInitialSeedItems();
 
   const defaultSocialLinks = [
     { id: 'tg', title: 'Telegram kanal', sub: '@kartograf_uz', url: 'https://t.me/kartograf_uz' },
@@ -821,12 +1146,15 @@
 
   function openItemInPage(item) {
     if (!item || !item.link) return;
+    const meta = decodeSubPayload(item.sub || '');
+    const displaySub = meta.summary || item.sub || '';
+
     document.getElementById('viewerTitle').textContent = item.title || 'Ko‘rish oynasi';
-    document.getElementById('viewerSubtitle').textContent = [item.tag, item.format, item.sub].filter(Boolean).join(' · ');
+    document.getElementById('viewerSubtitle').textContent = [item.tag, item.format, displaySub].filter(Boolean).join(' · ');
 
     const url = item.link.trim();
     const lowerUrl = url.toLowerCase();
-    const isImage = /\.(jpg|jpeg|png|gif|webp)(\?|$)/i.test(lowerUrl) || (item.format && item.format.includes('JPG / PNG'));
+    const isImage = /\\.(jpg|jpeg|png|gif|webp)(\\?|$)/i.test(lowerUrl) || (item.format && item.format.includes('JPG / PNG'));
 
     viewerBody.innerHTML = '';
 
@@ -842,6 +1170,53 @@
       iframe.className = 'viewer-iframe';
       iframe.setAttribute('allowfullscreen', 'true');
       viewerBody.appendChild(iframe);
+    }
+
+    const hasPassport = Boolean(meta.passportArea || meta.passportSource || meta.passportSoftware);
+    if (meta.scientificDesc || hasPassport) {
+      const panel = document.createElement('div');
+      panel.className = 'viewer-meta-panel';
+
+      if (meta.scientificDesc) {
+        const descBox = document.createElement('div');
+        descBox.className = 'viewer-meta-box';
+        const h3 = document.createElement('h3');
+        h3.textContent = 'Ilmiy tavsif va kartografik tahlil';
+        const p = document.createElement('p');
+        p.textContent = meta.scientificDesc;
+        descBox.appendChild(h3);
+        descBox.appendChild(p);
+        panel.appendChild(descBox);
+      }
+
+      if (hasPassport) {
+        const passBox = document.createElement('div');
+        passBox.className = 'viewer-meta-box';
+        const h3 = document.createElement('h3');
+        h3.textContent = 'Texnik pasport';
+        passBox.appendChild(h3);
+
+        const rows = [
+          { label: 'Tadqiqot hududi', val: meta.passportArea },
+          { label: "Ma'lumot manbasi / Masshtab", val: meta.passportSource },
+          { label: "Dasturiy ta'minot", val: meta.passportSoftware }
+        ];
+        rows.forEach(r => {
+          if (!r.val) return;
+          const rowDiv = document.createElement('div');
+          rowDiv.className = 'passport-row';
+          const sm = document.createElement('small');
+          sm.textContent = r.label;
+          const st = document.createElement('strong');
+          st.textContent = r.val;
+          rowDiv.appendChild(sm);
+          rowDiv.appendChild(st);
+          passBox.appendChild(rowDiv);
+        });
+        panel.appendChild(passBox);
+      }
+
+      viewerBody.appendChild(panel);
     }
 
     inPageViewerModal.classList.add('active');
@@ -1079,7 +1454,13 @@
       tabMaps: "Xaritalar", tabProjects: "Loyihalar", tabPracticals: "Amaliy işlar", tabArticles: "Maqolalar", tabCerts: "Sertifikatlar", tabAll: "Hamma işlar",
       allFilter: "Barchasi", btnOpen: "Oçiş →", btnEdit: "✏️ Tahrirlaş", btnDelete: "Ōçiriş",
       socTitle: "Ijtimoiy tarmoqlar", socSub: "Mening rasmiy sahifalarim va kanallarimni kuzatib boring",
-      contTitle: "Boḡlaniş", contSub: "Hamkorlik va savollar uçun quyidagi manzillar orqali murojaat qilişingiz mumkin", contEmail: "Elektron poçta", contPhone: "Telefon raqam"
+      contTitle: "Boḡlaniş", contSub: "Hamkorlik va savollar uçun quyidagi manzillar orqali murojaat qilişingiz mumkin", contEmail: "Elektron poçta", contPhone: "Telefon raqam",
+      ftRightTitle: "Mualliflik huquqi va yaratilish",
+      ftRightDesc: "Ushbu veb-portfolio 2026-yilda Sohibjonov Bunyod tomonidan kartografiya, GIS va masofadan zondlash yo‘nalishidagi ishlar uchun tayyorlangan. Materiallardan foydalanganda manba ko‘rsatilishi tavsiya etiladi.",
+      ftMapTitle: "Yaratilish va bo‘limlar xaritasi",
+      ftMapSub: "2026 · Veb-platforma arxitekturasi va bo‘limlar ketma-ketligi:",
+      ftCopy: "2026 GIS OLAMI · Sohibjonov Bunyod. Barcha huquqlar himoyalangan.",
+      ftOrigin: "Yaratilgan yil: 2026 · Geoinformatsion tizimlar va kartografiya"
     },
     ru: {
       mqLeft: "ГИС-анализ", mqRight: "Дистанционное зондирование",
@@ -1089,7 +1470,13 @@
       tabMaps: "Карты", tabProjects: "Проекты", tabPracticals: "Практические", tabArticles: "Статьи", tabCerts: "Сертификаты", tabAll: "Все работы",
       allFilter: "Все", btnOpen: "Открыть →", btnEdit: "✏️ Изменить", btnDelete: "Удалить",
       socTitle: "Социальные сети", socSub: "Подписывайтесь на мои официальные страницы и каналы",
-      contTitle: "Связаться", contSub: "По вопросам сотрудничества вы можете связаться со мной по следующим контактам", contEmail: "Электронная почта", contPhone: "Номер телефона"
+      contTitle: "Связаться", contSub: "По вопросам сотрудничества вы можете связаться со мной по следующим контактам", contEmail: "Электронная почта", contPhone: "Номер телефона",
+      ftRightTitle: "Авторское право и создание",
+      ftRightDesc: "Веб-портфолио создано в 2026 году Сохибжоновым Бунёдом для работ в области картографии, ГИС и дистанционного зондирования. При цитировании указывайте источник.",
+      ftMapTitle: "Карта создания и разделов",
+      ftMapSub: "2026 · Архитектура сайта и последовательность разделов:",
+      ftCopy: "2026 МИР ГИС · Сохибжонов Бунёд. Все права защищены.",
+      ftOrigin: "Год создания: 2026 · Геоинформационные системы и картография"
     },
     en: {
       mqLeft: "GIS Analysis", mqRight: "Remote Sensing",
@@ -1099,7 +1486,13 @@
       tabMaps: "Maps", tabProjects: "Projects", tabPracticals: "Practicals", tabArticles: "Articles", tabCerts: "Certificates", tabAll: "All Works",
       allFilter: "All", btnOpen: "Open →", btnEdit: "✏️ Edit", btnDelete: "Delete",
       socTitle: "Social Media", socSub: "Follow my official pages and channels",
-      contTitle: "Contact", contSub: "Feel free to reach out for collaboration or inquiries via the contacts below", contEmail: "Email Address", contPhone: "Phone Number"
+      contTitle: "Contact", contSub: "Feel free to reach out for collaboration or inquiries via the contacts below", contEmail: "Email Address", contPhone: "Phone Number",
+      ftRightTitle: "Copyright & Creation",
+      ftRightDesc: "Created in 2026 by Bunyod Sohibjonov to showcase works in cartography, GIS, and remote sensing. Please credit the source when referencing materials.",
+      ftMapTitle: "Creation & Section Map",
+      ftMapSub: "2026 · Platform structure and section flow:",
+      ftCopy: "2026 GIS WORLD · Bunyod Sohibjonov. All rights reserved.",
+      ftOrigin: "Created: 2026 · Geoinformation Systems & Cartography"
     }
   };
 
@@ -1197,6 +1590,9 @@
   }
 
   document.querySelectorAll('.tabs a').forEach(a => a.addEventListener('click', () => switchTab(a.getAttribute('data-tab'))));
+  document.querySelectorAll('[data-ft-tab]').forEach(link => {
+    link.addEventListener('click', () => switchTab(link.getAttribute('data-ft-tab')));
+  });
   document.getElementById('navMaps').addEventListener('click', () => switchTab('maps'));
   document.getElementById('navProjects').addEventListener('click', () => switchTab('projects'));
   document.getElementById('navPracticals').addEventListener('click', () => switchTab('practicals'));
@@ -1278,8 +1674,10 @@
       const numStr = String(idx + 1).padStart(2, '0');
       const card = document.createElement('div');
       card.className = 'map-item';
+      const meta = decodeSubPayload(item.sub || '');
+      const displaySub = meta.summary || item.sub || '';
 
-      const sectionBadge = activeTab === 'all' ? `<span class="item-tag" style="background:#fff083;color:#222;">${tabLabels[item._cat]}</span>` : '';
+      const sectionBadge = activeTab === 'all' ? `<span class="item-tag" style="background:var(--accent);color:var(--accent-text);">${tabLabels[item._cat]}</span>` : '';
       const tagBadge = item.tag ? `<span class="item-tag">${item.tag}</span>` : '';
       const formatBadge = item.format ? `<span class="item-tag format-tag">${item.format}</span>` : '';
       const fileBadge = item.fileName ? `<span class="item-tag file-badge">📎 ${item.fileName}</span>` : '';
@@ -1289,7 +1687,7 @@
         <div class="item-body">
           <div class="item-tags-row">${sectionBadge}${tagBadge}${formatBadge}${fileBadge}</div>
           <span class="map-title">${item.title}</span>
-          ${item.sub ? `<span class="item-sub">${item.sub}</span>` : ''}
+          ${displaySub ? `<span class="item-sub">${displaySub}</span>` : ''}
         </div>
         <div class="item-actions">
           ${item.link ? `<button type="button" class="open-file-btn view-inline-btn">${t.btnOpen}</button>` : ''}
@@ -1352,10 +1750,15 @@
     if (editId) {
       const existing = siteData[cat].find(x => x.id === editId);
       if (existing) {
+        const meta = decodeSubPayload(existing.sub || '');
         document.getElementById('editorModalTitle').textContent = "Ma'lumotni tahrirlaş";
         document.getElementById('inpCategoryTag').value = existing.tag || '';
         document.getElementById('inpItemTitle').value = existing.title || '';
-        document.getElementById('inpItemSub').value = existing.sub || '';
+        document.getElementById('inpItemSub').value = meta.summary || '';
+        document.getElementById('inpItemScientificDesc').value = meta.scientificDesc || '';
+        document.getElementById('inpPassportArea').value = meta.passportArea || '';
+        document.getElementById('inpPassportSource').value = meta.passportSource || '';
+        document.getElementById('inpPassportSoftware').value = meta.passportSoftware || '';
         document.getElementById('inpItemFormat').value = existing.format || 'Web xarita / URL';
         document.getElementById('inpItemLink').value = existing.link || '';
         if (existing.fileName) fileLabelText.textContent = `📎 Saqlangan fayl: ${existing.fileName}`;
@@ -1403,12 +1806,20 @@
         }
       }
 
+      const encodedSub = encodeSubPayload({
+        summary: toNewUzbekLatin(document.getElementById('inpItemSub').value.trim()),
+        scientificDesc: toNewUzbekLatin(document.getElementById('inpItemScientificDesc').value.trim()),
+        passportArea: toNewUzbekLatin(document.getElementById('inpPassportArea').value.trim()),
+        passportSource: toNewUzbekLatin(document.getElementById('inpPassportSource').value.trim()),
+        passportSoftware: toNewUzbekLatin(document.getElementById('inpPassportSoftware').value.trim())
+      });
+
       const dbRecord = {
         id,
         category: cat,
         tag: toNewUzbekLatin(document.getElementById('inpCategoryTag').value.trim()),
         title: toNewUzbekLatin(document.getElementById('inpItemTitle').value.trim()),
-        sub: toNewUzbekLatin(document.getElementById('inpItemSub').value.trim()),
+        sub: encodedSub,
         format: document.getElementById('inpItemFormat').value,
         link: linkVal,
         file_name: fileName
