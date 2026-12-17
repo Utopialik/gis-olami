@@ -122,6 +122,7 @@
     font-family: var(--font-body);
     transition: background 0.25s ease, color 0.25s ease;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
 
   .admin-only { display: none !important; }
@@ -137,19 +138,45 @@
     font-size: 13.5px;
     border-bottom: 1px solid var(--marquee-border);
   }
-  .marquee-track { display: flex; width: max-content; animation: scrollMarquee 26s linear infinite; }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: scrollMarquee 28s linear infinite;
+  }
   .top-marquee:hover .marquee-track { animation-play-state: paused; }
-  .marquee-group { display: flex; align-items: center; }
-  .marquee-item { display: inline-flex; align-items: center; gap: 14px; padding-right: 48px; white-space: nowrap; }
+  .marquee-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding-right: 48px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
   .marquee-item strong { font-family: var(--font-display); font-size: 16px; font-weight: 700; letter-spacing: 0.02em; }
   .marquee-item span { font-weight: 400; color: var(--marquee-sub); }
   .marquee-icon { width: 17px; height: 17px; stroke: var(--text-main); stroke-width: 1.5; fill: none; flex-shrink: 0; }
-  @keyframes scrollMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes scrollMarquee {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+  }
 
-  header { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; padding: 24px 5%; }
+  header {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 3.5%;
+  }
   .logo {
-    width: 76px; height: 76px; border-radius: 50%; background: var(--pill-bg); color: var(--pill-text);
-    font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: 0.01em; display: inline-flex; align-items: center;
+    width: 68px; height: 68px; border-radius: 50%; background: var(--pill-bg); color: var(--pill-text);
+    font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: 0.01em; display: inline-flex; align-items: center;
     justify-content: center; cursor: pointer; transition: 0.2s ease; flex-shrink: 0;
     overflow: hidden; border: 3px solid var(--accent); padding: 0;
   }
@@ -157,56 +184,71 @@
     width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block;
   }
   .logo:hover { transform: scale(1.06); }
-  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  nav {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
   nav a.nav-pill {
-    background: var(--pill-bg); color: var(--pill-text); padding: 9px 18px; border-radius: 20px;
-    font-family: var(--font-body); font-size: 13.5px; font-weight: 600; letter-spacing: 0.01em; transition: 0.2s;
+    background: var(--pill-bg); color: var(--pill-text); padding: 10px 16px; border-radius: 20px;
+    font-family: var(--font-body); font-size: 13.5px; font-weight: 600; letter-spacing: 0.01em;
+    transition: 0.2s; white-space: nowrap; flex-shrink: 0;
   }
   nav a.nav-pill:hover { background: var(--pill-hover-bg); color: var(--accent); transform: translateY(-1px); }
   a { color: inherit; text-decoration: none; }
 
-  .header-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
   .lang-switcher {
     display: inline-flex; background: var(--switcher-bg); border: 1px solid var(--switcher-border);
-    padding: 4px; border-radius: 12px; gap: 3px;
+    padding: 3px; border-radius: 11px; gap: 2px; flex-shrink: 0;
   }
   .lang-btn {
     border: none; background: transparent; color: var(--text-main); font-family: var(--font-body);
-    font-size: 12.5px; font-weight: 700; padding: 7px 10px; border-radius: 8px; cursor: pointer; transition: 0.2s;
+    font-size: 12px; font-weight: 700; padding: 7px 9px; border-radius: 8px; cursor: pointer; transition: 0.2s;
   }
   .lang-btn:hover { background: rgba(128, 128, 128, 0.15); }
   .lang-btn.active { background: #222; color: #fff083; }
   body.dark-theme .lang-btn.active { background: #fff083; color: #222; }
 
   .theme-toggle, .admin-pill-btn {
-    height: 44px; border-radius: 12px; border: 1px solid var(--switcher-border); background: var(--switcher-bg);
+    height: 38px; border-radius: 11px; border: 1px solid var(--switcher-border); background: var(--switcher-bg);
     color: var(--text-main); display: inline-flex; align-items: center; justify-content: center;
     cursor: pointer; transition: 0.2s; font-family: var(--font-body); font-weight: 700; font-size: 13px;
+    white-space: nowrap; flex-shrink: 0;
   }
-  .theme-toggle { width: 44px; }
-  .admin-pill-btn { padding: 0 14px; gap: 6px; }
+  .theme-toggle { width: 38px; }
+  .admin-pill-btn { padding: 0 13px; gap: 5px; }
   .theme-toggle:hover, .admin-pill-btn:hover { transform: translateY(-1px); border-color: var(--text-main); }
   body.is-admin .admin-pill-btn { background: #223828; color: #7ee296; border-color: #345c3e; }
-  .theme-toggle svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; fill: none; }
+  .theme-toggle svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; fill: none; }
 
   .btn {
-    background: var(--pill-bg); color: var(--pill-text); padding: 13px 22px; border-radius: 12px;
-    font-family: var(--font-body); font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.2s;
+    background: var(--pill-bg); color: var(--pill-text); padding: 10px 18px; border-radius: 11px;
+    font-family: var(--font-body); font-weight: 600; font-size: 13.5px; cursor: pointer;
+    transition: 0.2s; white-space: nowrap; flex-shrink: 0;
   }
   .btn:hover { background: var(--pill-hover-bg); color: var(--accent); }
 
-  .hero { text-align: center; padding: 7vh 4% 7vh; }
-  .hero small { font-family: var(--font-body); font-size: 14.5px; color: var(--text-muted); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .hero { text-align: center; padding: 6vh 4% 6vh; }
+  .hero small { font-family: var(--font-body); font-size: 18px; color: var(--text-muted); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
   h1 {
-    font-family: var(--font-display); font-size: 11.2vw; font-weight: 700;
+    font-family: var(--font-display); font-size: 11.4vw; font-weight: 700;
     letter-spacing: 0.015em; line-height: 0.96; margin: 22px 0;
   }
   .tagline {
-    display: inline-flex; align-items: center; gap: 10px;
-    font-family: var(--font-display); font-size: 26px; font-weight: 700; font-style: italic; color: var(--text-main);
+    display: inline-flex; align-items: center; gap: 12px;
+    font-family: var(--font-display); font-size: 34px; font-weight: 700; font-style: italic; color: var(--text-main);
   }
-  .tagline svg { width: 23px; height: 23px; stroke: var(--text-main); stroke-width: 2; fill: none; flex-shrink: 0; }
-  .info { max-width: 680px; margin: 18px auto 0; line-height: 1.65; color: var(--text-muted); font-size: 15.5px; }
+  .tagline svg { width: 28px; height: 28px; stroke: var(--text-main); stroke-width: 2; fill: none; flex-shrink: 0; }
+  .info { max-width: 780px; margin: 20px auto 0; line-height: 1.7; color: var(--text-muted); font-size: 19px; }
 
   .showcase {
     margin: 0 3.5%; min-height: 70vh; background: var(--showcase-bg); border-radius: 20px;
@@ -214,10 +256,10 @@
     border: 1px solid var(--showcase-border);
     transition: background 0.25s ease, border-color 0.25s ease;
   }
-  .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; background: var(--tabs-bg); padding: 8px; border-radius: 14px; }
+  .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; background: var(--tabs-bg); padding: 8px; border-radius: 14px; }
   .tabs a {
-    color: var(--tab-btn-text); background: var(--tab-btn-bg); padding: 14px 20px; border-radius: 10px;
-    transition: 0.2s; font-family: var(--font-body); font-weight: 600; font-size: 14px;
+    color: var(--tab-btn-text); background: var(--tab-btn-bg); padding: 13px 22px; border-radius: 10px;
+    transition: 0.2s; font-family: var(--font-body); font-weight: 600; font-size: 15.5px;
   }
   .tabs a:hover { background: var(--tab-btn-hover-bg); color: var(--tab-btn-hover-text); }
   .tabs a.main { background: var(--accent); color: var(--accent-text); font-weight: 700; }
@@ -229,8 +271,8 @@
   }
   .sem-bar { display: flex; flex-wrap: wrap; gap: 8px; }
   .sem-pill {
-    background: var(--filter-bg); color: var(--filter-text); border: 1px solid var(--filter-border); padding: 9px 16px; border-radius: 20px;
-    font-family: var(--font-body); font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s;
+    background: var(--filter-bg); color: var(--filter-text); border: 1px solid var(--filter-border); padding: 10px 18px; border-radius: 20px;
+    font-family: var(--font-body); font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.2s;
   }
   .sem-pill:hover, .sem-pill.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
 
@@ -253,10 +295,10 @@
     font-family: var(--font-display); font-weight: 700; font-size: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: 0.22s;
   }
   .map-item:hover .map-num { background: var(--accent); color: var(--accent-text); }
-  .item-body { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .item-body { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
   .item-tags-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .item-tag {
-    display: inline-block; width: fit-content; font-family: var(--font-body); font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+    display: inline-block; width: fit-content; font-family: var(--font-body); font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em;
     text-transform: uppercase; background: var(--tag-bg); color: var(--tag-text); padding: 4px 10px; border-radius: 6px;
   }
   .item-tag.format-tag { background: var(--format-bg); color: var(--format-text); border: 1px solid var(--format-border); }
@@ -265,18 +307,18 @@
     color: var(--file-badge-text);
     border: 1px solid var(--file-badge-border);
     text-transform: none;
-    font-size: 11.5px;
+    font-size: 12px;
     box-shadow: 0 2px 6px rgba(15, 157, 138, 0.22);
   }
-  .map-title { font-family: var(--font-display); font-size: 21px; font-weight: 700; line-height: 1.3; letter-spacing: 0.005em; transition: 0.22s; }
-  .item-sub { font-size: 13.5px; color: var(--card-sub); line-height: 1.45; }
+  .map-title { font-family: var(--font-display); font-size: 24px; font-weight: 700; line-height: 1.3; letter-spacing: 0.005em; transition: 0.22s; }
+  .item-sub { font-size: 15px; color: var(--card-sub); line-height: 1.45; }
   .map-item:hover .map-title { color: var(--text-main); }
   body.dark-theme .map-item:hover .map-title { color: #fff083; }
 
   .item-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
   .open-file-btn {
-    background: var(--open-btn-bg); color: var(--open-btn-text); padding: 8px 14px; border-radius: 10px;
-    font-family: var(--font-body); font-size: 13px; font-weight: 600; transition: 0.2s; display: inline-flex; align-items: center; gap: 5px; border: none; cursor: pointer;
+    background: var(--open-btn-bg); color: var(--open-btn-text); padding: 9px 16px; border-radius: 10px;
+    font-family: var(--font-body); font-size: 14px; font-weight: 600; transition: 0.2s; display: inline-flex; align-items: center; gap: 5px; border: none; cursor: pointer;
   }
   .open-file-btn:hover { background: var(--accent); color: var(--accent-text); }
   .edit-btn {
@@ -294,9 +336,9 @@
     border: 2px dashed var(--empty-border); border-radius: 16px; padding: 48px 24px; text-align: center; color: var(--empty-text);
     display: flex; flex-direction: column; align-items: center; gap: 10px;
   }
-  .empty-box strong { color: var(--text-main); font-family: var(--font-display); font-size: 22px; }
+  .empty-box strong { color: var(--text-main); font-family: var(--font-display); font-size: 24px; }
   body.dark-theme .empty-box strong { color: #fff083; }
-  .empty-box p { max-width: 520px; font-size: 14px; line-height: 1.6; color: var(--empty-sub); }
+  .empty-box p { max-width: 540px; font-size: 15px; line-height: 1.6; color: var(--empty-sub); }
 
   .site-footer {
     margin: 28px 3.5% 36px;
@@ -315,14 +357,14 @@
   }
   .footer-col h3 {
     font-family: var(--font-display);
-    font-size: 21px;
+    font-size: 24px;
     font-weight: 700;
     margin-bottom: 10px;
     color: var(--text-main);
   }
   .footer-col p {
-    font-size: 13.5px;
-    line-height: 1.6;
+    font-size: 15px;
+    line-height: 1.65;
     color: var(--text-muted);
   }
   .sitemap-chain {
@@ -330,12 +372,12 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    margin-top: 8px;
+    margin-top: 10px;
   }
   .sitemap-node {
-    font-size: 12.5px;
+    font-size: 14px;
     font-weight: 600;
-    padding: 6px 12px;
+    padding: 7px 14px;
     border-radius: 999px;
     background: var(--card-bg);
     border: 1px solid var(--card-border);
@@ -348,7 +390,7 @@
     border-color: var(--accent);
   }
   .sitemap-arrow {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--text-muted);
     font-weight: 700;
   }
@@ -359,7 +401,7 @@
     align-items: center;
     gap: 12px;
     padding-top: 16px;
-    font-size: 13px;
+    font-size: 14.5px;
     color: var(--text-muted);
   }
   .copyright-mark {
@@ -396,8 +438,9 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
+    gap: 12px;
     padding-bottom: 14px;
+    padding-right: 34px;
     border-bottom: 1px solid var(--input-border);
     flex-shrink: 0;
   }
@@ -406,7 +449,6 @@
     flex-direction: column;
     gap: 3px;
     min-width: 0;
-    padding-right: 36px;
   }
   .viewer-title-wrap h2 {
     font-family: var(--font-display);
@@ -418,8 +460,29 @@
     text-overflow: ellipsis;
   }
   .viewer-title-wrap span {
-    font-size: 12.5px;
+    font-size: 13px;
     color: var(--modal-sub);
+  }
+  .viewer-actions-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .viewer-ext-btn {
+    background: var(--modal-box-bg);
+    color: var(--modal-text);
+    border: 1px solid var(--input-border);
+    padding: 9px 13px;
+    border-radius: 10px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .viewer-ext-btn:hover {
+    border-color: var(--text-main);
   }
   .viewer-body {
     flex: 1;
@@ -434,7 +497,7 @@
   }
   .viewer-iframe {
     width: 100%;
-    min-height: 100%;
+    min-height: 420px;
     flex: 1;
     border: none;
     background: #fff;
@@ -467,9 +530,10 @@
     margin-bottom: 8px;
   }
   .viewer-meta-box p {
-    font-size: 13.5px;
+    font-size: 14px;
     line-height: 1.6;
     color: var(--modal-sub);
+    white-space: pre-line;
   }
   .passport-row {
     margin-top: 10px;
@@ -478,13 +542,13 @@
   }
   .passport-row small {
     display: block;
-    font-size: 11.5px;
+    font-size: 12px;
     color: var(--modal-sub);
     font-weight: 600;
   }
   .passport-row strong {
     display: block;
-    font-size: 13.5px;
+    font-size: 14px;
     color: var(--modal-text);
     margin-top: 2px;
   }
@@ -502,7 +566,7 @@
   }
 
   @keyframes popIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-  .close-btn { position: absolute; top: 16px; right: 20px; font-size: 28px; background: none; border: none; cursor: pointer; color: #888; }
+  .close-btn { position: absolute; top: 16px; right: 20px; font-size: 28px; background: none; border: none; cursor: pointer; color: #888; line-height: 1; }
   .close-btn:hover { color: var(--modal-text); }
   .profile-img {
     width: 120px; height: 120px; border-radius: 50%; object-fit: cover; object-position: center 22%;
@@ -632,13 +696,43 @@
     text-align: left;
   }
   .social-add-box h3 { font-size: 15px; margin-bottom: 10px; }
+
+  @media (max-width: 1180px) {
+    header { padding: 18px 3%; gap: 8px; }
+    .logo { width: 58px; height: 58px; }
+    nav { gap: 6px; }
+    nav a.nav-pill { padding: 9px 12px; font-size: 12.5px; }
+    .lang-btn { padding: 6px 7px; font-size: 11.5px; }
+    .theme-toggle { width: 34px; height: 34px; }
+    .admin-pill-btn { height: 34px; padding: 0 10px; font-size: 12px; }
+    .btn { padding: 9px 13px; font-size: 12.5px; }
+  }
+
+  @media (max-width: 820px) {
+    header { flex-wrap: wrap; justify-content: center; gap: 12px; padding: 18px 4%; }
+    nav { flex-wrap: wrap; justify-content: center; gap: 8px; }
+    nav a.nav-pill { padding: 10px 15px; font-size: 13.5px; }
+    .header-controls { flex-wrap: wrap; justify-content: center; }
+  }
+
+  @media (max-width: 640px) {
+    nav a.nav-pill { padding: 9px 14px; font-size: 13px; }
+    .hero small { font-size: 15px; }
+    .tagline { font-size: 26px; }
+    .info { font-size: 17px; }
+    .map-item { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px; }
+    .item-actions { margin-left: 0; width: 100%; justify-content: flex-start; }
+    .viewer-header { flex-direction: column; align-items: flex-start; padding-right: 28px; }
+    .viewer-title-wrap h2 { white-space: normal; font-size: 20px; }
+    .viewer-actions-top { width: 100%; flex-wrap: wrap; }
+  }
 </style>
 </head>
 <body>
 
-<div class="top-marquee">
-  <div class="marquee-track">
-    <div class="marquee-group">
+<div class="top-marquee" id="topMarquee">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="marquee-group" id="marqueeGroupPrimary">
       <div class="marquee-item">
         <strong data-i18n="mqLeft">GIS tahlili</strong>
         <svg class="marquee-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -660,28 +754,7 @@
         <span data-i18n="mqRight">Masofadan zondlaş</span>
       </div>
     </div>
-    <div class="marquee-group" aria-hidden="true">
-      <div class="marquee-item">
-        <strong data-i18n="mqLeft">GIS tahlili</strong>
-        <svg class="marquee-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        <span data-i18n="mqRight">Masofadan zondlaş</span>
-      </div>
-      <div class="marquee-item">
-        <strong data-i18n="mqLeft">GIS tahlili</strong>
-        <svg class="marquee-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        <span data-i18n="mqRight">Masofadan zondlaş</span>
-      </div>
-      <div class="marquee-item">
-        <strong data-i18n="mqLeft">GIS tahlili</strong>
-        <svg class="marquee-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        <span data-i18n="mqRight">Masofadan zondlaş</span>
-      </div>
-      <div class="marquee-item">
-        <strong data-i18n="mqLeft">GIS tahlili</strong>
-        <svg class="marquee-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        <span data-i18n="mqRight">Masofadan zondlaş</span>
-      </div>
-    </div>
+    <div class="marquee-group" id="marqueeGroupClone" aria-hidden="true"></div>
   </div>
 </div>
 
@@ -699,17 +772,17 @@
 
   <div class="header-controls">
     <div class="lang-switcher">
-      <button class="lang-btn active" data-lang="uz">UZ</button>
-      <button class="lang-btn" data-lang="ru">RU</button>
-      <button class="lang-btn" data-lang="en">EN</button>
+      <button type="button" class="lang-btn active" data-lang="uz">UZ</button>
+      <button type="button" class="lang-btn" data-lang="ru">RU</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
     </div>
 
-    <button class="theme-toggle" id="themeToggle" title="Tungi / Kunduzgi rejim">
+    <button type="button" class="theme-toggle" id="themeToggle" title="Tungi / Kunduzgi rejim">
       <svg id="moonIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       <svg id="sunIcon" viewBox="0 0 24 24" style="display:none;"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
     </button>
 
-    <button class="admin-pill-btn" id="adminToggleBtn">🔒 Admin</button>
+    <button type="button" class="admin-pill-btn" id="adminToggleBtn">🔒 Admin</button>
 
     <a class="btn" id="openContact" href="javascript:void(0)" data-i18n="btnContact">Boḡlaniş</a>
   </div>
@@ -738,7 +811,7 @@
   <div class="showcase-content">
     <div class="section-toolbar">
       <div class="sem-bar" id="dynamicFilterBar"></div>
-      <button class="add-item-btn admin-only" id="openAddItemBtn">+ Qo‘şiş</button>
+      <button type="button" class="add-item-btn admin-only" id="openAddItemBtn">+ Qo‘şiş</button>
     </div>
 
     <div class="items-list" id="mainItemsList"></div>
@@ -777,19 +850,22 @@
       <span>©</span>
       <span data-i18n="ftCopy">2026 GIS OLAMI · Sohibjonov Bunyod. Barcha huquqlar himoyalangan.</span>
     </span>
-    <span data-i18n="ftOrigin">Yaratilgan yil: 2026 · Geoinformatsion tizimlar va kartografiya</span>
+    <span data-i18n="ftOrigin">Yaratilgan yil: 2026 · Web kartografiya</span>
   </div>
 </footer>
 
 <div class="modal-overlay" id="inPageViewerModal">
   <div class="modal-card viewer-modal-card">
-    <button class="close-btn" id="closeViewerBtn" title="Yopish">&times;</button>
+    <button type="button" class="close-btn" id="closeViewerBtn" title="Yopish">&times;</button>
     <div class="viewer-header">
       <div class="viewer-title-wrap">
         <h2 id="viewerTitle">Ko‘rish oynasi</h2>
         <span id="viewerSubtitle">GIS OLAMI · Ichki ko‘ruvchi</span>
       </div>
-      <button type="button" class="viewer-back-btn" id="viewerBackBtn">← Ro‘yxatga qaytish</button>
+      <div class="viewer-actions-top">
+        <a id="viewerExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="viewer-ext-btn" style="display:none;">Yangi oynada ↗</a>
+        <button type="button" class="viewer-back-btn" id="viewerBackBtn">← Ro‘yxatga qaytish</button>
+      </div>
     </div>
     <div class="viewer-body" id="viewerBody"></div>
   </div>
@@ -797,7 +873,7 @@
 
 <div class="modal-overlay" id="itemEditorModal">
   <div class="modal-card">
-    <button class="close-btn" id="closeItemEditor">&times;</button>
+    <button type="button" class="close-btn" id="closeItemEditor">&times;</button>
     <h2 id="editorModalTitle">Yangi iş qōşiş</h2>
     <p class="modal-role">Barcha ma'lumot va fayllar bulutli bazaga saqlanadi va hamma uçun kōrinadi</p>
 
@@ -874,7 +950,7 @@
 
 <div class="modal-overlay" id="profileModal">
   <div class="modal-card">
-    <button class="close-btn" id="closeProfile">&times;</button>
+    <button type="button" class="close-btn" id="closeProfile">&times;</button>
     <img id="profImgView" src="ozim.png" alt="Sohibjonov Bunyod" class="profile-img">
     <h2 id="profNameView">Sohibjonov Bunyod</h2>
     <p class="modal-role" id="profRoleView">Kartograf · GIS mutaxassisi (3-bosqiç talabasi)</p>
@@ -883,13 +959,13 @@
     </div>
     <div class="skills-tags" id="profSkillsView"></div>
 
-    <button class="submit-btn admin-only" id="openProfileEditBtn" style="margin-top: 18px; justify-content: center;">✏️ Şaxsiy ma'lumotlarni tahrirlaş</button>
+    <button type="button" class="submit-btn admin-only" id="openProfileEditBtn" style="margin-top: 18px; justify-content: center;">✏️ Şaxsiy ma'lumotlarni tahrirlaş</button>
   </div>
 </div>
 
 <div class="modal-overlay" id="profileEditModal">
   <div class="modal-card">
-    <button class="close-btn" id="closeProfileEdit">&times;</button>
+    <button type="button" class="close-btn" id="closeProfileEdit">&times;</button>
     <h2>Şaxsiy ma'lumotlarni tahrirlaş</h2>
     <p class="modal-role">Ōzgarishlar bulutli bazaga saqlanadi</p>
     <form id="profileEditForm">
@@ -924,7 +1000,7 @@
 
 <div class="modal-overlay" id="avatarCropModal">
   <div class="modal-card">
-    <button class="close-btn" id="closeCropModal">&times;</button>
+    <button type="button" class="close-btn" id="closeCropModal">&times;</button>
     <h2>Rasmni sozlash</h2>
     <p class="modal-role">Rasmni suring va kattalashtirib dumaloq oynaga moslang</p>
 
@@ -946,7 +1022,7 @@
 
 <div class="modal-overlay" id="adminAuthModal">
   <div class="modal-card">
-    <button class="close-btn" id="closeAdminAuth">&times;</button>
+    <button type="button" class="close-btn" id="closeAdminAuth">&times;</button>
     <div id="adminLoginView">
       <h2>Admin kirish</h2>
       <p class="modal-role">Saytdagi barcha bōlimlar va ma'lumotlarni boshqariş uçun parolni kiriting</p>
@@ -976,7 +1052,7 @@
 
 <div class="modal-overlay" id="socialsModal">
   <div class="modal-card">
-    <button class="close-btn" id="closeSocials">&times;</button>
+    <button type="button" class="close-btn" id="closeSocials">&times;</button>
     <h2 data-i18n="socTitle">Ijtimoiy tarmoqlar</h2>
     <p class="modal-role" data-i18n="socSub">Mening rasmiy sahifalarim va kanallarimni kuzatib boring</p>
     <div class="contact-list" id="socialsDynamicList"></div>
@@ -1004,11 +1080,11 @@
 
 <div class="modal-overlay" id="contactModal">
   <div class="modal-card">
-    <button class="close-btn" id="closeContact">&times;</button>
+    <button type="button" class="close-btn" id="closeContact">&times;</button>
     <h2 data-i18n="contTitle">Boḡlaniş</h2>
     <p class="modal-role" data-i18n="contSub">Hamkorlik va savollar uçun quyidagi manzillar orqali murojaat qilişingiz mumkin</p>
     <div class="contact-list">
-      <a class="contact-item" href="https://t.me/Sohibjonov_b">
+      <a class="contact-item" href="https://t.me/Sohibjonov_b" target="_blank" rel="noopener noreferrer">
         <svg class="stroke-icon" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
         <div class="contact-info"><span class="contact-title">Telegram</span><span class="contact-sub">@Sohibjonov_b</span></div>
         <span class="arrow-icon">→</span>
@@ -1034,6 +1110,15 @@
 
   let adminPassword = localStorage.getItem('gisOlamiAdminPass') || 'bunyod2026';
   let isAdmin = sessionStorage.getItem('gisOlamiIsAdmin') === 'true';
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
 
   function toNewUzbekLatin(text) {
     if (!text) return '';
@@ -1141,8 +1226,42 @@
     socials: [...defaultSocialLinks]
   };
 
+  function syncContinuousMarquee() {
+    const marqueeEl = document.getElementById('topMarquee');
+    const trackEl = document.getElementById('marqueeTrack');
+    const primaryGroup = document.getElementById('marqueeGroupPrimary');
+    const cloneGroup = document.getElementById('marqueeGroupClone');
+    if (!marqueeEl || !trackEl || !primaryGroup || !cloneGroup) return;
+
+    if (!primaryGroup.dataset.templateHtml) {
+      primaryGroup.dataset.templateHtml = primaryGroup.innerHTML;
+    }
+    const baseItemHtml = primaryGroup.dataset.templateHtml.trim().split('</div>')[0] + '</div>';
+
+    primaryGroup.innerHTML = '';
+    for (let i = 0; i < 4; i++) {
+      primaryGroup.insertAdjacentHTML('beforeend', baseItemHtml);
+    }
+
+    const viewportWidth = marqueeEl.clientWidth || window.innerWidth || 1200;
+    let safetyCounter = 0;
+    while (primaryGroup.scrollWidth < viewportWidth + 120 && safetyCounter < 24) {
+      primaryGroup.insertAdjacentHTML('beforeend', baseItemHtml);
+      safetyCounter++;
+    }
+
+    cloneGroup.innerHTML = primaryGroup.innerHTML;
+    const totalWidth = primaryGroup.scrollWidth || 1000;
+    const speedPxPerSec = 55;
+    const durationSec = Math.max(18, Math.round(totalWidth / speedPxPerSec));
+    trackEl.style.animationDuration = `${durationSec}s`;
+  }
+
+  window.addEventListener('resize', syncContinuousMarquee);
+
   const inPageViewerModal = document.getElementById('inPageViewerModal');
   const viewerBody = document.getElementById('viewerBody');
+  const viewerExternalLink = document.getElementById('viewerExternalLink');
 
   function openItemInPage(item) {
     if (!item || !item.link) return;
@@ -1153,8 +1272,11 @@
     document.getElementById('viewerSubtitle').textContent = [item.tag, item.format, displaySub].filter(Boolean).join(' · ');
 
     const url = item.link.trim();
+    viewerExternalLink.href = url;
+    viewerExternalLink.style.display = 'inline-flex';
+
     const lowerUrl = url.toLowerCase();
-    const isImage = /\\.(jpg|jpeg|png|gif|webp)(\\?|$)/i.test(lowerUrl) || (item.format && item.format.includes('JPG / PNG'));
+    const isImage = /\.(jpg|jpeg|png|gif|webp)(\?|$)/i.test(lowerUrl) || (item.format && item.format.includes('JPG / PNG'));
 
     viewerBody.innerHTML = '';
 
@@ -1225,6 +1347,7 @@
   function closeItemViewer() {
     inPageViewerModal.classList.remove('active');
     viewerBody.innerHTML = '';
+    viewerExternalLink.style.display = 'none';
   }
 
   document.getElementById('closeViewerBtn').addEventListener('click', closeItemViewer);
@@ -1301,6 +1424,8 @@
 
       const link = document.createElement('a');
       link.href = s.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
       link.style.display = 'flex';
       link.style.alignItems = 'center';
       link.style.gap = '14px';
@@ -1311,8 +1436,8 @@
       const infoDiv = document.createElement('div');
       infoDiv.className = 'contact-info';
       infoDiv.innerHTML = `
-        <span class="contact-title">${s.title}</span>
-        <span class="contact-sub">${s.sub || s.url}</span>
+        <span class="contact-title">${escapeHtml(s.title)}</span>
+        <span class="contact-sub">${escapeHtml(s.sub || s.url)}</span>
       `;
 
       const arrowSpan = document.createElement('span');
@@ -1332,9 +1457,15 @@
         delBtn.title = "O‘chirish";
         delBtn.addEventListener('click', async (ev) => {
           ev.stopPropagation();
+          const prevSocials = [...profileData.socials];
           profileData.socials = socials.filter((_, i) => i !== idx);
-          await saveProfileToCloud();
-          renderSocialsList();
+          try {
+            await saveProfileToCloud();
+            renderSocialsList();
+          } catch (err) {
+            profileData.socials = prevSocials;
+            alert("O‘chirishda xatolik: " + err.message);
+          }
         });
         row.appendChild(delBtn);
       }
@@ -1348,7 +1479,7 @@
     document.getElementById('profRoleView').textContent = profileData.role;
     document.getElementById('profBioView').textContent = profileData.bio;
     const skillsBox = document.getElementById('profSkillsView');
-    skillsBox.innerHTML = (profileData.skills || []).map(s => `<span>${s.trim()}</span>`).join('');
+    skillsBox.innerHTML = (profileData.skills || []).map(s => `<span>${escapeHtml(s.trim())}</span>`).join('');
     applyAvatarToUI(profileData.avatarUrl);
     renderSocialsList();
   }
@@ -1435,7 +1566,8 @@
   }
 
   async function uploadBlobToCloud(pathPrefix, blob, ext) {
-    const safePath = `uploads/${pathPrefix}_${Date.now()}.${ext}`;
+    const cleanExt = (ext || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '') || 'bin';
+    const safePath = `uploads/${pathPrefix}_${Date.now()}.${cleanExt}`;
     const { error } = await sbClient.storage.from('gis-files').upload(safePath, blob, { upsert: true });
     if (error) {
       alert("Fayl yuklashda xatolik: " + error.message);
@@ -1460,7 +1592,7 @@
       ftMapTitle: "Yaratilish va bo‘limlar xaritasi",
       ftMapSub: "2026 · Veb-platforma arxitekturasi va bo‘limlar ketma-ketligi:",
       ftCopy: "2026 GIS OLAMI · Sohibjonov Bunyod. Barcha huquqlar himoyalangan.",
-      ftOrigin: "Yaratilgan yil: 2026 · Geoinformatsion tizimlar va kartografiya"
+      ftOrigin: "Yaratilgan yil: 2026 · Web kartografiya"
     },
     ru: {
       mqLeft: "ГИС-анализ", mqRight: "Дистанционное зондирование",
@@ -1476,7 +1608,7 @@
       ftMapTitle: "Карта создания и разделов",
       ftMapSub: "2026 · Архитектура сайта и последовательность разделов:",
       ftCopy: "2026 МИР ГИС · Сохибжонов Бунёд. Все права защищены.",
-      ftOrigin: "Год создания: 2026 · Геоинформационные системы и картография"
+      ftOrigin: "Год создания: 2026 · Веб-картография"
     },
     en: {
       mqLeft: "GIS Analysis", mqRight: "Remote Sensing",
@@ -1492,7 +1624,7 @@
       ftMapTitle: "Creation & Section Map",
       ftMapSub: "2026 · Platform structure and section flow:",
       ftCopy: "2026 GIS WORLD · Bunyod Sohibjonov. All rights reserved.",
-      ftOrigin: "Created: 2026 · Geoinformation Systems & Cartography"
+      ftOrigin: "Created: 2026 · Web Cartography"
     }
   };
 
@@ -1506,6 +1638,7 @@
       if (t[k]) el.textContent = t[k];
     });
     document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+    syncContinuousMarquee();
     renderCurrentTab();
   }
   document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => applyLanguage(b.getAttribute('data-lang'))));
@@ -1561,6 +1694,8 @@
       localStorage.setItem('gisOlamiAdminPass', np);
       this.reset();
       alert("Admin paroli yangilandi!");
+    } else {
+      alert("Parol kamida 4 belgidan iborat bo‘lishi kerak.");
     }
   });
 
@@ -1636,9 +1771,16 @@
 
     filterBar.innerHTML = '';
     if (uniqueTags.length > 0) {
-      filterBar.innerHTML = `<button class="sem-pill ${activeFilterTag === 'all' ? 'active' : ''}" data-f="all">${t.allFilter}</button>`;
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = `sem-pill ${activeFilterTag === 'all' ? 'active' : ''}`;
+      allBtn.setAttribute('data-f', 'all');
+      allBtn.textContent = t.allFilter;
+      filterBar.appendChild(allBtn);
+
       uniqueTags.forEach(tag => {
         const btn = document.createElement('button');
+        btn.type = 'button';
         btn.className = `sem-pill ${activeFilterTag.toLowerCase() === tag.toLowerCase() ? 'active' : ''}`;
         btn.textContent = tag;
         btn.setAttribute('data-f', tag);
@@ -1677,22 +1819,22 @@
       const meta = decodeSubPayload(item.sub || '');
       const displaySub = meta.summary || item.sub || '';
 
-      const sectionBadge = activeTab === 'all' ? `<span class="item-tag" style="background:var(--accent);color:var(--accent-text);">${tabLabels[item._cat]}</span>` : '';
-      const tagBadge = item.tag ? `<span class="item-tag">${item.tag}</span>` : '';
-      const formatBadge = item.format ? `<span class="item-tag format-tag">${item.format}</span>` : '';
-      const fileBadge = item.fileName ? `<span class="item-tag file-badge">📎 ${item.fileName}</span>` : '';
+      const sectionBadge = activeTab === 'all' ? `<span class="item-tag" style="background:var(--accent);color:var(--accent-text);">${escapeHtml(tabLabels[item._cat])}</span>` : '';
+      const tagBadge = item.tag ? `<span class="item-tag">${escapeHtml(item.tag)}</span>` : '';
+      const formatBadge = item.format ? `<span class="item-tag format-tag">${escapeHtml(item.format)}</span>` : '';
+      const fileBadge = item.fileName ? `<span class="item-tag file-badge">📎 ${escapeHtml(item.fileName)}</span>` : '';
 
       card.innerHTML = `
         <span class="map-num">${numStr}</span>
         <div class="item-body">
           <div class="item-tags-row">${sectionBadge}${tagBadge}${formatBadge}${fileBadge}</div>
-          <span class="map-title">${item.title}</span>
-          ${displaySub ? `<span class="item-sub">${displaySub}</span>` : ''}
+          <span class="map-title">${escapeHtml(item.title)}</span>
+          ${displaySub ? `<span class="item-sub">${escapeHtml(displaySub)}</span>` : ''}
         </div>
         <div class="item-actions">
-          ${item.link ? `<button type="button" class="open-file-btn view-inline-btn">${t.btnOpen}</button>` : ''}
-          <button type="button" class="edit-btn admin-only" data-edit-cat="${item._cat}" data-edit-id="${item.id}">${t.btnEdit}</button>
-          <button type="button" class="del-btn admin-only" data-del-cat="${item._cat}" data-del-id="${item.id}">${t.btnDelete}</button>
+          ${item.link ? `<button type="button" class="open-file-btn view-inline-btn">${escapeHtml(t.btnOpen)}</button>` : ''}
+          <button type="button" class="edit-btn admin-only" data-edit-cat="${escapeHtml(item._cat)}" data-edit-id="${escapeHtml(item.id)}">${escapeHtml(t.btnEdit)}</button>
+          <button type="button" class="del-btn admin-only" data-del-cat="${escapeHtml(item._cat)}" data-del-id="${escapeHtml(item.id)}">${escapeHtml(t.btnDelete)}</button>
         </div>
       `;
 
@@ -1712,7 +1854,12 @@
       const cat = b.getAttribute('data-del-cat');
       const id = Number(b.getAttribute('data-del-id'));
       b.disabled = true;
-      await sbClient.from('portfolio_items').delete().eq('id', id);
+      const { error } = await sbClient.from('portfolio_items').delete().eq('id', id);
+      if (error) {
+        b.disabled = false;
+        alert("O‘chirishda xatolik: " + error.message);
+        return;
+      }
       siteData[cat] = siteData[cat].filter(x => x.id !== id);
       renderCurrentTab();
     }));
@@ -2091,6 +2238,7 @@
   contactModal.addEventListener('click', e => { if (e.target === contactModal) contactModal.classList.remove('active'); });
 
   applyLanguage(currentLang);
+  syncContinuousMarquee();
   updateAdminUI();
   loadCloudData();
 </script>
